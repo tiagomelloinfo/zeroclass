@@ -31,7 +31,7 @@ a pedido do dono; continua no histórico do git.
 - Todo o script fica dentro de um bloco `{ ... }`: nada vaza para `window`.
 - Progresso no `localStorage`, chave `brumaclara_save_v2` (salva a cada 15s, ao fechar a aba e em ações importantes).
 - Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 22 e 50 nos dois eixos (`VA`/`VB`), portões em 35–37, praça 31–41, poço em 36,36.
-- Ruas do vilarejo calçadas (tile 5): anel em volta da praça (linhas/colunas 29–30 e 42–43), cruz principal (35–37) e viela na muralha sul (48–49).
+- Ruas e praça do vilarejo de **terra batida** (tile 1; o vilarejo é pobre, chão só de terra e grama, o tile 5 de pedra não é usado): anel em volta da praça (linhas/colunas 29–30 e 42–43), cruz principal (35–37) e viela na muralha sul (48–49).
   As portas dos prédios ficam na face `y+h` (viradas para +y), por isso cada prédio tem uma rua ou fileira livre logo abaixo.
 - **Três camadas de desenho** (variável global `LY`, `render()` percorre a lista ordenada três vezes):
   0 = chão (terreno em chunks, sombras via `sh()`, canteiros, marcas e anéis no solo), 1 = meio (troncos, paredes, objetos,
@@ -101,6 +101,8 @@ eq {wep,off,head,body,acc}, learn [ids de SK], bar [4 ids|null], q/qp (missões)
   `lv` = nível mínimo. `rare:1` = não vendido na loja (Machado de Grakk, drop garantido do chefe). Venda = metade do preço.
 - **Drops**: 12% de poção por inimigo; 5% de equipamento simples de bandidos e goblins.
 - Atributos base: vida 50 (+20%/nível), mana 30 (+6/nível), ataque 4 (+1,5/nível) + arma, defesa 1 (+0,6/nível) + armadura.
+- Regeneração de vida/mana é lenta de propósito (10% do valor original: vida 0,04+0,005/nível por s, mana 0,12+0,01/nível por s; ×4 e ×3 fora de combate).
+- Dormir na estalagem (5 ouro) avança 8 horas do relógio do jogo e restaura vida e mana. Poço da praça desenhado 1,7× maior (`WS`).
 
 ## Como testar
 
@@ -145,6 +147,9 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
   - Porta com altura limitada (não cresce junto com a parede); placa suspensa fica no térreo.
 
 - **Sessão 1, parte 5 (2026-12-03)**: cercas e copas atrás das casas apareciam por cima delas; nova ordenação `depthSort`.
+
+- **Sessão 1, parte 6 (2026-12-03)**: regeneração de vida e mana reduzida a 10%; dormir passa 8 horas;
+  ruas e praça de terra (sem calçamento); poço maior.
 
 ## Ideias e pendências (não pedidas ainda)
 

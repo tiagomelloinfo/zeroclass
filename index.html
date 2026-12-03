@@ -359,13 +359,13 @@ const T=new Uint8Array(MW*MW),BL=new Uint8Array(MW*MW),CR=new Uint8Array(MW*MW),
 const OBJDEF={
  tree:{sh:[7,1,20,7,.28],col:.3,top:1},pine:{sh:[7,1,20,7,.28],col:.26,top:1},birch:{sh:[7,1,18,6,.26],col:.24,top:1},
  rock:{sh:[3,1,13,4.5,.25],col:.4},bush:{sh:[2,1,11,4,.22],col:.34},
- fence:{col:'tile'},well:{sh:[4,2,21,8,.28],col:.48,top:1},lamp:{sh:[2,0,6,2.5,.25],col:.15},
+ fence:{col:'tile'},well:{sh:[7,3,36,14,.28],col:.62,top:1},lamp:{sh:[2,0,6,2.5,.25],col:.15},
  stall:{sh:[3,1,21,8,.25],col:'tile',top:1},anvil:{sh:[2,0,11,4,.25],col:.34},crate:{sh:[2,1,12,4.5,.22],col:.34},
  hay:{sh:[2,1,13,5,.22],col:.42},barrel:{sh:[2,0,9,4,.25],col:.28},scare:{sh:[3,0,8,3,.2],col:.16},dummy:{sh:[3,0,8,3,.2],col:.2},
  tent:{sh:[4,2,25,9,.28],col:'tile'},fire:{col:.34},cart:{sh:[3,1,22,8,.25],col:'tile'},sign:{sh:[2,0,6,2.4,.2],col:.15},
  sign2:{col:'tile'},barrier:{sh:[2,1,16,5,.25],col:'tile'},board:{sh:[2,0,14,4,.2],col:'tile'},logs:{sh:[2,0,15,5,.25],col:.42},
  bench:{sh:[2,1,12,4,.2],col:'tile'},flowers:{col:0,ground:1},rail:{col:0}};
-let LY=1;const sh=(x,y,rx,ry,a)=>{c.fillStyle=`rgba(10,20,5,${a})`;ell(x,y,rx,ry)};
+const WS=1.7;let LY=1;const sh=(x,y,rx,ry,a)=>{c.fillStyle=`rgba(10,20,5,${a})`;ell(x,y,rx,ry)};
 const idx=(i,j)=>j*MW+i,inb=(i,j)=>i>=0&&j>=0&&i<MW&&j<MW;
 const wk=(i,j)=>inb(i,j)&&!BL[idx(i,j)];
 let OBJ=[];const BLD=[];
@@ -377,9 +377,9 @@ function gen(){
  for(let j=0;j<MW;j++){const cx=57+Math.sin(j*.17)*2.2+Math.sin(j*.05+1)*3;for(let i=0;i<MW;i++){const dx=Math.abs(i+.5-cx);if(dx<1.7)T[idx(i,j)]=2;else if(dx<2.6)T[idx(i,j)]=3}}
  for(let j=0;j<MW;j++)for(let i=0;i<MW;i++){const e=((i-17.5)/5)**2+((j-54.5)/3.8)**2;if(e<1)T[idx(i,j)]=2;else if(e<1.5&&T[idx(i,j)]!==2)T[idx(i,j)]=3}
  for(let k=0;k<MW;k++)for(let w=35;w<=37;w++){for(const [i,j] of [[w,k],[k,w]]){T[idx(i,j)]=T[idx(i,j)]===2?6:1}}
- /* ruas calçadas: anel em volta da praça (29-30 e 42-43), cruz principal (35-37) e viela junto à muralha sul (48-49) */
- for(let k=23;k<=49;k++){for(const w of [29,30,35,36,37,42,43]){T[idx(w,k)]=5;T[idx(k,w)]=5}T[idx(k,48)]=5;T[idx(k,49)]=5}
- for(let j=31;j<=41;j++)for(let i=31;i<=41;i++)T[idx(i,j)]=5;
+ /* ruas de terra batida (vilarejo pobre, sem calçamento): anel em volta da praça (29-30 e 42-43), cruz principal (35-37) e viela junto à muralha sul (48-49) */
+ for(let k=23;k<=49;k++){for(const w of [29,30,35,36,37,42,43]){T[idx(w,k)]=1;T[idx(k,w)]=1}T[idx(k,48)]=1;T[idx(k,49)]=1}
+ for(let j=31;j<=41;j++)for(let i=31;i<=41;i++)T[idx(i,j)]=1;
  for(let i=0;i<MW;i++)for(const j of [35,37])if(T[idx(i,j)]===6)OBJ.push({t:'rail',x:i,y:j,s:j===37,k:j===37?i+j+1.4:i+j+.2});
  for(const [x,y,w,h,c] of [[8,9,13,12,1],[6,26,12,7,3],[41,7,10,10,2]])for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){T[idx(i,j)]=4;CR[idx(i,j)]=c}
  const tower=(i,j,g)=>{BLD.push({x:i,y:j,w:1,h:1,wh:84,rh:28,wall:'#7d5a36',roof:'#5a3b24',pyr:1,wood:1,gate:g});BL[idx(i,j)]=1};
@@ -462,7 +462,7 @@ const START_EQ={wep:'espcurta',off:null,head:null,body:'roupa',acc:null};
 function eqBonus(eq){const b={};for(const s of SLOTS_EQ){const it=eq[s]&&IT[eq[s]];if(it)for(const k in it.b)b[k]=(b[k]||0)+it.b[k]}return b}
 function calc(lvl=1,eq=START_EQ){const b=eqBonus(eq),L=lvl-1,g=k=>b[k]||0,W=IT[eq.wep]||FIST;return{
  maxhp:Math.round(50*(1+L*.2)+g('hp')),maxmp:Math.round(30+L*6+g('mp')),atk:4+L*1.5+g('atk'),dmgM:1,
- def:1+L*.6+g('def'),spd:3.4*(1+g('spd')),crit:.05+g('crit'),dodge:g('dodge'),ls:g('ls'),regen:.4+L*.05,mreg:1.2+L*.1,
+ def:1+L*.6+g('def'),spd:3.4*(1+g('spd')),crit:.05+g('crit'),dodge:g('dodge'),ls:g('ls'),regen:(.4+L*.05)*.1,mreg:(1.2+L*.1)*.1,
  range:W.range,cd:W.cd,type:W.type,wep:W.wep,pc:W.pc,skill:1+g('skill'),cdr:0,xp:1,gold:1+g('gold'),pot:1}}
 const need=l=>Math.round(60*Math.pow(l,1.45));
 function recalc(){st=calc(P.lvl,P.eq);P.hp=Math.min(P.hp,st.maxhp);P.mp=Math.min(P.mp,st.maxmp)}
@@ -737,8 +737,8 @@ function drawObj(o,al){
  if(o.t==='flowers')return;
  if(o.t==='tree'||o.t==='pine'||o.t==='birch')return drawTree(o,p,al);
  if(LY===2){if(!D.top)return;c.globalAlpha=al;c.lineWidth=z;/* camada do alto */
-  if(o.t==='well'){  c.fillStyle='#8c3a26';c.beginPath();c.moveTo(p.X-21*z,p.Y-38*z);c.lineTo(p.X,p.Y-53*z);c.lineTo(p.X+21*z,p.Y-38*z);c.lineTo(p.X+18*z,p.Y-36*z);c.lineTo(p.X,p.Y-48*z);c.lineTo(p.X-18*z,p.Y-36*z);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=.8*z;c.beginPath();for(let k=1;k<4;k++){c.moveTo(p.X-21*z+k*5*z,p.Y-38*z-k*3.6*z);c.lineTo(p.X+21*z-k*5*z,p.Y-38*z-k*3.6*z)}c.stroke();
-}
+  if(o.t==='well'){c.save();c.translate(p.X,p.Y);c.scale(WS,WS);c.translate(-p.X,-p.Y);  c.fillStyle='#8c3a26';c.beginPath();c.moveTo(p.X-21*z,p.Y-38*z);c.lineTo(p.X,p.Y-53*z);c.lineTo(p.X+21*z,p.Y-38*z);c.lineTo(p.X+18*z,p.Y-36*z);c.lineTo(p.X,p.Y-48*z);c.lineTo(p.X-18*z,p.Y-36*z);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=.8*z;c.beginPath();for(let k=1;k<4;k++){c.moveTo(p.X-21*z+k*5*z,p.Y-38*z-k*3.6*z);c.lineTo(p.X+21*z-k*5*z,p.Y-38*z-k*3.6*z)}c.stroke();
+c.restore()}
   else if(o.t==='stall'){const A=iso(o.x,o.y),B=iso(o.x+1,o.y),C=iso(o.x+1,o.y+1),D=iso(o.x,o.y+1);  const T1=up(A,35*z),T2=up(B,33*z),T3=up(C,31*z),T4=up(D,33*z);for(let k=0;k<6;k++){poly([lerpP(T4,T3,k/6),lerpP(T4,T3,(k+1)/6),lerpP(T1,T2,(k+1)/6),lerpP(T1,T2,k/6)],k%2?'#f2ead8':o.c)}
   for(let k=0;k<6;k++){const a1=lerpP(T4,T3,k/6),a2=lerpP(T4,T3,(k+1)/6);c.fillStyle=k%2?'#f2ead8':o.c;c.beginPath();c.moveTo(a1.X,a1.Y);c.lineTo(a2.X,a2.Y);c.quadraticCurveTo((a1.X+a2.X)/2,(a1.Y+a2.Y)/2+5*z,a1.X,a1.Y);c.fill()}
   c.fillStyle='rgba(0,0,0,.15)';poly([T2,T3,lerpP(T3,T1,.08),lerpP(T2,T1,.08)],'rgba(0,0,0,.15)');}
@@ -750,11 +750,11 @@ function drawObj(o,al){
  case'fence':{const a=o.o==='h'?iso(o.x,o.y+.5):iso(o.x+.5,o.y),b=o.o==='h'?iso(o.x+1,o.y+.5):iso(o.x+.5,o.y+1);
   for(const t of [.13,.38,.63,.88]){const q=lerpP(a,b,t),w=5.4*z,h=(27+hsh(o.x*3+t*10,o.y)*7)*z;const g=c.createLinearGradient(q.X-w/2,0,q.X+w/2,0);g.addColorStop(0,'#a27448');g.addColorStop(1,'#5a3c22');c.fillStyle=g;c.fillRect(q.X-w/2,q.Y-h,w,h);c.fillStyle='#b88a58';c.beginPath();c.moveTo(q.X-w/2,q.Y-h);c.lineTo(q.X,q.Y-h-6*z);c.lineTo(q.X+w/2,q.Y-h);c.fill();c.strokeStyle='rgba(30,18,8,.5)';c.lineWidth=.8*z;c.beginPath();c.moveTo(q.X-w/2,q.Y-h);c.lineTo(q.X-w/2,q.Y);c.stroke()}
   c.strokeStyle='#3a2616';c.lineWidth=2.2*z;c.beginPath();c.moveTo(a.X,a.Y-11*z);c.lineTo(b.X,b.Y-11*z);c.moveTo(a.X,a.Y-21*z);c.lineTo(b.X,b.Y-21*z);c.stroke();break}
- case'well':{const g=c.createLinearGradient(p.X-16*z,0,p.X+16*z,0);g.addColorStop(0,'#b0aa9e');g.addColorStop(1,'#6f6a62');c.fillStyle=g;c.fillRect(p.X-16*z,p.Y-13*z,32*z,13*z);ell(p.X,p.Y,16*z,6.5*z);
+ case'well':{c.save();c.translate(p.X,p.Y);c.scale(WS,WS);c.translate(-p.X,-p.Y);const g=c.createLinearGradient(p.X-16*z,0,p.X+16*z,0);g.addColorStop(0,'#b0aa9e');g.addColorStop(1,'#6f6a62');c.fillStyle=g;c.fillRect(p.X-16*z,p.Y-13*z,32*z,13*z);ell(p.X,p.Y,16*z,6.5*z);
   c.strokeStyle='rgba(40,35,30,.45)';c.lineWidth=.8*z;c.beginPath();for(const yy of [-9,-4.5])c.moveTo(p.X-16*z,p.Y+yy*z),c.lineTo(p.X+16*z,p.Y+yy*z);for(let k=-3;k<=3;k++){const xx=p.X+k*5*z+(k%2?2.5*z:0);c.moveTo(xx,p.Y-13*z);c.lineTo(xx,p.Y-9*z)}c.stroke();
   c.fillStyle='#c4beb2';ell(p.X,p.Y-13*z,16*z,6.5*z);c.fillStyle='#1d3a52';ell(p.X,p.Y-13*z,11.5*z,4.4*z);c.fillStyle='rgba(150,200,240,.4)';ell(p.X-3*z,p.Y-14*z,4*z,1.3*z);
   c.fillStyle='#5a3c22';c.fillRect(p.X-15*z,p.Y-42*z,3.4*z,30*z);c.fillRect(p.X+11.6*z,p.Y-42*z,3.4*z,30*z);c.strokeStyle='#4a3020';c.lineWidth=2*z;c.beginPath();c.moveTo(p.X-14*z,p.Y-34*z);c.lineTo(p.X+14*z,p.Y-34*z);c.stroke();
-  c.strokeStyle='#d8cdb0';c.lineWidth=.8*z;c.beginPath();c.moveTo(p.X+2*z,p.Y-34*z);c.lineTo(p.X+2*z,p.Y-22*z);c.stroke();c.fillStyle='#6b4423';c.fillRect(p.X-.5*z,p.Y-22*z,5*z,5*z);break}
+  c.strokeStyle='#d8cdb0';c.lineWidth=.8*z;c.beginPath();c.moveTo(p.X+2*z,p.Y-34*z);c.lineTo(p.X+2*z,p.Y-22*z);c.stroke();c.fillStyle='#6b4423';c.fillRect(p.X-.5*z,p.Y-22*z,5*z,5*z);c.restore();break}
  case'lamp':{c.fillStyle='#2a2a2e';c.fillRect(p.X-3*z,p.Y-4*z,6*z,4*z);c.fillRect(p.X-1.4*z,p.Y-40*z,2.8*z,38*z);c.strokeStyle='#2a2a2e';c.lineWidth=1.4*z;c.beginPath();c.arc(p.X+3*z,p.Y-40*z,3*z,Math.PI,0);c.stroke();
   const on=N>.12;c.fillStyle='#1e1e22';c.beginPath();c.moveTo(p.X-5.5*z,p.Y-46*z);c.lineTo(p.X,p.Y-51*z);c.lineTo(p.X+5.5*z,p.Y-46*z);c.fill();c.fillStyle=on?'#ffd27a':'#c8d0d4';c.fillRect(p.X-4*z,p.Y-46*z,8*z,9*z);c.strokeStyle='#1e1e22';c.lineWidth=1*z;c.strokeRect(p.X-4*z,p.Y-46*z,8*z,9*z);c.beginPath();c.moveTo(p.X,p.Y-46*z);c.lineTo(p.X,p.Y-37*z);c.stroke();
   if(on){c.fillStyle='#fff3c0';ell(p.X,p.Y-41*z,1.6*z,2.4*z);addLight(p.X,p.Y-41*z,170*z,.95,'255,200,120')}break}
@@ -917,7 +917,7 @@ function boxOf(it){if(it.b){const b=it.b;return [b.x,b.x+b.w,b.y,b.y+b.h,b.wh+b.
  if(it.o){const o=it.o,x=o.x,y=o.y;
   if(o.t==='fence')return o.o==='h'?[x,x+1,y+.5,y+.5,40]:[x+.5,x+.5,y,y+1,40];
   if(o.t==='rail')return o.s?[x,x+1,y+1,y+1,20]:[x,x+1,y,y,20];
-  return [x,x+1,y,y+1,o.t==='tree'||o.t==='pine'||o.t==='birch'?150:70]}
+  return [x,x+1,y,y+1,o.t==='tree'||o.t==='pine'||o.t==='birch'?150:o.t==='well'?100:70]}
  return [it.px-.25,it.px+.25,it.py-.25,it.py+.25,80]}
 function depthSort(L){const n=L.length;L.sort((a,b)=>a.k-b.k);
  const bx=L.map(it=>{const q=boxOf(it),l=iso(q[0],q[3]).X,r=iso(q[1],q[2]).X,bt=iso(q[1],q[3]).Y,tp=iso(q[0],q[2]).Y-q[4]*z;return [q[0],q[1],q[2],q[3],l,r,tp,bt]});
@@ -1165,7 +1165,7 @@ const TRAIN={
 function talk(n){P.tgt=null;P.path=null;const st_=()=>talk(n);
  if(n.id==='ulrico'){
   const [qt,qo]=questOpts('gosmas',n.n,'Bem-vindo à Estalagem do Javali Dourado! Sente e descanse. Poções e mantimentos você encontra na Loja de Itens da Mercadora Iara, logo ali.');
-  dlg(n.n,qt,qo.concat([['Alugar quarto e dormir até o amanhecer (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=7;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();toast('Bom dia!','Você dormiu na estalagem e recuperou as forças');save()},P.gold<5],['Ficar na estalagem até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]]))}
+  dlg(n.n,qt,qo.concat([['Alugar quarto e dormir 8 horas (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=(G.hour+8)%24;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();const hh=Math.floor(G.hour),mi=Math.floor((G.hour-hh)*60);toast(G.hour>=5&&G.hour<12?'Bom dia!':'Você acordou','Dormiu 8 horas na estalagem e recuperou as forças. Agora são '+String(hh).padStart(2,'0')+':'+String(mi).padStart(2,'0')+'.');save()},P.gold<5],['Ficar na estalagem até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]]))}
  else if(n.id==='doroteia')dlg(n.n,'O fogo da forja está quente. Armas, armaduras, elmos, escudos e acessórios: tudo feito aqui. Também compro o que você não usa mais.',[['Comprar equipamentos',()=>openShop('equip','buy')],['Vender equipamentos',()=>openShop('equip','sell')]]);
  else if(n.id==='iara')dlg(n.n,'Poções, elixires e pergaminhos! Tudo o que um aventureiro precisa para voltar inteiro.',[['Comprar consumíveis',()=>openShop('cons','buy')],['Vender consumíveis',()=>openShop('cons','sell')]]);
  else if(n.school){const S=SCHOOL[n.school],nl=SKL[n.school].filter(k=>!P.learn.includes(k.id)).length;
