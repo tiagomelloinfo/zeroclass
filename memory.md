@@ -10,7 +10,7 @@ está organizado, as decisões já tomadas e o que ficou pendente. **Atualize ao
 - Repositório: `tiagomelloinfo/zeroclass`, público. Jogo online via GitHub Pages: https://tiagomelloinfo.github.io/zeroclass/
   (Pages publica a raiz do `main`; cada push no `main` atualiza o site em 1–2 min).
 - Origem: um artefato do Claude chamado "Zeroclass" (slug `c44267d0-dad5-4df2-8d6e-b647053950a8`).
-  O artefato ficou na versão antiga (com raças e classes); o repositório é a fonte da verdade agora.
+  O repositório é a fonte da verdade; o artefato recebe uma cópia do `index.html` a cada atualização.
 - Idioma de tudo (jogo, textos, commits, conversa com o dono): **português do Brasil**.
 
 ## Arquivos
@@ -112,4 +112,4 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
 - Preços, bônus e níveis mínimos foram escolhas do Claude: o dono pode querer ajustar o balanceamento.
 - Não há limite de nível nem conteúdo depois de derrotar Grakk.
 - Código morto da versão antiga ainda existe sem uso: tipos `summon`, `turret`, `aura`, `hot` e o desenho de aliados (`ALLY`).
-- O artefato "Zeroclass" no Claude não foi atualizado com a versão nova (oferecido, sem resposta).
+- O artefato "Zeroclass" no Claude espelha o `index.html` do `main`: ao mudar o jogo, republicar o artefato também (publish_files com `index.html`).
