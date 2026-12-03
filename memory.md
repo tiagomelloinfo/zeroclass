@@ -30,7 +30,10 @@ a pedido do dono; continua no histórico do git.
 - Canvas 2D desenhado por código (nenhuma imagem): tiles isométricos, personagens (`hum()`), lobos, gosmas, prédios.
 - Todo o script fica dentro de um bloco `{ ... }`: nada vaza para `window`.
 - Progresso no `localStorage`, chave `brumaclara_save_v2` (salva a cada 15s, ao fechar a aba e em ações importantes).
-- Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 24 e 48 nos dois eixos, praça 31–41, poço em 36,36.
+- Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 22 e 50 nos dois eixos (`VA`/`VB`), portões em 35–37, praça 31–41, poço em 36,36.
+- Ruas do vilarejo calçadas (tile 5): anel em volta da praça (linhas/colunas 29–30 e 42–43), cruz principal (35–37) e viela na muralha sul (48–49).
+  As portas dos prédios ficam na face `y+h` (viradas para +y), por isso cada prédio tem uma rua ou fileira livre logo abaixo.
+- As quatro estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas do mapa; `EXITS` dispara o aviso ao chegar perto.
 
 ## Mapa do código (`index.html`)
 
@@ -70,9 +73,13 @@ eq {wep,off,head,body,acc}, learn [ids de SK], bar [4 ids|null], q/qp (missões)
 
 ## Conteúdo atual
 
-- **NPCs** (posição x,y): Bertoldo 43.5,46.5 (missão Grakk) · Doroteia 44.5,30.5 (equipamentos) · Ulrico 28.5,30.5 (quarto, boatos) ·
-  Liane 31.6,43.5 (bênção, missão gosmas) · Tomás 34.5,26.5 (missão bandidos) · Marta 21.5,15.5 (missão lobos, fora do vilarejo) ·
-  Iara 33.5,34.5 · Orvel 29.5,38.5 · Kaela 38.5,28.5 · Bran 46.5,34.5 · Vesper 29.5,46.5. Lojas e mestres aparecem em lilás no minimapa.
+- **Prédios** (x,y,w,h): Estalagem do Javali Dourado 23,24,5,4 · Loja de Itens 31,25,4,3 · Ferraria 44,24,4,4 · Casa do Arquimago 24,31,3,3 ·
+  Cabana do Caçador 45,31,3,3 · Templo da Aurora 23,44,5,4 · Casa do Ancião 45,44,4,4 · 4 casas sem dono. Campo de treino da Kaela (bonecos `dummy`) em 38–41,23–28.
+  Placas com texto (`sign2`) na frente da Estalagem, da Loja de Itens e da Ferraria; placa suspensa no prédio via `sign` (1 caneca, 2 bigorna, 3 poção).
+- **NPCs** (posição x,y): Bertoldo 46.5,48.5 (missão Grakk) · Doroteia 47.5,28.5 (equipamentos) · Ulrico 27.5,28.5 (quarto, boatos, missão gosmas) ·
+  Tomás 33.5,23.5 (missão bandidos) · Marta 21.5,15.5 (missão lobos, fora do vilarejo) · Iara 34.5,28.5 (na porta da Loja de Itens) ·
+  Orvel 27.5,33.5 · Kaela 39.5,26.5 · Bran 46.5,34.5 · Vesper 28.5,46.5. Lojas e mestres aparecem em lilás no minimapa.
+  A Sacerdotisa Liane foi removida a pedido do dono; ao morrer, o jogador desperta na frente do templo (25.5,48.5).
 - **Escolas**: magia (8 habilidades, sem requisito), esgrima (7, arma corpo a corpo), arquearia (6, arco), furto (6; veneno e passo sombrio pedem corpo a corpo).
   Tipos de efeito novos: `steal` (Furtar/Pilhagem; cada inimigo só uma vez, `e.robbed`) e buff `hide` (Bomba de Fumaça: inimigos não notam o jogador; qualquer golpe revela).
 - **Equipamentos**: 29 peças em 5 espaços. Arma define `type` (melee/ranged/magic), alcance e velocidade. `two:1` = duas mãos (bloqueia escudo).
@@ -106,6 +113,12 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
     telas de equipamento e itens, lojas (Iara, Doroteia), mestres (Orvel, Kaela, Bran, Vesper), habilidades de furto.
     Save mudou para `brumaclara_save_v2` (saves antigos deixam de aparecer).
   - Criado este `memory.md` e o `CLAUDE.md` que aponta para ele.
+  - Artefato "Zeroclass" republicado com a versão nova.
+- **Sessão 1, parte 2 (2026-12-03)**: pedido em 5 itens.
+  - Removida a Sacerdotisa Liane (missão das gosmas passou para o Estalajadeiro Ulrico; texto de morte reescrito).
+  - Vilarejo redesenhado: muralha de 24–48 para 22–50, ruas calçadas em anel, quarteirões com grama entre as casas.
+  - Placas com texto na Estalagem (a Taverna virou Estalagem) e na Ferraria; a Mercadora Iara ganhou a Loja de Itens.
+  - Barricadas e placas "ESTRADA FECHADA" nas saídas norte, sul, leste e oeste, com aviso na tela.
 
 ## Ideias e pendências (não pedidas ainda)
 

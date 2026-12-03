@@ -211,7 +211,7 @@ body.touch .ab .k{display:none}
   <div id="inv" class="modal hide"><div class="pan wide" id="invIn"></div></div>
   <div id="shop" class="modal hide"><div class="pan wide" id="shopIn"></div></div>
   <div id="death" class="modal hide"><div class="pan" style="text-align:center">
-    <h3>Você caiu em combate</h3><p>A Sacerdotisa Liane o encontrou e o levou ao Templo da Aurora. Você perdeu parte do seu ouro.</p>
+    <h3>Você caiu em combate</h3><p>Moradores de Pedravelha encontraram você e o levaram ao Templo da Aurora. Você perdeu parte do seu ouro.</p>
     <div class="btns" style="justify-content:center"><button class="pbtn" id="bRes">Despertar no templo</button></div></div></div>
 </div>
 
@@ -297,10 +297,10 @@ const CONS={
  retorno:{n:'Pergaminho de Retorno',price:25,col:'#e6c55a',scroll:1,d:'Leva você à praça do vilarejo'}};
 const K=(id,n,lv,cost,cd,t,o,d)=>Object.assign({id,n,lv,cost,cd,t,d},o);
 const SCHOOL={
- mago:{n:'Magia',npc:'Arquimago Orvel',where:'ao lado da casa a oeste da praça',req:null},
- espada:{n:'Esgrima',npc:'Mestra da Espada Kaela',where:'no norte do vilarejo, perto do guarda',req:'melee'},
- arco:{n:'Arquearia',npc:'Caçador Bran',where:'no portão leste',req:'bow'},
- furto:{n:'Furto',npc:'Gatuno Vesper',where:'no beco atrás do templo',req:null}};
+ mago:{n:'Magia',npc:'Arquimago Orvel',where:'na casa de telhado roxo, a oeste da praça',req:null},
+ espada:{n:'Esgrima',npc:'Mestra da Espada Kaela',where:'no campo de treino, ao norte da praça',req:'melee'},
+ arco:{n:'Arquearia',npc:'Caçador Bran',where:'na cabana junto ao portão leste',req:'bow'},
+ furto:{n:'Furto',npc:'Gatuno Vesper',where:'no beco ao lado do templo',req:null}};
 const REQN={melee:'arma corpo a corpo',bow:'arco'};
 const SKL={
  mago:[K('faisca','Faísca',1,8,3.5,'proj',{mult:1.8,dot:1,col:'#ff8a3a',price:30},'Projétil de fogo: 180% de dano e queimadura'),
@@ -352,34 +352,45 @@ const T=new Uint8Array(MW*MW),BL=new Uint8Array(MW*MW),CR=new Uint8Array(MW*MW);
 const idx=(i,j)=>j*MW+i,inb=(i,j)=>i>=0&&j>=0&&i<MW&&j<MW;
 const wk=(i,j)=>inb(i,j)&&!BL[idx(i,j)];
 let OBJ=[];const BLD=[];
-const CLEAR=[[65,20,6],[50,62,5],[21.5,15.5,2],[36,36,3]];
+const CLEAR=[[65,20,6],[50,62,5],[21.5,15.5,2],[36,36,3]],VA=22,VB=50;
+const EXITS=[[36.5,4.5],[36.5,67.5],[4.5,36.5],[67.5,36.5]];
 function gen(){
  const R=mul(1337);
  for(let j=0;j<MW;j++)for(let i=0;i<MW;i++){const n=noise(i*.11,j*.11);T[idx(i,j)]=(n<.38&&dist(i,j,36,36)>20)?7:0}
  for(let j=0;j<MW;j++){const cx=57+Math.sin(j*.17)*2.2+Math.sin(j*.05+1)*3;for(let i=0;i<MW;i++){const dx=Math.abs(i+.5-cx);if(dx<1.7)T[idx(i,j)]=2;else if(dx<2.6)T[idx(i,j)]=3}}
  for(let j=0;j<MW;j++)for(let i=0;i<MW;i++){const e=((i-17.5)/5)**2+((j-54.5)/3.8)**2;if(e<1)T[idx(i,j)]=2;else if(e<1.5&&T[idx(i,j)]!==2)T[idx(i,j)]=3}
  for(let k=0;k<MW;k++)for(let w=35;w<=37;w++){for(const [i,j] of [[w,k],[k,w]]){T[idx(i,j)]=T[idx(i,j)]===2?6:1}}
+ /* ruas calçadas: anel em volta da praça (29-30 e 42-43), cruz principal (35-37) e viela junto à muralha sul (48-49) */
+ for(let k=23;k<=49;k++){for(const w of [29,30,35,36,37,42,43]){T[idx(w,k)]=5;T[idx(k,w)]=5}T[idx(k,48)]=5;T[idx(k,49)]=5}
  for(let j=31;j<=41;j++)for(let i=31;i<=41;i++)T[idx(i,j)]=5;
  for(const [x,y,w,h,c] of [[8,9,13,12,1],[6,26,12,7,3],[41,7,10,10,2]])for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){T[idx(i,j)]=4;CR[idx(i,j)]=c}
  const tower=(i,j,g)=>{BLD.push({x:i,y:j,w:1,h:1,wh:54,rh:22,wall:'#7d5a36',roof:'#5a3b24',pyr:1,wood:1,gate:g});BL[idx(i,j)]=1};
- const wall=(i,j,o)=>{const k=o==='h'?i:j;const corner=(i===24||i===48)&&(j===24||j===48);if(corner||k===34||k===38)return tower(i,j,!corner);if(k>=35&&k<=37)return;OBJ.push({t:'fence',x:i,y:j,o});BL[idx(i,j)]=1};
- for(let k=24;k<=48;k++){wall(k,24,'h');wall(k,48,'h');if(k!==24&&k!==48){wall(24,k,'v');wall(48,k,'v')}}
+ const wall=(i,j,o)=>{const k=o==='h'?i:j;const corner=(i===VA||i===VB)&&(j===VA||j===VB);if(corner||k===34||k===38)return tower(i,j,!corner);if(k>=35&&k<=37)return;OBJ.push({t:'fence',x:i,y:j,o});BL[idx(i,j)]=1};
+ for(let k=VA;k<=VB;k++){wall(k,VA,'h');wall(k,VB,'h');if(k!==VA&&k!==VB){wall(VA,k,'v');wall(VB,k,'v')}}
  const B=[
-  {n:'Taverna do Javali Dourado',x:26,y:26,w:5,h:4,wh:34,rh:26,wall:'#d8c49c',roof:'#9c4430',chim:1,sign:1},
-  {n:'Ferraria',x:42,y:26,w:4,h:4,wh:30,rh:20,wall:'#a7a093',roof:'#5b5f66',chim:1,sign:2,shut:'#4a4a4a',flow:0},
-  {n:'Templo da Aurora',x:26,y:42,w:5,h:4,wh:48,rh:30,wall:'#ece6d6',roof:'#4b6c9a',sym:1,door:.3,shut:0,flow:0},
-  {n:'Casa do Ancião',x:42,y:42,w:4,h:4,wh:32,rh:24,wall:'#d4bf95',roof:'#4f7a3e',chim:1},
-  {x:26,y:31,w:3,h:3,wh:26,rh:20,wall:'#cdb58d',roof:'#8a5a3a'},{x:26,y:39,w:3,h:2,wh:24,rh:16,wall:'#d9c9a6',roof:'#a0522d'},
-  {x:44,y:31,w:3,h:3,wh:26,rh:20,wall:'#c9b48e',roof:'#6b4f8a'},{x:44,y:38,w:3,h:2,wh:24,rh:16,wall:'#d6c3a0',roof:'#9c4430'},
-  {x:31,y:25,w:3,h:2,wh:24,rh:16,wall:'#d2bf98',roof:'#5b7a45'},{x:39,y:25,w:3,h:2,wh:24,rh:16,wall:'#cfbb93',roof:'#8a5a3a'},
-  {x:31,y:46,w:3,h:2,wh:24,rh:16,wall:'#d4c19c',roof:'#4b6c9a'},{x:39,y:46,w:3,h:2,wh:24,rh:16,wall:'#cdb88f',roof:'#a0522d'}];
+  {n:'Estalagem do Javali Dourado',x:23,y:24,w:5,h:4,wh:34,rh:26,wall:'#d8c49c',roof:'#9c4430',chim:1,sign:1},
+  {n:'Loja de Itens',x:31,y:25,w:4,h:3,wh:28,rh:20,wall:'#e3d3ae',roof:'#2e6da4',sign:3,shut:'#2e6da4'},
+  {n:'Ferraria',x:44,y:24,w:4,h:4,wh:30,rh:20,wall:'#a7a093',roof:'#5b5f66',chim:1,sign:2,shut:'#4a4a4a',flow:0},
+  {n:'Casa do Arquimago',x:24,y:31,w:3,h:3,wh:30,rh:24,wall:'#cdb58d',roof:'#4a3a8a'},
+  {n:'Cabana do Caçador',x:45,y:31,w:3,h:3,wh:24,rh:18,wall:'#b8986a',roof:'#4f6a34',chim:1},
+  {x:24,y:38,w:3,h:2,wh:24,rh:16,wall:'#d9c9a6',roof:'#a0522d'},{x:45,y:38,w:3,h:2,wh:24,rh:16,wall:'#d6c3a0',roof:'#9c4430'},
+  {n:'Templo da Aurora',x:23,y:44,w:5,h:4,wh:48,rh:30,wall:'#ece6d6',roof:'#4b6c9a',sym:1,door:.3,shut:0,flow:0},
+  {x:31,y:45,w:3,h:2,wh:24,rh:16,wall:'#d4c19c',roof:'#4b6c9a'},{x:39,y:45,w:3,h:2,wh:24,rh:16,wall:'#cdb88f',roof:'#a0522d'},
+  {n:'Casa do Ancião',x:45,y:44,w:4,h:4,wh:32,rh:24,wall:'#d4bf95',roof:'#4f7a3e',chim:1}];
  for(const b of B){if(b.shut===undefined)b.shut=['#5a6e3a','#7a3a2a','#3a5a7a'][BLD.length%3];if(b.flow===undefined)b.flow=BLD.length%2;BLD.push(b);for(let j=b.y;j<b.y+b.h;j++)for(let i=b.x;i<b.x+b.w;i++)BL[idx(i,j)]=1}
  const put=(t,i,j,bl=1,ex={})=>{OBJ.push({t,x:i,y:j,...ex});if(bl)BL[idx(i,j)]=1};
- put('well',36,36);for(const [i,j] of [[32,32],[40,32],[32,40],[40,40]])put('lamp',i,j);
- put('stall',33,39,1,{c:'#c0392b'});put('stall',39,33,1,{c:'#2e6da4'});put('stall',33,33,1,{c:'#d4a017'});
- put('anvil',43,30);put('crate',31,28);put('barrel',31,29);put('barrel',46,28);put('crate',46,29);put('hay',30,45);
+ put('well',36,36);for(const [i,j] of [[32,32],[40,32],[32,40],[40,40],[28,34],[44,34],[28,38],[44,38]])put('lamp',i,j);
+ put('stall',33,39,1,{c:'#c0392b'});put('stall',39,33,1,{c:'#2e6da4'});put('stall',33,33,1,{c:'#d4a017'});put('board',39,39);put('bench',33,41);
+ put('crate',28,24);put('barrel',28,25);put('cart',28,26);
+ put('anvil',48,26);put('logs',49,24);put('barrel',49,27);put('crate',48,24);
+ put('dummy',39,24);put('dummy',41,24);put('hay',41,27);
+ put('hay',28,44);put('crate',28,45);
+ put('sign2',23,28,1,{txt:'ESTALAGEM'});put('sign2',31,28,1,{txt:'LOJA DE ITENS'});put('sign2',44,28,1,{txt:'FERRARIA'});
  for(const [i,j] of [[14,15],[12,29],[46,12]])put('scare',i,j);
- put('cart',29,32);put('board',38,38);put('logs',47,29);put('bench',33,41);put('sign',33,21);put('sign',51,33);for(const [i,j] of [[29,34],[43,34],[25,44],[47,44],[30,37]])put('flowers',i,j,0);
+ put('sign',33,21);put('sign',51,33);for(const [i,j] of [[27,40],[44,41],[34,47],[38,47],[49,33]])put('flowers',i,j,0);
+ /* saídas fechadas nas pontas das quatro estradas */
+ for(let w=35;w<=37;w++){put('barrier',w,3,1,{o:'h'});put('barrier',w,68,1,{o:'h'});put('barrier',3,w,1,{o:'v'});put('barrier',68,w,1,{o:'v'})}
+ for(const [i,j] of [[34,4],[38,67],[4,38],[67,34]])put('sign2',i,j,1,{txt:'ESTRADA FECHADA',red:1});
  for(const [i,j] of [[21,11],[22,12],[19,22],[52,9],[52,15],[18,34]])put('hay',i,j);
  for(let j=0;j<MW;j++)for(let i=0;i<MW;i++){if(dist(i,j,65,20)<3.2||dist(i,j,50,62)<2.8)T[idx(i,j)]=1}
  for(const [i,j] of [[63,18],[67,18],[64,23],[68,22]])put('tent',i,j,1,{c:'#7a6a3a'});put('fire',65,21);
@@ -403,17 +414,16 @@ gen();
 
 /* ---------- NPCs ---------- */
 const NPC=[
- {id:'bertoldo',n:'Ancião Bertoldo',x:43.5,y:46.5,q:'grakk',o:{skin:'#e0b48c',robe:1,body:'#4f6b3e',trim:'#d4b050',hair:'#e8e8e8',beard:1,beardc:'#eeeeee',wep:'staff',pc:'#bfe0ff'}},
- {id:'doroteia',n:'Ferreira Doroteia',x:44.5,y:30.5,o:{skin:'#c98e65',body:'#6a5040',tabard:'#4a3020',sym:0,hair:'#3a2418',long:1,sleeve:'#c98e65',wep:'hammer',leg:'#3a2f28'}},
- {id:'ulrico',n:'Taberneiro Ulrico',x:28.5,y:30.5,o:{skin:'#e8c09a',body:'#8a3b2a',tabard:'#ece4d2',sym:0,hair:'#6b4a2a',beard:1,leg:'#3a2f28'}},
- {id:'liane',n:'Sacerdotisa Liane',x:31.6,y:43.5,q:'gosmas',o:{skin:'#f0d2b0',robe:1,body:'#ece6d6',trim:'#d4a017',hair:'#d9b04a',long:1,halo:1,wep:'staff',pc:'#fff1a8'}},
- {id:'tomas',n:'Guarda Tomás',x:34.5,y:26.5,q:'bandidos',o:{skin:'#d9a57f',armor:'plate',body:'#7d8794',tabard:'#2e5a9a',trim:'#d4b050',hat:'helm',hatc:'#8a94a2',shield:'#2e5a9a',wep:'sword',leg:'#555a60'}},
+ {id:'bertoldo',n:'Ancião Bertoldo',x:46.5,y:48.5,q:'grakk',o:{skin:'#e0b48c',robe:1,body:'#4f6b3e',trim:'#d4b050',hair:'#e8e8e8',beard:1,beardc:'#eeeeee',wep:'staff',pc:'#bfe0ff'}},
+ {id:'doroteia',n:'Ferreira Doroteia',x:47.5,y:28.5,o:{skin:'#c98e65',body:'#6a5040',tabard:'#4a3020',sym:0,hair:'#3a2418',long:1,sleeve:'#c98e65',wep:'hammer',leg:'#3a2f28'}},
+ {id:'ulrico',n:'Estalajadeiro Ulrico',x:27.5,y:28.5,q:'gosmas',o:{skin:'#e8c09a',body:'#8a3b2a',tabard:'#ece4d2',sym:0,hair:'#6b4a2a',beard:1,leg:'#3a2f28'}},
+ {id:'tomas',n:'Guarda Tomás',x:33.5,y:23.5,q:'bandidos',o:{skin:'#d9a57f',armor:'plate',body:'#7d8794',tabard:'#2e5a9a',trim:'#d4b050',hat:'helm',hatc:'#8a94a2',shield:'#2e5a9a',wep:'sword',leg:'#555a60'}},
  {id:'marta',n:'Fazendeira Marta',x:21.5,y:15.5,q:'lobos',o:{skin:'#e2b08a',body:'#7a8a3a',tabard:'#d8c8a0',sym:0,hair:'#8a3a1a',long:1,hat:'straw',leg:'#5a4a30'}},
- {id:'iara',n:'Mercadora Iara',x:33.5,y:34.5,shop:1,o:{skin:'#d9a57f',body:'#c08a3a',tabard:'#7a3a2a',sym:0,hair:'#2a1a10',long:1,leg:'#5a4030',pouch:1,scarf:'#2e6da4'}},
- {id:'orvel',n:'Arquimago Orvel',x:29.5,y:38.5,school:'mago',o:{skin:'#e8c09a',robe:1,body:'#2f4f9a',trim:'#e6c55a',hat:'wizard',hatc:'#2f4f9a',beard:1,beardc:'#e8e8e8',hair:'#e8e8e8',wep:'staff',pc:'#9fc4ff'}},
- {id:'kaela',n:'Mestra da Espada Kaela',x:38.5,y:28.5,school:'espada',o:{skin:'#e2b08a',armor:'plate',body:'#8a96a8',trim:'#a02a2a',hair:'#a0422a',long:1,cape:'#7a1f1f',leg:'#555a60',boot:'#3a3a40',wep:'sword'}},
+ {id:'iara',n:'Mercadora Iara',x:34.5,y:28.5,shop:1,o:{skin:'#d9a57f',body:'#c08a3a',tabard:'#7a3a2a',sym:0,hair:'#2a1a10',long:1,leg:'#5a4030',pouch:1,scarf:'#2e6da4'}},
+ {id:'orvel',n:'Arquimago Orvel',x:27.5,y:33.5,school:'mago',o:{skin:'#e8c09a',robe:1,body:'#2f4f9a',trim:'#e6c55a',hat:'wizard',hatc:'#2f4f9a',beard:1,beardc:'#e8e8e8',hair:'#e8e8e8',wep:'staff',pc:'#9fc4ff'}},
+ {id:'kaela',n:'Mestra da Espada Kaela',x:39.5,y:26.5,school:'espada',o:{skin:'#e2b08a',armor:'plate',body:'#8a96a8',trim:'#a02a2a',hair:'#a0422a',long:1,cape:'#7a1f1f',leg:'#555a60',boot:'#3a3a40',wep:'sword'}},
  {id:'bran',n:'Caçador Bran',x:46.5,y:34.5,school:'arco',o:{skin:'#c98e65',armor:'leather',body:'#4f6a34',hat:'feather',hatc:'#3f5a2a',hair:'#3a2418',beard:1,cape:'#3f5a2a',leg:'#4a3a28',pouch:1,wep:'bow'}},
- {id:'vesper',n:'Gatuno Vesper',x:29.5,y:46.5,school:'furto',o:{skin:'#e0b48c',armor:'leather',body:'#2a2724',hat:'hood',hatc:'#1e1c1a',cape:'#22201e',leg:'#2a2622',pouch:1,wep:'dagger',scarf:'#5a1a2a'}}];
+ {id:'vesper',n:'Gatuno Vesper',x:28.5,y:46.5,school:'furto',o:{skin:'#e0b48c',armor:'leather',body:'#2a2724',hat:'hood',hatc:'#1e1c1a',cape:'#22201e',leg:'#2a2622',pouch:1,wep:'dagger',scarf:'#5a1a2a'}}];
 for(const n of NPC)clearArea(n.x,n.y,1.6);
 
 /* ---------- INIMIGOS ---------- */
@@ -738,6 +748,19 @@ function drawObj(o,al){
  case'sign':{c.fillStyle='rgba(10,20,5,.2)';ell(p.X+2*z,p.Y,6*z,2.4*z);c.fillStyle='#5a3c22';c.fillRect(p.X-1.6*z,p.Y-36*z,3.2*z,36*z);for(const [dy,d] of [[-33,1],[-25,-1]]){c.fillStyle='#a07a4a';c.beginPath();c.moveTo(p.X,p.Y+dy*z);c.lineTo(p.X+d*14*z,p.Y+dy*z);c.lineTo(p.X+d*17*z,p.Y+(dy+3)*z);c.lineTo(p.X+d*14*z,p.Y+(dy+6)*z);c.lineTo(p.X,p.Y+(dy+6)*z);c.fill();c.strokeStyle='rgba(40,25,10,.6)';c.lineWidth=.8*z;c.beginPath();c.moveTo(p.X+d*3*z,p.Y+(dy+3)*z);c.lineTo(p.X+d*12*z,p.Y+(dy+3)*z);c.stroke()}break}
  case'board':{c.fillStyle='rgba(10,20,5,.2)';ell(p.X+2*z,p.Y,14*z,4*z);c.fillStyle='#4a3020';c.fillRect(p.X-12*z,p.Y-34*z,3*z,34*z);c.fillRect(p.X+9*z,p.Y-34*z,3*z,34*z);c.fillStyle='#8a6238';c.fillRect(p.X-11*z,p.Y-32*z,22*z,16*z);c.fillStyle='#5a3c22';c.beginPath();c.moveTo(p.X-15*z,p.Y-32*z);c.lineTo(p.X,p.Y-39*z);c.lineTo(p.X+15*z,p.Y-32*z);c.fill();
   for(const [dx,dy,w,h] of [[-9,-30,7,8],[-1,-29,6,6],[6,-30,4,9],[-6,-21,9,4]]){c.fillStyle='#efe6cc';c.fillRect(p.X+dx*z,p.Y+dy*z,w*z,h*z);c.fillStyle='#c0392b';ell(p.X+(dx+w/2)*z,p.Y+(dy+.6)*z,.8*z,.8*z)}break}
+ case'sign2':{c.font=`800 ${(10*z).toFixed(1)}px 'Alegreya Sans',sans-serif`;const tw=c.measureText(o.txt).width,w=tw+12*z,h=15*z,top=p.Y-42*z,bc=o.red?'#8a2a1e':'#8a6238';
+  c.fillStyle='rgba(10,20,5,.22)';ell(p.X+3*z,p.Y,w*.55,4*z);c.fillStyle='#4a3020';for(const d of [-1,1])c.fillRect(p.X+d*(w/2-5*z)-1.6*z,top+h-2*z,3.2*z,p.Y-top-h+2*z);
+  c.fillStyle=shade(bc,-.35);rr(p.X-w/2-1.5*z,top-1.5*z,w+3*z,h+3*z,3*z);c.fill();c.fillStyle=bc;rr(p.X-w/2,top,w,h,2.5*z);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(p.X-w/2+2*z,top+1.5*z,w-4*z,1.4*z);
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='rgba(0,0,0,.45)';c.fillText(o.txt,p.X+.8*z,top+h/2+1*z);c.fillStyle=o.red?'#ffe9c0':'#f6e3ad';c.fillText(o.txt,p.X,top+h/2);c.textBaseline='alphabetic';
+  if(N>.3)addLight(p.X,top+h/2,40*z,.35,'255,200,120');break}
+ case'barrier':{const a=o.o==='h'?iso(o.x,o.y+.5):iso(o.x+.5,o.y),b=o.o==='h'?iso(o.x+1,o.y+.5):iso(o.x+.5,o.y+1);c.fillStyle='rgba(10,20,5,.25)';ell(p.X+2*z,p.Y+1*z,16*z,5*z);
+  c.strokeStyle='#4a3020';c.lineWidth=2.2*z;c.beginPath();for(const t of [.12,.88]){const q=lerpP(a,b,t);c.moveTo(q.X-5*z,q.Y+2*z);c.lineTo(q.X,q.Y-17*z);c.lineTo(q.X+5*z,q.Y+2*z)}c.stroke();
+  c.lineWidth=5.5*z;c.lineCap='butt';for(let k=0;k<6;k++){const q1=lerpP(a,b,k/6),q2=lerpP(a,b,(k+1)/6);c.strokeStyle=k%2?'#f2ead8':'#c0392b';c.beginPath();c.moveTo(q1.X,q1.Y-14*z);c.lineTo(q2.X,q2.Y-14*z);c.stroke()}c.lineCap='round';
+  c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=.8*z;c.beginPath();c.moveTo(a.X,a.Y-11*z);c.lineTo(b.X,b.Y-11*z);c.stroke();
+  c.fillStyle='#7a7468';ell(p.X+6*z,p.Y+1*z,4*z,2.6*z);c.fillStyle='#9a948a';ell(p.X+5*z,p.Y,2.6*z,1.6*z);break}
+ case'dummy':{c.fillStyle='rgba(10,20,5,.2)';ell(p.X+3*z,p.Y,8*z,3*z);c.fillStyle='#5a3c22';c.fillRect(p.X-1.6*z,p.Y-34*z,3.2*z,34*z);c.fillRect(p.X-11*z,p.Y-27*z,22*z,3*z);
+  c.fillStyle='#d8b860';rr(p.X-7*z,p.Y-30*z,14*z,18*z,5*z);c.fill();c.strokeStyle='#9a7a30';c.lineWidth=.8*z;c.stroke();for(const [r,col] of [[5.5,'#c0392b'],[3.8,'#f2ead8'],[2,'#c0392b']]){c.fillStyle=col;ell(p.X,p.Y-21*z,r*z,r*z)}
+  c.fillStyle='#e6c870';ell(p.X,p.Y-36*z,5*z,5*z);c.strokeStyle='#9a7a30';c.stroke();c.strokeStyle='#7a5a2a';c.lineWidth=1.2*z;c.beginPath();c.moveTo(p.X-4*z,p.Y-13*z);c.lineTo(p.X+4*z,p.Y-13*z);c.stroke();break}
  case'logs':{c.fillStyle='rgba(10,20,5,.25)';ell(p.X+2*z,p.Y,15*z,5*z);for(const [dx,dy] of [[-7,-4],[0,-4],[7,-4],[-3.5,-10],[3.5,-10],[0,-16]]){c.fillStyle='#6b4423';c.beginPath();c.arc(p.X+dx*z,p.Y+dy*z,4*z,0,6.29);c.fill();c.fillStyle='#c8a070';c.beginPath();c.arc(p.X+dx*z,p.Y+dy*z,2.8*z,0,6.29);c.fill();c.strokeStyle='#9a7448';c.lineWidth=.6*z;c.beginPath();c.arc(p.X+dx*z,p.Y+dy*z,1.4*z,0,6.29);c.stroke()}break}
  case'bench':{box(o.x+.1,o.y+.35,.8,.3,9*z,'#a07a4a','#8a6238','#6b4a2b');break}
  case'flowers':{c.fillStyle='#5a3c22';ell(p.X,p.Y,16*z,6*z);c.fillStyle='#3f7a2a';ell(p.X,p.Y-2*z,14*z,5*z);const R=mul(o.x*31+o.y);for(let k=0;k<14;k++){c.fillStyle=['#e86fa0','#f4e04d','#f2f2f2','#c0392b','#b48ef0'][k%5];ell(p.X+(R()-.5)*24*z,p.Y-2*z+(R()-.5)*8*z-R()*3*z,1.8*z,1.6*z)}break}
@@ -797,6 +820,7 @@ function drawBld(b,al){
   const ap=up(iso(x+w-.65,y+h-.65),TH+30*z);poly([up(T3,TH),up(T2,TH),ap],shade(b.roof,.1));poly([up(T2,TH),up(T1,TH),ap],shade(b.roof,-.25));c.fillStyle='#e6b54f';ell(ap.X,ap.Y-3*z,3*z,3*z);c.strokeStyle='#e6b54f';c.lineWidth=1.2*z;c.beginPath();c.moveTo(ap.X,ap.Y);c.lineTo(ap.X,ap.Y-10*z);c.stroke()}
  if(b.sign){const q=up(lerpP(D,C,(b.door??.5)+.28),wh*.92);c.strokeStyle='#2a2a2a';c.lineWidth=1.4*z;c.beginPath();c.moveTo(q.X,q.Y);c.lineTo(q.X+12*z,q.Y+4*z);c.moveTo(q.X+5*z,q.Y+2*z);c.lineTo(q.X+5*z,q.Y+6*z);c.moveTo(q.X+15*z,q.Y+5*z);c.lineTo(q.X+15*z,q.Y+7*z);c.stroke();c.fillStyle='#7a4a2a';c.fillRect(q.X+2*z,q.Y+6*z,17*z,12*z);c.strokeStyle='#d4b050';c.lineWidth=.8*z;c.strokeRect(q.X+2.6*z,q.Y+6.6*z,15.8*z,10.8*z);
   if(b.sign===1){c.fillStyle='#e6c55a';c.fillRect(q.X+7*z,q.Y+9*z,6*z,7*z);c.fillStyle='#fff';c.fillRect(q.X+7*z,q.Y+8.4*z,6*z,1.8*z);c.strokeStyle='#e6c55a';c.beginPath();c.arc(q.X+14*z,q.Y+12.5*z,2*z,-1.4,1.4);c.stroke()}
+  else if(b.sign===3){c.fillStyle='#e0574a';c.beginPath();c.arc(q.X+10.5*z,q.Y+13.5*z,3.4*z,0,6.29);c.fill();c.fillRect(q.X+9.3*z,q.Y+7.6*z,2.4*z,3.4*z);c.fillStyle='#f2ead8';c.fillRect(q.X+8.8*z,q.Y+7.2*z,3.4*z,1.2*z);c.fillStyle='rgba(255,255,255,.5)';ell(q.X+9.4*z,q.Y+12.4*z,1*z,1*z)}
   else{c.fillStyle='#c8ccd2';c.fillRect(q.X+5*z,q.Y+10*z,11*z,3*z);c.beginPath();c.moveTo(q.X+16*z,q.Y+10*z);c.lineTo(q.X+18*z,q.Y+11*z);c.lineTo(q.X+16*z,q.Y+12*z);c.fill();c.fillRect(q.X+8.5*z,q.Y+13*z,4*z,3*z)}}
  c.globalAlpha=1;
 }
@@ -1025,10 +1049,11 @@ P.atkT=Math.max(0,P.atkT-dt);P.flash-=dt;
  for(const t of TXT)t.t-=dt;TXT=TXT.filter(t=>t.t>0);
  if(MARK)MARK.t-=dt*1.5;
  const ar=areaAt(P.x,P.y);if(ar!==G.area){G.area=ar;toast(ar,'');$('#area').textContent=ar}
+ for(const g of EXITS){const n=dist(P.x,P.y,g[0],g[1])<4;if(n&&!g.on)toast('Estrada fechada','Este caminho ainda não leva a novas terras');g.on=n}
  G.saveT+=dt;if(G.saveT>15){G.saveT=0;save()}
  hud();
 }
-function areaAt(x,y){if(x>24&&x<49&&y>24&&y<49)return'Vilarejo de Pedravelha';if(dist(x,y,65,20)<9)return'Acampamento Goblin';if(dist(x,y,50,62)<8)return'Esconderijo dos Bandidos';if(dist(x,y,17.5,54.5)<9)return'Lago Espelhado';
+function areaAt(x,y){if(x>VA&&x<VB+1&&y>VA&&y<VB+1)return'Vilarejo de Pedravelha';if(dist(x,y,65,20)<9)return'Acampamento Goblin';if(dist(x,y,50,62)<8)return'Esconderijo dos Bandidos';if(dist(x,y,17.5,54.5)<9)return'Lago Espelhado';
  if(x>=55)return'Margem Leste do Rio';if(dist(x,y,14,15)<10||dist(x,y,12,29)<8)return'Campos de Trigo';if(dist(x,y,46,12)<8)return'Hortas do Norte';if(y>52)return'Estrada do Sul';return'Campos de Brumaclara'}
 
 /* ---------- HUD ---------- */
@@ -1048,15 +1073,15 @@ function dlg(who,txt,opts){G.dlg=1;G.pause=1;const d=$('#dlg');d.classList.remov
 function closeDlg(){G.dlg=0;setPause();$('#dlg').classList.add('hide');$('#acts').style.visibility='';$('#joy').style.visibility='';$('#hint').style.visibility='';cv.focus&&cv.focus()}
 const QTXT={
  lobos:['Os lobos estão destruindo minha colheita e assustando as galinhas! Derrote 6 lobos nos campos ao redor e eu te pago com ouro e poções.','Os lobos ainda rondam o trigo. Faltam {n}.','Que alívio! O trigo vai sobreviver ao inverno. Aqui está sua recompensa.','Graças a você, a colheita está segura.'],
- gosmas:['Gosmas surgiram no Lago Espelhado e envenenam a água que usamos nos rituais. Destrua 8 delas, aventureiro.','A água ainda está turva. Faltam {n} gosmas.','A Aurora sorri para você. Aceite esta oferenda.','O lago voltou a brilhar. Obrigada.'],
+ gosmas:['Gosmas surgiram no Lago Espelhado e sujam a água que uso na cerveja e na sopa. Destrua 8 delas e a casa paga.','A água ainda está turva. Faltam {n} gosmas.','Água limpa de novo! A estalagem agradece. Aceite esta recompensa.','O lago voltou a brilhar, e a cerveja também.'],
  bandidos:['Bandidos montaram um esconderijo ao sul da estrada e assaltam os mercadores. Derrote 5 deles.','Ainda há bandidos na estrada. Faltam {n}.','Bom trabalho! As caravanas podem voltar a passar.','A estrada do sul está tranquila, graças a você.'],
- grakk:['Grakk, o chefe goblin, ergueu um acampamento a leste do rio. É perigoso: recomendo estar no nível 3 ou mais. Derrote-o e salve Pedravelha.','Grakk ainda vive no acampamento a leste do rio, depois da ponte.','Você derrotou Grakk! Pedravelha lhe deve tudo. Leve esta recompensa, herói.','Seu nome será cantado na taverna por gerações.']};
+ grakk:['Grakk, o chefe goblin, ergueu um acampamento a leste do rio. É perigoso: recomendo estar no nível 3 ou mais. Derrote-o e salve Pedravelha.','Grakk ainda vive no acampamento a leste do rio, depois da ponte.','Você derrotou Grakk! Pedravelha lhe deve tudo. Leve esta recompensa, herói.','Seu nome será cantado na estalagem por gerações.']};
 function questOpts(id,who,intro){const s=P.q[id]||0,q=QS[id],tx=QTXT[id];
  if(s===0)return[tx[0],[['Aceitar missão: '+q.n,()=>{P.q[id]=1;P.qp[id]=0;updQuests();toast('Nova missão',q.n);closeDlg()}]]];
  if(s===1&&P.qp[id]<q.need)return[tx[1].replace('{n}',q.need-P.qp[id]),[]];
  if(s===1)return[tx[2],[['Receber recompensa ('+q.gold+' ouro, '+q.xp+' XP)',()=>{P.q[id]=3;P.gold+=q.gold;P.inv.pv+=q.pot;gainXP(q.xp);updQuests();save();toast('Recompensa recebida','+'+q.gold+' ouro, +'+q.xp+' XP');closeDlg()}]]];
  return[intro||tx[3],[]]}
-const RUM=['Dizem que Grakk tem medo de fogo... ou será que é só do meu ensopado?','Os lobos ficam mais ousados perto do trigo ao norte.','A ponte a leste é o único caminho seguro para atravessar o rio.','Um mercador jura que viu uma gosma do tamanho de uma carroça no lago.','Bandidos adoram a estrada do sul. Ande sempre com poções.','Aqui ninguém nasce sabendo lutar. Os mestres do vilarejo ensinam quem paga e tem coragem.','O tal Vesper vive no beco atrás do templo. Cuidado com a sua bolsa.'];
+const RUM=['Dizem que Grakk tem medo de fogo... ou será que é só do meu ensopado?','Os lobos ficam mais ousados perto do trigo ao norte.','A ponte a leste é o único caminho seguro para atravessar o rio.','Um mercador jura que viu uma gosma do tamanho de uma carroça no lago.','Bandidos adoram a estrada do sul. Ande sempre com poções.','Aqui ninguém nasce sabendo lutar. Os mestres do vilarejo ensinam quem paga e tem coragem.','O tal Vesper vive no beco ao lado do templo. Cuidado com a sua bolsa.','As estradas para fora do vale estão fechadas por barricadas. Dizem que um dia vão reabrir.'];
 const TRAIN={
  mago:'A magia não escolhe sangue nem berço, só paciência. Traga ouro e experiência e eu lhe ensino a dobrar o fogo, o gelo e o raio. Um cajado ou um manto ajudam a dar força aos feitiços.',
  espada:'Qualquer lâmina, maça ou machado serve, desde que você saiba usá-la. Minhas técnicas exigem uma arma corpo a corpo nas mãos.',
@@ -1064,12 +1089,12 @@ const TRAIN={
  furto:'Shh. Não fale alto. Ensino a aliviar bolsas alheias e a sumir na fumaça. Furtar funciona com qualquer arma; para as lâminas, traga algo afiado.'};
 function talk(n){P.tgt=null;P.path=null;const st_=()=>talk(n);
  if(n.id==='ulrico'){
-  dlg(n.n,'Bem-vindo ao Javali Dourado! Sente e descanse. Poções e mantimentos você encontra com a Mercadora Iara, na praça.',[['Alugar quarto e dormir até o amanhecer (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=7;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();toast('Bom dia!','Você dormiu na taverna e recuperou as forças');save()},P.gold<5],['Ficar na taverna até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]])}
+  const [qt,qo]=questOpts('gosmas',n.n,'Bem-vindo à Estalagem do Javali Dourado! Sente e descanse. Poções e mantimentos você encontra na Loja de Itens da Mercadora Iara, logo ali.');
+  dlg(n.n,qt,qo.concat([['Alugar quarto e dormir até o amanhecer (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=7;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();toast('Bom dia!','Você dormiu na estalagem e recuperou as forças');save()},P.gold<5],['Ficar na estalagem até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]]))}
  else if(n.id==='doroteia')dlg(n.n,'O fogo da forja está quente. Armas, armaduras, elmos, escudos e acessórios: tudo feito aqui. Também compro o que você não usa mais.',[['Comprar equipamentos',()=>openShop('equip','buy')],['Vender equipamentos',()=>openShop('equip','sell')]]);
  else if(n.id==='iara')dlg(n.n,'Poções, elixires e pergaminhos! Tudo o que um aventureiro precisa para voltar inteiro.',[['Comprar consumíveis',()=>openShop('cons','buy')],['Vender consumíveis',()=>openShop('cons','sell')]]);
  else if(n.school){const S=SCHOOL[n.school],nl=SKL[n.school].filter(k=>!P.learn.includes(k.id)).length;
   dlg(n.n,TRAIN[n.school]+(nl?'':' Você já aprendeu tudo o que eu sei.'),[['Aprender '+S.n.toLowerCase()+(nl?' ('+nl+' a aprender)':''),()=>openShop('train','buy',n.school)]])}
- else if(n.id==='liane'){const [t,o]=questOpts('gosmas');dlg(n.n,t,[['Receber a bênção da Aurora (cura completa)',()=>{P.hp=st.maxhp;P.mp=st.maxmp;burst(P.x,P.y,'#ffe27a',20,30);dlg(n.n,'Que a luz da Aurora guie seus passos.',[])}]].concat(o))}
  else if(n.id==='bertoldo'){const [t,o]=questOpts('grakk');dlg(n.n,t,o.concat([['Fale sobre Pedravelha',()=>dlg(n.n,'Pedravelha nasceu ao redor deste poço há trezentos anos. A paliçada nos protege, mas os campos lá fora estão cada vez mais perigosos. Se quiser aprender a lutar, procure nossos mestres: o Arquimago Orvel, a Mestra Kaela, o Caçador Bran e... bem, o Vesper.',[['Voltar',st_]])]]))}
  else{const [t,o]=questOpts(n.q);dlg(n.n,t,o)}}
 
@@ -1202,7 +1227,7 @@ function start(data){
  renderBar();
  $('#create').classList.add('hide');$('#ui').classList.remove('hide');G.on=1;G.area='';cam.x=P.x;cam.y=P.y;updQuests();save();
  setTimeout(()=>toast('Bem-vindo, '+P.name,data.lvl?'Bom te ver de novo':'Aprenda habilidades com os mestres do vilarejo'),300);$('#hint').classList.remove('gone');clearTimeout(G.hintT);G.hintT=setTimeout(()=>$('#hint').classList.add('gone'),9000)}
-$('#bRes').onclick=()=>{P.dead=0;P.x=31.5+1;P.y=44.5;if(!wk(Math.floor(P.x),Math.floor(P.y))){P.x=32.5;P.y=43.5}P.hp=st.maxhp;P.mp=st.maxmp;P.gold=Math.floor(P.gold*.9);$('#death').classList.add('hide');setPause();for(const e of EM)e.aggro=0;save()};
+$('#bRes').onclick=()=>{P.dead=0;P.x=25.5;P.y=48.5;if(!wk(Math.floor(P.x),Math.floor(P.y))){P.x=36.5;P.y=33.5}P.hp=st.maxhp;P.mp=st.maxmp;P.gold=Math.floor(P.gold*.9);$('#death').classList.add('hide');setPause();for(const e of EM)e.aggro=0;save()};
 
 /* ---------- CRIAÇÃO ---------- */
 function stLine(){const x=calc(1,START_EQ);return`<div class="st">${[['Vida',x.maxhp],['Mana',x.maxmp],['Ataque',Math.round(x.atk*10)/10],['Defesa',Math.round(x.def*10)/10],['Crítico',Math.round(x.crit*100)+'%'],['Ouro',60]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><div>Começa com Espada Curta, Roupa de Viajante, 3 poções de vida, 2 de mana e um Pergaminho de Retorno.</div>`}
