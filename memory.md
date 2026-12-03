@@ -38,7 +38,8 @@ a pedido do dono; continua no histórico do git.
   personagens, projéteis, partículas), 2 = alto (copas, telhados, chaminés/fumaça, topo das torres, toldos, telhado do poço).
   Uma camada nunca cobre a de cima. Cada função de desenho (`drawObj`, `drawBld`, `drawTower`, `drawEnemy`, `drawPlayer`, `drawNPC`,
   `drawAlly`) olha `LY` e desenha só a sua parte. Árvores têm dois sprites (tronco/copa, flag `TM`). Telhado e copa ficam
-  translúcidos quando o jogador está atrás/embaixo. Paredes têm 44–54 de altura para o telhado nunca cobrir quem está na frente.
+  translúcidos quando o jogador está atrás/embaixo. Escala: personagem ≈ 45 de altura; casa de 1 andar 62–72, sobrado (`fl:2`, vigas e janelas por andar) 92–100, torres 84.
+  O telhado nunca cobre quem está na frente; o esmaecimento de quem está atrás cresce com a altura do prédio.
 - **Tileset de objetos `OBJDEF`**: por tipo, `sh` (sombra), `col` (colisão: `'tile'` = tile inteiro, número = círculo
   de raio em tiles no centro, 0 = atravessável) e `top` (tem parte no alto). `put()` grava `BL` (bloqueio, usado pelo A*) e
   `CO` (raio do círculo). `blockedAt()` testa a caixa do personagem contra cada tile: inteiro ou círculo.
@@ -134,6 +135,10 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
   - Render em chão/meio/alto; sombras de tudo passaram para a camada do chão; corrimão da ponte saiu do chunk do chão.
   - Tabela `OBJDEF` com colisão por tipo (troncos, lampiões, barris etc. viraram círculos; arbustos agora colidem; flores não).
   - Paredes dos prédios mais altas.
+
+- **Sessão 1, parte 4 (2026-12-03)**: casas mais altas em proporção aos personagens.
+  - Estalagem, Casa do Arquimago e Casa do Ancião viraram sobrados (`fl:2`); demais casas com ~1,5× a altura do personagem; torres da muralha mais altas.
+  - Porta com altura limitada (não cresce junto com a parede); placa suspensa fica no térreo.
 
 ## Ideias e pendências (não pedidas ainda)
 
