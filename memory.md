@@ -1,0 +1,114 @@
+# Diário de bordo: Zeroclass
+
+Leia este arquivo no início de cada sessão nova. Ele resume o que o projeto é, como o código
+está organizado, as decisões já tomadas e o que ficou pendente. **Atualize ao final de cada sessão**
+(seção "Histórico" e, se mudou algo, as demais).
+
+## O que é
+
+- **Crônicas de Brumaclara**: RPG de ação isométrico em navegador. O herói protege o vilarejo de Pedravelha.
+- Repositório: `tiagomelloinfo/zeroclass`, público. Jogo online via GitHub Pages: https://tiagomelloinfo.github.io/zeroclass/
+  (Pages publica a raiz do `main`; cada push no `main` atualiza o site em 1–2 min).
+- Origem: um artefato do Claude chamado "Zeroclass" (slug `c44267d0-dad5-4df2-8d6e-b647053950a8`).
+  O artefato ficou na versão antiga (com raças e classes); o repositório é a fonte da verdade agora.
+- Idioma de tudo (jogo, textos, commits, conversa com o dono): **português do Brasil**.
+
+## Arquivos
+
+| Arquivo | Papel |
+|---|---|
+| `index.html` | O jogo inteiro: HTML + CSS + JavaScript puro, sem build, sem dependências (só Google Fonts: Pirata One e Alegreya Sans) |
+| `README.md` | Descrição pública, link para jogar, controles |
+| `memory.md` | Este diário |
+
+O projeto antigo (RPG de slimes com batalha ATB e scripts Python de assets) foi apagado no commit `9868c27`
+a pedido do dono; continua no histórico do git.
+
+## Tecnologia
+
+- Canvas 2D desenhado por código (nenhuma imagem): tiles isométricos, personagens (`hum()`), lobos, gosmas, prédios.
+- Todo o script fica dentro de um bloco `{ ... }`: nada vaza para `window`.
+- Progresso no `localStorage`, chave `brumaclara_save_v2` (salva a cada 15s, ao fechar a aba e em ações importantes).
+- Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 24 e 48 nos dois eixos, praça 31–41, poço em 36,36.
+
+## Mapa do código (`index.html`)
+
+O script é dividido por comentários `/* ---------- NOME ---------- */`. Procure por eles:
+
+- **DADOS**: `GEN` (gêneros), `FIST` (desarmado), `IT` (equipamentos, criados com `I_()`), `SLOT`/`SLOTS_EQ`,
+  `CONS` (consumíveis), `SCHOOL` + `SKL` (habilidades por escola, criadas com `K()`), `SK` (índice id→habilidade),
+  `TYPE`/`ICO` (tipos de efeito e ícones), `EN` (inimigos), `QS` (missões).
+- **MAPA / NPCs / INIMIGOS**: geração do mundo, lista `NPC` (campos `q` = missão, `school` = mestre, `shop` = loja), spawns `SP`.
+- **ESTADO**: `G` (relógio, pausa, modais abertos), `P` (jogador), `st` (atributos calculados), `calc(lvl, eq)`, `recalc()`, `START_EQ`.
+- **PERSONAGENS**: `hum()` desenha qualquer humano a partir de um objeto de aparência (`hair`, `long`, `armor`, `robe`, `hat`, `shield`, `wep`...);
+  `look(gen, eq)` monta a aparência do jogador a partir do gênero e do equipamento (`it.v` de cada item).
+- **COMBATE**: `roll`, `hit`, `kill` (ouro, XP, drops, progresso de missão), `pAttack` (ataque básico conforme a arma),
+  `useSkill` (todos os tipos de efeito), `useCons`/`potion` (consumíveis), `reqOk(K)` (requisito de arma).
+- **UPDATE**: laço do jogo (buffs, movimento, IA dos inimigos, projéteis, efeitos).
+- **DIÁLOGOS**: `dlg()`, `questOpts()`, `talk(n)` (o que cada NPC oferece).
+- **ÍCONES DE ITENS / EQUIPAR / PERSONAGEM / ITENS / LOJAS E MESTRES**: as interfaces novas.
+  `equipItem(i)`, `unequip(slot)`, `sheet()`/`renderSheet()` (tecla C), `openInv()`/`renderInv()` (tecla I),
+  `openShop(kind, tab, school)`/`renderShop()` (kind = `cons`, `equip` ou `train`). `note()` mostra um aviso dentro do modal; `rerender()` redesenha o modal aberto.
+- **BARRA / GRIMÓRIO**: barra de 4 espaços (`P.bar`), livro de habilidades (tecla G).
+- **SALVAR / INÍCIO / CRIAÇÃO / ENTRADA**: `save`, `loadSave`, `start(data)` (normaliza o save), tela de criação, teclado/toque.
+
+### Estrutura do jogador `P` (salva)
+
+`name, gen ('m'|'f'), lvl, xp, gold, x, y, inv {pv,pm,pvg,pmg,forca,pedra,retorno}, bag [ids de IT],
+eq {wep,off,head,body,acc}, learn [ids de SK], bar [4 ids|null], q/qp (missões), hour`.
+
+## Regras de design (decididas pelo dono, não mudar sem pedir)
+
+1. Não existem raças nem classes: todo personagem é **humano**.
+2. O jogador escolhe o **gênero** (feminino = cabelo longo, escala 0,95).
+3. Subir de nível **não ensina nada**: só aumenta vida, mana, ataque, defesa e regeneração.
+4. Existe interface para **trocar equipamentos** (C) e para **itens** (I).
+5. **Toda** habilidade/magia é aprendida com um NPC, pagando ouro (com nível mínimo).
+6. NPCs obrigatórios: vendedor de consumíveis (Mercadora Iara), vendedor de equipamentos (Ferreira Doroteia),
+   mago (Arquimago Orvel), mestre da espada (Mestra Kaela), caçador (Caçador Bran, arco e flecha), gatuno (Gatuno Vesper, furto).
+
+## Conteúdo atual
+
+- **NPCs** (posição x,y): Bertoldo 43.5,46.5 (missão Grakk) · Doroteia 44.5,30.5 (equipamentos) · Ulrico 28.5,30.5 (quarto, boatos) ·
+  Liane 31.6,43.5 (bênção, missão gosmas) · Tomás 34.5,26.5 (missão bandidos) · Marta 21.5,15.5 (missão lobos, fora do vilarejo) ·
+  Iara 33.5,34.5 · Orvel 29.5,38.5 · Kaela 38.5,28.5 · Bran 46.5,34.5 · Vesper 29.5,46.5. Lojas e mestres aparecem em lilás no minimapa.
+- **Escolas**: magia (8 habilidades, sem requisito), esgrima (7, arma corpo a corpo), arquearia (6, arco), furto (6; veneno e passo sombrio pedem corpo a corpo).
+  Tipos de efeito novos: `steal` (Furtar/Pilhagem; cada inimigo só uma vez, `e.robbed`) e buff `hide` (Bomba de Fumaça: inimigos não notam o jogador; qualquer golpe revela).
+- **Equipamentos**: 29 peças em 5 espaços. Arma define `type` (melee/ranged/magic), alcance e velocidade. `two:1` = duas mãos (bloqueia escudo).
+  `lv` = nível mínimo. `rare:1` = não vendido na loja (Machado de Grakk, drop garantido do chefe). Venda = metade do preço.
+- **Drops**: 12% de poção por inimigo; 5% de equipamento simples de bandidos e goblins.
+- Atributos base: vida 50 (+20%/nível), mana 30 (+6/nível), ataque 4 (+1,5/nível) + arma, defesa 1 (+0,6/nível) + armadura.
+
+## Como testar
+
+Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuvem. Método usado:
+1. Copiar `index.html` para a pasta temporária e expor o estado só na cópia, trocando
+   `requestAnimationFrame(frame);requestAnimationFrame(preview);` por essa mesma linha seguida de
+   `window.__t={get P(){return P},get st(){return st},NPC,EM,SK,IT,useSkill,talk,openShop,equipItem,useCons,update,gainXP,...};`
+2. Bloquear Google Fonts com `page.route(/fonts\.(googleapis|gstatic)/, r=>r.abort())` (sem internet no teste).
+3. Abrir com `file://`, clicar em `#bStart`, chamar as funções via `__t` e tirar screenshots (computador 1280×800 e `devices['iPhone 13']`).
+4. Conferir `pageerror` vazio. Nunca commitar a cópia com `__t`.
+
+## Fluxo de trabalho
+
+- Desenvolver no branch indicado pela sessão (ex.: `claude/zeroclass-github-2tru4e`) e, com o ok do dono, enviar ao `main`
+  (o dono autorizou atualizar o `main` diretamente; foi feito por fast-forward, sem PR).
+- Commits em português, mensagem descritiva.
+- A API do GitHub Pages é bloqueada para o Claude neste ambiente: mudanças de configuração do Pages o dono faz em Settings → Pages.
+
+## Histórico
+
+- **Sessão 1 (2026-12-03)**
+  - Substituído o projeto antigo pelo artefato "Zeroclass" (`9868c27`); README novo.
+  - GitHub Pages ativado pelo dono (branch `main`, raiz); link no README (`06f3919`).
+  - Reformulação pedida em 12 itens (`9ca9cb5`): fim de raças e classes, escolha de gênero, nada aprendido por nível,
+    telas de equipamento e itens, lojas (Iara, Doroteia), mestres (Orvel, Kaela, Bran, Vesper), habilidades de furto.
+    Save mudou para `brumaclara_save_v2` (saves antigos deixam de aparecer).
+  - Criado este `memory.md`.
+
+## Ideias e pendências (não pedidas ainda)
+
+- Preços, bônus e níveis mínimos foram escolhas do Claude: o dono pode querer ajustar o balanceamento.
+- Não há limite de nível nem conteúdo depois de derrotar Grakk.
+- Código morto da versão antiga ainda existe sem uso: tipos `summon`, `turret`, `aura`, `hot` e o desenho de aliados (`ALLY`).
+- O artefato "Zeroclass" no Claude não foi atualizado com a versão nova (oferecido, sem resposta).
