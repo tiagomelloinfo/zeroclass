@@ -33,6 +33,16 @@ a pedido do dono; continua no histórico do git.
 - Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 22 e 50 nos dois eixos (`VA`/`VB`), portões em 35–37, praça 31–41, poço em 36,36.
 - Ruas do vilarejo calçadas (tile 5): anel em volta da praça (linhas/colunas 29–30 e 42–43), cruz principal (35–37) e viela na muralha sul (48–49).
   As portas dos prédios ficam na face `y+h` (viradas para +y), por isso cada prédio tem uma rua ou fileira livre logo abaixo.
+- **Três camadas de desenho** (variável global `LY`, `render()` percorre a lista ordenada três vezes):
+  0 = chão (terreno em chunks, sombras via `sh()`, canteiros, marcas e anéis no solo), 1 = meio (troncos, paredes, objetos,
+  personagens, projéteis, partículas), 2 = alto (copas, telhados, chaminés/fumaça, topo das torres, toldos, telhado do poço).
+  Uma camada nunca cobre a de cima. Cada função de desenho (`drawObj`, `drawBld`, `drawTower`, `drawEnemy`, `drawPlayer`, `drawNPC`,
+  `drawAlly`) olha `LY` e desenha só a sua parte. Árvores têm dois sprites (tronco/copa, flag `TM`). Telhado e copa ficam
+  translúcidos quando o jogador está atrás/embaixo. Paredes têm 44–54 de altura para o telhado nunca cobrir quem está na frente.
+- **Tileset de objetos `OBJDEF`**: por tipo, `sh` (sombra), `col` (colisão: `'tile'` = tile inteiro, número = círculo
+  de raio em tiles no centro, 0 = atravessável) e `top` (tem parte no alto). `put()` grava `BL` (bloqueio, usado pelo A*) e
+  `CO` (raio do círculo). `blockedAt()` testa a caixa do personagem contra cada tile: inteiro ou círculo.
+  O corrimão da ponte é o objeto `rail` (meio, sem colisão).
 - As quatro estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas do mapa; `EXITS` dispara o aviso ao chegar perto.
 
 ## Mapa do código (`index.html`)
@@ -119,6 +129,11 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
   - Vilarejo redesenhado: muralha de 24–48 para 22–50, ruas calçadas em anel, quarteirões com grama entre as casas.
   - Placas com texto na Estalagem (a Taverna virou Estalagem) e na Ferraria; a Mercadora Iara ganhou a Loja de Itens.
   - Barricadas e placas "ESTRADA FECHADA" nas saídas norte, sul, leste e oeste, com aviso na tela.
+
+- **Sessão 1, parte 3 (2026-12-03)**: pedido de 3 camadas e colisão precisa.
+  - Render em chão/meio/alto; sombras de tudo passaram para a camada do chão; corrimão da ponte saiu do chunk do chão.
+  - Tabela `OBJDEF` com colisão por tipo (troncos, lampiões, barris etc. viraram círculos; arbustos agora colidem; flores não).
+  - Paredes dos prédios mais altas.
 
 ## Ideias e pendências (não pedidas ainda)
 
