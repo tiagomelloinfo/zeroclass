@@ -910,6 +910,27 @@ function lighting(){
 function fmtHour(h){const H=Math.floor(h),M=Math.floor((h-H)*60/10)*10;return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')}
 
 /* ---------- RENDER ---------- */
+/* ORDEM DE PROFUNDIDADE: cada item tem uma caixa no chão (x0..x1, y0..y1). A fica atrás de B quando
+   A.x1<=B.x0 ou A.y1<=B.y0. Só pares que se cruzam na tela geram restrição; ordenação topológica (Kahn),
+   desempatada por k. Assim prédios grandes, cercas e árvores nunca trocam de ordem. */
+function boxOf(it){if(it.b){const b=it.b;return [b.x,b.x+b.w,b.y,b.y+b.h,b.wh+b.rh+(b.sym?80:30)]}
+ if(it.o){const o=it.o,x=o.x,y=o.y;
+  if(o.t==='fence')return o.o==='h'?[x,x+1,y+.5,y+.5,40]:[x+.5,x+.5,y,y+1,40];
+  if(o.t==='rail')return o.s?[x,x+1,y+1,y+1,20]:[x,x+1,y,y,20];
+  return [x,x+1,y,y+1,o.t==='tree'||o.t==='pine'||o.t==='birch'?150:70]}
+ return [it.px-.25,it.px+.25,it.py-.25,it.py+.25,80]}
+function depthSort(L){const n=L.length;L.sort((a,b)=>a.k-b.k);
+ const bx=L.map(it=>{const q=boxOf(it),l=iso(q[0],q[3]).X,r=iso(q[1],q[2]).X,bt=iso(q[1],q[3]).Y,tp=iso(q[0],q[2]).Y-q[4]*z;return [q[0],q[1],q[2],q[3],l,r,tp,bt]});
+ const out=L.map(()=>[]),deg=new Int32Array(n);
+ for(let i=0;i<n;i++){const A=bx[i];for(let j=i+1;j<n;j++){const B=bx[j];
+  if(A[5]<=B[4]||B[5]<=A[4]||A[7]<=B[6]||B[7]<=A[6])continue;
+  const ab=A[1]<=B[0]+1e-6||A[3]<=B[2]+1e-6,ba=B[1]<=A[0]+1e-6||B[3]<=A[2]+1e-6;
+  if(ba&&!ab){out[j].push(i);deg[i]++}else{out[i].push(j);deg[j]++}}}
+ const done=new Uint8Array(n),R=[];
+ for(let c2=0;c2<n;c2++){let pick=-1;for(let i=0;i<n;i++)if(!done[i]&&!deg[i]){pick=i;break}
+  if(pick<0)for(let i=0;i<n;i++)if(!done[i]){pick=i;break}
+  done[pick]=1;R.push(L[pick]);for(const j of out[pick])deg[j]--}
+ for(let i=0;i<n;i++)L[i]=R[i]}
 function render(){
  c.setTransform(dpr,0,0,dpr,0,0);
  z=baseZ*zMul;LIGHTS=[];OVL=[];
@@ -926,7 +947,7 @@ function render(){
  for(const a of ALLY)L.push({k:a.x+a.y,px:a.x,py:a.y,a});
  if(P&&G.on)L.push({k:P.x+P.y,px:P.x,py:P.y,pl:1});
  const front=(it,b)=>it.px>=b.x+b.w-.05||it.py>=b.y+b.h-.05;
- L.sort((a,b)=>{if(a.b&&!b.b)return front(b,a.b)?-1:1;if(b.b&&!a.b)return front(a,b.b)?1:-1;return a.k-b.k});
+ depthSort(L);
  const pl=P&&G.on,behind=b=>pl&&!front({px:P.x,py:P.y},b)&&P.x>b.x-(b.wh+b.rh)/40&&P.y>b.y-(b.wh+b.rh)/40&&P.x<b.x+b.w+2&&P.y<b.y+b.h+2;
  const isTree=o=>o.t==='tree'||o.t==='pine'||o.t==='birch';
  const drawIt=it=>{if(it.b){drawBld(it.b,LY>0&&behind(it.b)?.42:1)}

@@ -40,6 +40,10 @@ a pedido do dono; continua no histórico do git.
   `drawAlly`) olha `LY` e desenha só a sua parte. Árvores têm dois sprites (tronco/copa, flag `TM`). Telhado e copa ficam
   translúcidos quando o jogador está atrás/embaixo. Escala: personagem ≈ 45 de altura; casa de 1 andar 62–72, sobrado (`fl:2`, vigas e janelas por andar) 92–100, torres 84.
   O telhado nunca cobre quem está na frente; o esmaecimento de quem está atrás cresce com a altura do prédio.
+- **Ordem de profundidade (`depthSort`)**: cada item tem uma caixa no chão (`boxOf`: prédio = área inteira, cerca = linha,
+  objeto = tile, personagem = 0,5×0,5). A fica atrás de B se `A.x1<=B.x0` ou `A.y1<=B.y0`; só pares que se cruzam na tela
+  geram restrição, e a lista é ordenada topologicamente (desempate por x+y). Substituiu o `sort` antigo, que não era
+  transitivo e deixava cercas e copas de trás aparecendo por cima de prédios grandes.
 - **Tileset de objetos `OBJDEF`**: por tipo, `sh` (sombra), `col` (colisão: `'tile'` = tile inteiro, número = círculo
   de raio em tiles no centro, 0 = atravessável) e `top` (tem parte no alto). `put()` grava `BL` (bloqueio, usado pelo A*) e
   `CO` (raio do círculo). `blockedAt()` testa a caixa do personagem contra cada tile: inteiro ou círculo.
@@ -139,6 +143,8 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
 - **Sessão 1, parte 4 (2026-12-03)**: casas mais altas em proporção aos personagens.
   - Estalagem, Casa do Arquimago e Casa do Ancião viraram sobrados (`fl:2`); demais casas com ~1,5× a altura do personagem; torres da muralha mais altas.
   - Porta com altura limitada (não cresce junto com a parede); placa suspensa fica no térreo.
+
+- **Sessão 1, parte 5 (2026-12-03)**: cercas e copas atrás das casas apareciam por cima delas; nova ordenação `depthSort`.
 
 ## Ideias e pendências (não pedidas ainda)
 
