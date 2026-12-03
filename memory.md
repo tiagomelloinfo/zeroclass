@@ -20,6 +20,7 @@ está organizado, as decisões já tomadas e o que ficou pendente. **Atualize ao
 | `index.html` | O jogo inteiro: HTML + CSS + JavaScript puro, sem build, sem dependências (só Google Fonts: Pirata One e Alegreya Sans) |
 | `README.md` | Descrição pública, link para jogar, controles |
 | `memory.md` | Este diário |
+| `CLAUDE.md` | Carregado automaticamente pelo Claude Code; manda ler este diário e atualizá-lo |
 
 O projeto antigo (RPG de slimes com batalha ATB e scripts Python de assets) foi apagado no commit `9868c27`
 a pedido do dono; continua no histórico do git.
@@ -104,7 +105,7 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
   - Reformulação pedida em 12 itens (`9ca9cb5`): fim de raças e classes, escolha de gênero, nada aprendido por nível,
     telas de equipamento e itens, lojas (Iara, Doroteia), mestres (Orvel, Kaela, Bran, Vesper), habilidades de furto.
     Save mudou para `brumaclara_save_v2` (saves antigos deixam de aparecer).
-  - Criado este `memory.md`.
+  - Criado este `memory.md` e o `CLAUDE.md` que aponta para ele.
 
 ## Ideias e pendências (não pedidas ainda)
 
