@@ -3,6 +3,8 @@
 **Crônicas de Brumaclara**: RPG de ação em um tabuleiro isométrico. Crie seu herói
 (raça, classe e subclasse) e proteja o vilarejo de Pedravelha.
 
+**▶ Jogar online: https://tiagomelloinfo.github.io/zeroclass/**
+
 Todo o jogo é um único arquivo HTML, sem dependências de build: abra `index.html` no navegador.
 O progresso fica salvo no `localStorage`.
 
