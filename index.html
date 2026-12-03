@@ -124,6 +124,18 @@ label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 body.touch .ab .k{display:none}
 @media(max-width:600px){#acts{transform:scale(.9)}.slots .st_{font-size:12px}#toast{top:34%}#mini{width:104px;height:104px}#area{max-width:104px}#hud{padding:8px 10px;width:calc(100vw - 140px)}#hud h2{font-size:19px}#joy{width:120px;height:120px}#knob{left:35px;top:35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#toast b{font-size:24px}#quests{font-size:13px}}
 @media(max-height:500px){#acts{transform:scale(.72)}#mini{width:96px;height:96px}#hud .sub{display:none}#quests{max-height:60px;overflow:auto}}
+#grim .pan.wide,.modal .pan.wide{width:min(780px,100%)}
+.h4{margin:14px 0 6px;font:400 22px/1.1 'Pirata One',serif;color:var(--ink)}
+.note{min-height:20px;color:var(--acc);font-size:14px;font-weight:700;margin-top:4px}
+.tabs{display:flex;gap:6px;margin:6px 0 4px}.gbtn.on{border-color:var(--acc);background:rgba(230,181,79,.16)}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.cbtns .eq{flex:1 1 auto}
+.skc.got{border-color:rgba(147,201,90,.45)}.skc svg{width:26px;height:26px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cmp{font-size:13px!important;color:var(--mut)}.cmp span{margin-right:6px}.up{color:#93c95a}.dn{color:#e86152}.warn{color:#e86152}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.eqr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(36,49,40,.7)}
+.eqr svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eqt{display:flex;flex-direction:column;flex:1;line-height:1.2}.eqt small{color:var(--mut);font-size:12px}.eqt b{font-size:16px}.eqt span{font-size:13px;color:var(--mut)}
+.sm2{min-height:36px;padding:0 10px;font-size:13px}
 /* --- minimal --- */
 #clock{display:flex;align-items:center;gap:6px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 3px #000;align-self:center}
 #clock::before{content:'';width:10px;height:10px;border-radius:50%;background:#ffd23f;box-shadow:0 0 8px #ffb02a}
@@ -180,9 +192,9 @@ body.touch .ab .k{display:none}
   <div id="right">
     <canvas id="mini" width="300" height="300"></canvas>
     <div id="area"></div><div id="clock"></div>
-    <div class="rbtns"><button class="ib" id="bGrim" aria-label="Magias" title="Magias (G)"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></button><button class="ib" id="bSheet" aria-label="Ficha" title="Ficha (C)"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button></div>
+    <div class="rbtns"><button class="ib" id="bInv" aria-label="Itens" title="Itens (I)"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2"/></svg></button><button class="ib" id="bGrim" aria-label="Habilidades" title="Habilidades (G)"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></button><button class="ib" id="bSheet" aria-label="Personagem e equipamento" title="Personagem e equipamento (C)"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button></div>
   </div>
-  <div id="hint">WASD/setas mover · clique para andar, atacar ou falar · Espaço atacar · 1–4 magias · G grimório · E falar · 5/6 poções · roda: zoom</div>
+  <div id="hint">WASD/setas mover · clique para andar, atacar ou falar · Espaço atacar · 1–4 habilidades · C equipamento · I itens · G habilidades · E falar · 5/6 poções · roda: zoom</div>
   <div id="joy"><div id="knob"></div></div>
   <div id="acts">
     <button class="ab sm" id="bHp" aria-label="Poção de vida"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-4 7a4 4 0 0 0 3.5 6h5A4 4 0 0 0 18 15l-4-7V3"/><path d="M8 14h8" stroke="#e86152"/></svg><span class="n" id="nHp">0</span><span class="k">5</span></button>
@@ -194,8 +206,10 @@ body.touch .ab .k{display:none}
   <div id="toast"><b></b><span></span></div>
   <div id="log"></div>
   <div id="dlg" class="pan hide"><div class="who"></div><div class="txt"></div><div class="opts"></div></div>
-  <div id="grim" class="modal hide"><div class="pan" id="grimIn"></div></div>
-  <div id="sheet" class="modal hide"><div class="pan" id="sheetIn"></div></div>
+  <div id="grim" class="modal hide"><div class="pan wide" id="grimIn"></div></div>
+  <div id="sheet" class="modal hide"><div class="pan wide" id="sheetIn"></div></div>
+  <div id="inv" class="modal hide"><div class="pan wide" id="invIn"></div></div>
+  <div id="shop" class="modal hide"><div class="pan wide" id="shopIn"></div></div>
   <div id="death" class="modal hide"><div class="pan" style="text-align:center">
     <h3>Você caiu em combate</h3><p>A Sacerdotisa Liane o encontrou e o levou ao Templo da Aurora. Você perdeu parte do seu ouro.</p>
     <div class="btns" style="justify-content:center"><button class="pbtn" id="bRes">Despertar no templo</button></div></div></div>
@@ -216,9 +230,10 @@ body.touch .ab .k{display:none}
       </div>
     </div>
     <div>
-      <div class="sec pan"><h4>Raça</h4><p>Sua origem muda aparência e bônus.</p><div class="grid" id="gRace"></div></div>
-      <div class="sec pan"><h4>Classe</h4><p>Obrigatória. Define arma, estilo de luta e habilidade.</p><div class="grid" id="gCls"></div></div>
-      <div class="sec pan"><h4>Subclasse</h4><p>Obrigatória: escolha uma especialização ou siga como classe pura.</p><div class="grid" id="gSub"></div></div>
+      <div class="sec pan"><h4>Gênero</h4><p>Todos os heróis de Brumaclara são humanos. Escolha como o seu vai ser.</p><div class="grid" id="gGen"></div></div>
+      <div class="sec pan"><h4>Sem classes</h4><p style="margin:0">Você começa sem nenhuma habilidade e não aprende nada ao subir de nível. Tudo é ensinado pelos mestres do vilarejo:</p>
+        <ul class="gl"><li><b>Arquimago Orvel</b>: magias de fogo, gelo, raio e cura.</li><li><b>Mestra da Espada Kaela</b>: técnicas com arma corpo a corpo.</li><li><b>Caçador Bran</b>: tiros com arco e flecha.</li><li><b>Gatuno Vesper</b>: furto, fumaça e golpes pelas costas.</li></ul>
+        <p style="margin:8px 0 0">A Ferreira Doroteia vende equipamentos e a Mercadora Iara vende poções. Seu estilo de luta depende da arma que você equipa.</p></div>
     </div>
   </div>
 </div>
@@ -233,65 +248,93 @@ const hsh=(i,j)=>{let h=(i*374761393+j*668265263)|0;h=Math.imul(h^(h>>>13),12741
 function noise(x,y){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=hsh(i,j),b=hsh(i+1,j),c=hsh(i,j+1),d=hsh(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 
 /* ---------- DADOS ---------- */
-const RACES=[
- {id:'humano',n:'Humano',skin:'#e0b48c',sc:1,b:{xp:.1,hp:5,atk:1},d:'Versáteis: +10% XP, +vida e ataque'},
- {id:'elfo',n:'Elfo',skin:'#f0d2b0',sc:1,ears:1,b:{crit:.08,spd:.1},d:'Ágeis: +crítico e velocidade'},
- {id:'anao',n:'Anão',skin:'#d49a76',sc:.82,beard:1,b:{hp:20,def:2},d:'Robustos: +vida e defesa'},
- {id:'halfling',n:'Halfling',skin:'#e8bf98',sc:.72,b:{crit:.05,dodge:.1},d:'Sortudos: +crítico e esquiva'},
- {id:'gnomo',n:'Gnomo',skin:'#f1c9a5',sc:.7,ears:1,b:{mp:25,skill:.15},d:'Engenhosos: +mana e poder'},
- {id:'draconato',n:'Draconato',skin:'#b5523b',sc:1.08,snout:1,b:{atk:3,def:1},d:'Sangue de dragão: +ataque'},
- {id:'tiefling',n:'Tiefling',skin:'#b05a7a',sc:1,horns:1,b:{mp:15,atk:2},d:'Herança infernal: +mana e ataque'},
- {id:'aasimar',n:'Aasimar',skin:'#f3dcc4',sc:1,halo:1,b:{regen:1.2,hp:5},d:'Toque celestial: regenera vida'},
- {id:'golias',n:'Golias',skin:'#9aa3a8',sc:1.2,b:{hp:25,atk:2,spd:-.05},d:'Gigantes: muita vida e força'},
- {id:'orc',n:'Orc',skin:'#7f9a5a',sc:1.08,tusks:1,b:{atk:4,ls:.04},d:'Implacáveis: +ataque, rouba vida'}];
-const S=(n,d,b)=>({n,d,b});
-const CLS=[
- {id:'barbaro',n:'Bárbaro',d:'Machado e fúria. Muita vida.',col:'#a8442e',hp:62,mp:20,atk:9,def:3,type:'melee',range:1.45,cd:.85,wep:'axe',
-  subs:[S('Berserker','+20% de dano',{dmg:.2}),S('Coração Selvagem','+velocidade e vida',{spd:.12,hp:12}),S('Árvore do Mundo','+alcance e defesa',{range:.4,def:2}),S('Fanático','Rouba vida a cada golpe',{ls:.08})]},
- {id:'bardo',n:'Bardo',d:'Magia musical e apoio.',col:'#b44a92',hp:42,mp:50,atk:6.5,def:2,type:'magic',range:6,cd:1,wep:'lute',pc:'#ff9be0',
-  subs:[S('Dança','+velocidade e esquiva',{spd:.15,dodge:.08}),S('Glamour','+25% poder de habilidade',{skill:.25}),S('Conhecimento','+mana, recarga menor',{mp:25,cdr:.15}),S('Bravura','+ataque e defesa',{atk:2,def:2})]},
- {id:'bruxo',n:'Bruxo',d:'Pacto sombrio e rajadas.',col:'#5f3a96',hp:42,mp:45,atk:8,def:2,type:'magic',range:6.5,cd:.9,wep:'wand',pc:'#b26bff',
-  subs:[S('Arquifada','+esquiva e velocidade',{dodge:.1,spd:.08}),S('Celestial','Regenera vida',{regen:1.5}),S('Corruptor','Rouba vida, +vida',{ls:.06,hp:10}),S('Grande Antigo','+poder e crítico',{skill:.25,crit:.05})]},
- {id:'clerigo',n:'Clérigo',d:'Maça, fé e cura.',col:'#c9a53c',hp:52,mp:50,atk:7,def:4,type:'melee',range:1.45,cd:.9,wep:'mace',
-  subs:[S('Conhecimento','+mana, recarga menor',{mp:20,cdr:.15}),S('Vida','+30% de cura e poder',{skill:.3}),S('Luz','+15% de dano',{dmg:.15}),S('Trapaça','+esquiva e crítico',{dodge:.12,crit:.05})]},
- {id:'druida',n:'Druida',d:'Natureza e espinhos.',col:'#4f8a42',hp:46,mp:50,atk:7,def:3,type:'magic',range:6,cd:1,wep:'staff',pc:'#8be06a',
-  subs:[S('Terra','+mana e poder',{mp:20,skill:.15}),S('Lua','+vida e defesa',{hp:25,def:2}),S('Mar','+alcance e dano',{range:.8,dmg:.1}),S('Estrelas','+crítico e poder',{crit:.08,skill:.1})]},
- {id:'feiticeiro',n:'Feiticeiro',d:'Magia inata e explosiva.',col:'#c8502f',hp:38,mp:55,atk:8,def:1,type:'magic',range:6.5,cd:.9,wep:'wand',pc:'#ff8a3a',
-  subs:[S('Aberrante','+poder e mana',{skill:.2,mp:10}),S('Mecânico','+defesa, recarga menor',{def:3,cdr:.1}),S('Dracônico','+vida e defesa',{hp:15,def:2}),S('Magia Selvagem','+12% de crítico',{crit:.12})]},
- {id:'guerreiro',n:'Guerreiro',d:'Espada, escudo e técnica.',col:'#7d8aa0',hp:58,mp:20,atk:9,def:5,type:'melee',range:1.45,cd:.8,wep:'sword',
-  subs:[S('Mestre de Batalha','+dano, recarga menor',{dmg:.12,cdr:.1}),S('Campeão','+15% de crítico',{crit:.15}),S('Cavaleiro Arcano','+mana e defesa',{mp:20,def:2}),S('Guerreiro Psíquico','+alcance e poder',{range:.3,skill:.2})]},
- {id:'ladino',n:'Ladino',d:'Adagas rápidas e furtividade.',col:'#3d5247',hp:42,mp:25,atk:8,def:2,type:'melee',range:1.35,cd:.6,wep:'dagger',
-  subs:[S('Trapaceiro Arcano','+mana e poder',{mp:20,skill:.15}),S('Assassino','+crítico e dano',{crit:.12,dmg:.1}),S('Lâmina da Alma','+alcance e dano',{range:.3,dmg:.1}),S('Ladrão','+velocidade, +30% ouro',{spd:.15,gold:.3})]},
- {id:'mago',n:'Mago',d:'Grimório e magia pura.',col:'#3b67c4',hp:34,mp:60,atk:8,def:1,type:'magic',range:7,cd:1,wep:'staff',pc:'#9fc4ff',
-  subs:[S('Abjurador','+defesa e vida',{def:4,hp:10}),S('Adivinho','+crítico, recarga menor',{crit:.1,cdr:.1}),S('Evocador','+30% de poder',{skill:.3}),S('Ilusionista','+15% de esquiva',{dodge:.15})]},
- {id:'monge',n:'Monge',d:'Punhos velozes e foco.',col:'#d08a2c',hp:46,mp:30,atk:7,def:3,type:'melee',range:1.35,cd:.5,wep:'fist',
-  subs:[S('Misericórdia','Rouba vida',{ls:.06}),S('Sombra','+esquiva e velocidade',{dodge:.12,spd:.1}),S('Elementos','+alcance e poder',{range:.8,skill:.1}),S('Mão Aberta','+15% de dano',{dmg:.15})]},
- {id:'paladino',n:'Paladino',d:'Juramento sagrado e armadura.',col:'#b89530',hp:56,mp:35,atk:8,def:5,type:'melee',range:1.45,cd:.9,wep:'sword',
-  subs:[S('Devoção','+3 de defesa',{def:3}),S('Glória','+ataque e velocidade',{atk:2,spd:.08}),S('Anciões','Regenera vida, +vida',{regen:1.2,hp:10}),S('Vingança','+18% de dano',{dmg:.18})]},
- {id:'patrulheiro',n:'Patrulheiro',d:'Arco longo e caça.',col:'#5a7a36',hp:46,mp:30,atk:8,def:3,type:'ranged',range:7.5,cd:.85,wep:'bow',pc:'#e8e0b0',
-  subs:[S('Mestre das Feras','Um lobo companheiro luta ao seu lado',{pet:1}),S('Andarilho Feérico','+esquiva e poder',{dodge:.08,skill:.15}),S('Perseguidor Sombrio','+crítico e dano',{crit:.1,dmg:.08}),S('Caçador','+15% de dano',{dmg:.15})]},
- {id:'artifice',n:'Artífice',d:'Engenhocas e besta arcana.',col:'#a8743a',hp:46,mp:45,atk:7,def:4,type:'ranged',range:6.5,cd:1,wep:'xbow',pc:'#ffd08a',
-  subs:[S('Alquimista','Poções 50% melhores, regenera',{potion:.5,regen:.6}),S('Armeiro','+defesa e vida',{def:4,hp:15}),S('Artilheiro','+30% de poder',{skill:.3}),S('Ferreiro de Batalha','Um defensor de aço luta ao seu lado',{pet:1}),S('Cartógrafo','+velocidade e alcance',{spd:.12,range:.5})]}];
+const GEN={m:{n:'Masculino',d:'Cabelo curto'},f:{n:'Feminino',d:'Cabelo longo'}};
+const FIST={n:'Punhos',type:'melee',range:1.35,cd:.6,wep:'fist'};
+const I_=(id,n,slot,price,b,o,d)=>Object.assign({id,n,slot,price,b,d},o);
+const IT={};for(const it of [
+ I_('espcurta','Espada Curta','wep',30,{atk:4},{type:'melee',range:1.45,cd:.8,wep:'sword'},'Lâmina simples de aprendiz'),
+ I_('adaga','Adaga de Ferro','wep',35,{atk:3,crit:.05},{type:'melee',range:1.35,cd:.6,wep:'dagger'},'Leve e rápida'),
+ I_('espada','Espada de Aço','wep',90,{atk:7},{type:'melee',range:1.45,cd:.8,wep:'sword'},'Equilibrada e confiável'),
+ I_('maca','Maça de Guerra','wep',85,{atk:7,def:1},{type:'melee',range:1.45,cd:.9,wep:'mace'},'Esmaga armaduras'),
+ I_('machado','Machado de Batalha','wep',150,{atk:12},{type:'melee',range:1.5,cd:1.05,wep:'axe',two:1},'Duas mãos: golpes lentos e pesados'),
+ I_('arcocurto','Arco Curto','wep',60,{atk:5},{type:'ranged',range:7,cd:.85,wep:'bow',two:1,pc:'#e8e0b0'},'Duas mãos: ataca de longe'),
+ I_('cajado','Cajado de Aprendiz','wep',70,{atk:4,mp:20,skill:.15},{type:'magic',range:6,cd:1,wep:'staff',two:1,pc:'#9fc4ff'},'Duas mãos: rajadas mágicas de longe'),
+ I_('varinha','Varinha de Carvalho','wep',95,{atk:5,skill:.1},{type:'magic',range:6.5,cd:.9,wep:'wand',pc:'#ffd08a'},'Uma mão: rajadas mágicas, aceita escudo'),
+ I_('adagasombria','Adaga Sombria','wep',210,{atk:8,crit:.12},{type:'melee',range:1.35,cd:.55,wep:'dagger',lv:4},'Para quem ataca pelas costas'),
+ I_('espadalonga','Espada Longa','wep',240,{atk:11,crit:.05},{type:'melee',range:1.5,cd:.8,wep:'sword',lv:4},'Aço temperado de Pedravelha'),
+ I_('arcolongo','Arco Longo','wep',230,{atk:10},{type:'ranged',range:8,cd:.95,wep:'bow',two:1,pc:'#e8e0b0',lv:4},'Duas mãos: alcance e força'),
+ I_('cajadoarc','Cajado Arcano','wep',260,{atk:7,mp:40,skill:.3},{type:'magic',range:6.5,cd:.95,wep:'staff',two:1,pc:'#c89aff',lv:4},'Duas mãos: muito poder de magia'),
+ I_('machadograkk','Machado de Grakk','wep',300,{atk:16,ls:.05},{type:'melee',range:1.5,cd:1.05,wep:'axe',two:1,rare:1},'Troféu do chefe goblin. Rouba vida'),
+ I_('roupa','Roupa de Viajante','body',10,{def:1},{v:{body:'#6a7a4a'}},'Tecido resistente'),
+ I_('gibao','Gibão de Couro','body',55,{def:3,dodge:.03},{v:{armor:'leather',body:'#7a5230'}},'Proteção leve'),
+ I_('couro','Couro Batido','body',160,{def:5,dodge:.06},{v:{armor:'leather',body:'#3a3530'},lv:3},'Leve e reforçado'),
+ I_('placas','Armadura de Placas','body',200,{def:8,spd:-.05},{v:{armor:'plate',body:'#9aa4b4',leg:'#555a60',boot:'#3a3a40'},lv:3},'Muita defesa, um pouco mais lenta'),
+ I_('manto','Manto de Aprendiz','body',70,{def:1,mp:25,skill:.1},{v:{robe:1,body:'#3b67c4',trim:'#e6c55a'}},'Mais mana e poder de magia'),
+ I_('mantoarc','Manto Arcano','body',230,{def:2,mp:45,skill:.2},{v:{robe:1,body:'#35234d',trim:'#b26bff'},lv:4},'Tecido encantado'),
+ I_('capuz','Capuz de Couro','head',25,{def:1,dodge:.03},{v:{hat:'hood',hatc:'#3f5a2a'}},'Esconde o rosto'),
+ I_('chapeupena','Chapéu de Caçador','head',60,{crit:.05},{v:{hat:'feather',hatc:'#4a5a2a',feather:'#f2f2f2'}},'Mais chance de crítico'),
+ I_('elmo','Elmo de Ferro','head',75,{def:3},{v:{hat:'helm',hatc:'#9aa4b4'}},'Protege a cabeça'),
+ I_('chapeumago','Chapéu de Mago','head',80,{mp:20,skill:.1},{v:{hat:'wizard',hatc:'#2f4f9a'}},'Mais mana e poder de magia'),
+ I_('escmadeira','Escudo de Madeira','off',35,{def:2},{v:{shield:'#8a5a3a'}},'Só com arma de uma mão'),
+ I_('escferro','Escudo de Ferro','off',120,{def:4,spd:-.03},{v:{shield:'#a02a2a'}},'Só com arma de uma mão'),
+ I_('amuvida','Amuleto da Vida','acc',120,{hp:25},{},'Fortalece o corpo'),
+ I_('anelmana','Anel de Mana','acc',120,{mp:30},{},'Amplia a reserva de mana'),
+ I_('anelladrao','Anel do Ladrão','acc',150,{gold:.3,dodge:.05},{},'Mais ouro e esquiva'),
+ I_('talisma','Talismã de Fúria','acc',220,{atk:3,crit:.05},{lv:3},'Mais ataque e crítico')])IT[it.id]=it;
+const SLOT={wep:'Arma',off:'Escudo',head:'Cabeça',body:'Corpo',acc:'Acessório'},SLOTS_EQ=['wep','off','head','body','acc'];
+const STN={atk:'ataque',def:'defesa',hp:'vida',mp:'mana',crit:'crítico',dodge:'esquiva',skill:'poder de magia',spd:'velocidade',ls:'roubo de vida',gold:'ouro'};
+const isPct=k=>['crit','dodge','skill','spd','ls','gold'].includes(k);
+const fmtV=(k,v)=>(v>0?'+':'')+(isPct(k)?Math.round(v*100)+'%':Math.round(v*10)/10);
+const fmtB=b=>Object.keys(b).map(k=>fmtV(k,b[k])+' '+STN[k]).join(', ');
+const sellP=p=>Math.floor(p/2);
+const CONS={
+ pv:{n:'Poção de Vida',price:12,col:'#e0574a',d:'Recupera 40% da vida'},
+ pm:{n:'Poção de Mana',price:12,col:'#5b95ea',d:'Recupera 50% da mana'},
+ pvg:{n:'Poção Grande de Vida',price:35,col:'#ff2a3a',d:'Recupera 80% da vida'},
+ pmg:{n:'Poção Grande de Mana',price:35,col:'#2a6aff',d:'Recupera toda a mana'},
+ forca:{n:'Elixir de Força',price:40,col:'#ffb04a',d:'+25% de dano por 30s'},
+ pedra:{n:'Tônico Pele de Pedra',price:40,col:'#c09060',d:'+6 de defesa por 30s'},
+ retorno:{n:'Pergaminho de Retorno',price:25,col:'#e6c55a',scroll:1,d:'Leva você à praça do vilarejo'}};
 const K=(id,n,lv,cost,cd,t,o,d)=>Object.assign({id,n,lv,cost,cd,t,d},o);
+const SCHOOL={
+ mago:{n:'Magia',npc:'Arquimago Orvel',where:'ao lado da casa a oeste da praça',req:null},
+ espada:{n:'Esgrima',npc:'Mestra da Espada Kaela',where:'no norte do vilarejo, perto do guarda',req:'melee'},
+ arco:{n:'Arquearia',npc:'Caçador Bran',where:'no portão leste',req:'bow'},
+ furto:{n:'Furto',npc:'Gatuno Vesper',where:'no beco atrás do templo',req:null}};
+const REQN={melee:'arma corpo a corpo',bow:'arco'};
 const SKL={
- barbaro:[K('furia','Fúria',1,10,14,'buff',{b:'rage',dur:8,col:'#ff6a4a'},'+50% de dano e +4 de defesa por 8s'),K('imprudente','Golpe Imprudente',1,6,4,'melee',{mult:2.2,col:'#ff8a6a'},'Golpe brutal de 220% no alvo'),K('grito','Grito Intimidador',2,12,10,'aoeS',{r:3,mult:.5,stun:1.5,col:'#e8c070'},'Atordoa os inimigos ao redor por 1,5s'),K('salto','Salto Selvagem',4,14,9,'dash',{mult:1.6,r:2,col:'#ffb04a'},'Salta até o alvo e causa dano em área ao cair'),K('inabalavel','Fúria Inabalável',6,18,20,'shield',{amt:.4,col:'#ff9a6a'},'Escudo que absorve 40% da vida máxima')],
- bardo:[K('inspiracao','Inspiração',1,20,12,'heal',{amt:.3,insp:8,col:'#ff9be0'},'Cura 30% da vida e dá +25% de dano por 8s'),K('zombaria','Zombaria Viciosa',1,8,4,'proj',{mult:1.6,slow:3,col:'#ff9be0'},'Insulto mágico: 160% de dano e lentidão'),K('onda','Onda Trovejante',2,15,8,'aoeS',{r:2.5,mult:1.8,stun:.8,col:'#a8c8ff'},'Trovão ao redor: dano e atordoamento curto'),K('descanso','Canção de Descanso',4,18,16,'hot',{amt:.5,dur:8,col:'#bff09a'},'Cura 50% da vida ao longo de 8s'),K('hipnotico','Padrão Hipnótico',6,25,18,'aoeT',{r:2.5,mult:.3,stun:3.5,col:'#e0a0ff'},'Hipnotiza os inimigos da área por 3,5s')],
- bruxo:[K('rajada','Rajada Mística',1,15,5,'proj',{mult:3,col:'#b26bff'},'Rajada de energia com 300% de dano'),K('hex','Maldição',1,10,8,'proj',{mult:.5,mark:8,dot:2,col:'#8a4aff'},'Dano contínuo e o alvo recebe +30% de dano'),K('hadar','Braços de Hadar',2,15,8,'aoeS',{r:2.5,mult:1.6,slow:3,col:'#7a4ac0'},'Tentáculos ao redor: dano e lentidão'),K('vampirico','Toque Vampírico',4,15,7,'proj',{mult:2,drain:.6,col:'#c03a5a'},'Converte 60% do dano causado em vida'),K('fome','Fome de Hadar',6,28,16,'aoeT',{r:3,mult:.6,dot:3,slow:5,col:'#5a3a90'},'Escuridão gelada: dano contínuo em área')],
- clerigo:[K('palavra','Palavra Curativa',1,20,10,'heal',{amt:.5,col:'#bff09a'},'Cura 50% da vida'),K('chama','Chama Sagrada',1,8,4,'aoeT',{r:.8,mult:2,col:'#fff1a8'},'Fogo radiante cai sobre o alvo: 200%'),K('guardioes','Guardiões Espirituais',2,20,16,'aura',{r:2.5,mult:.7,dur:8,col:'#fff1a8'},'Espíritos ferem quem chegar perto por 8s'),K('escudofe','Escudo da Fé',4,14,14,'shield',{amt:.3,col:'#ffe27a'},'Escudo que absorve 30% da vida máxima'),K('canalizar','Canalizar Divindade',6,25,16,'aoeS',{r:3.5,mult:2.2,stun:1,col:'#fff1a8'},'Explosão divina ao redor que atordoa')],
- druida:[K('espinhos','Espinhos',1,20,8,'aoeS',{r:3,mult:2.2,col:'#6fcf5a'},'Espinhos ferem tudo ao redor: 220%'),K('chamas','Produzir Chamas',1,8,3.5,'proj',{mult:1.8,col:'#ff8a3a'},'Atira uma chama: 180% de dano'),K('constricao','Constrição',2,14,10,'aoeT',{r:2.5,mult:.4,stun:2.5,col:'#5a9a3a'},'Raízes prendem os inimigos por 2,5s'),K('pele','Pele de Árvore',4,12,16,'buff',{b:'bark',dur:10,col:'#c09060'},'+6 de defesa por 10s'),K('animais','Invocar Animais',6,30,24,'summon',{cnt:2,dur:15,col:'#9fd4ff'},'Dois lobos espirituais lutam por 15s')],
- feiticeiro:[K('bolafogo','Bola de Fogo',1,25,7,'aoeT',{r:2.3,mult:2.6,col:'#ff7a2a'},'Explosão de fogo no alvo: 260% em área'),K('raiofogo','Raio de Fogo',1,6,3,'proj',{mult:1.5,dot:1,col:'#ff8a3a'},'Projétil que incendeia o alvo'),K('escudoarc','Escudo Arcano',2,12,14,'shield',{amt:.3,col:'#9fc4ff'},'Escudo que absorve 30% da vida máxima'),K('relampago','Corrente Relampejante',4,20,8,'multi',{cnt:4,mult:1.3,col:'#bfe0ff'},'Raio salta entre até 4 inimigos'),K('velocidade','Velocidade',6,20,20,'buff',{b:'haste',dur:8,col:'#9fd4ff'},'Ataques muito mais rápidos por 8s')],
- guerreiro:[K('surto','Surto de Ação',1,10,15,'buff',{b:'haste',dur:6,col:'#9fd4ff'},'Ataques muito mais rápidos por 6s'),K('folego','Retomar o Fôlego',1,8,14,'heal',{amt:.35,col:'#bff09a'},'Recupera 35% da vida'),K('derrubar','Ataque de Derrubar',2,8,6,'melee',{mult:1.6,stun:1.5,col:'#e8e0c8'},'Golpe de 160% que derruba e atordoa'),K('giratorio','Golpe Giratório',4,12,7,'aoeS',{r:2,mult:1.5,col:'#d8dde3'},'Gira a arma atingindo todos ao redor'),K('indomavel','Indomável',6,15,20,'shield',{amt:.4,col:'#d8dde3'},'Escudo que absorve 40% da vida máxima')],
- ladino:[K('furtivo','Ataque Furtivo',1,10,6,'nextHit',{mult:3.5,col:'#c0c0c0'},'O próximo golpe causa 350% de dano'),K('ardilosa','Ação Ardilosa',1,8,6,'dash',{mult:1.3,col:'#b0c0c8'},'Avança rápido até o alvo e golpeia'),K('veneno','Lâmina Envenenada',2,10,7,'melee',{mult:1,dot:2.5,col:'#7ad05a'},'Envenena o alvo: dano contínuo por 5s'),K('esquiva','Esquiva Sobrenatural',4,12,16,'buff',{b:'evade',dur:6,col:'#9fd4ff'},'+50% de esquiva por 6s'),K('mortal','Golpe Mortal',6,20,14,'melee',{mult:5,col:'#ff4a4a'},'Golpe devastador de 500%')],
- mago:[K('misseis','Mísseis Mágicos',1,18,5,'multi',{cnt:3,mult:1.4,col:'#9fc4ff'},'3 mísseis teleguiados que nunca erram'),K('gelo','Raio de Gelo',1,8,3.5,'proj',{mult:1.5,slow:3,col:'#bfe8ff'},'Raio gélido: 150% de dano e lentidão'),K('escudomago','Escudo Arcano',2,12,14,'shield',{amt:.3,col:'#9fc4ff'},'Escudo que absorve 30% da vida máxima'),K('bolafogo','Bola de Fogo',4,25,7,'aoeT',{r:2.3,mult:2.6,col:'#ff7a2a'},'Explosão de fogo no alvo: 260% em área'),K('cone','Cone de Frio',6,25,12,'aoeS',{r:3,mult:2.5,slow:4,col:'#bfe8ff'},'Onda de gelo ao redor: dano alto e lentidão')],
- monge:[K('rajadagolpes','Rajada de Golpes',1,12,6,'aoeS',{r:2,mult:1.8,col:'#ffd27a'},'Golpeia todos ao redor: 180%'),K('atordoante','Golpe Atordoante',1,8,6,'melee',{mult:1.4,stun:2,col:'#ffd27a'},'Atordoa o alvo por 2s'),K('vento','Passo do Vento',2,6,5,'dash',{mult:1.2,col:'#e8f4ff'},'Avança até o alvo num piscar'),K('paciente','Defesa Paciente',4,10,14,'buff',{b:'evade',dur:6,col:'#9fd4ff'},'+50% de esquiva por 6s'),K('palma','Palma Trêmula',6,20,16,'melee',{mult:1,dot:5,col:'#ffb04a'},'Vibração mortal: enorme dano contínuo')],
- paladino:[K('divino','Golpe Divino',1,15,7,'melee',{mult:3,heal:.15,col:'#fff1a8'},'Golpe radiante de 300% que também cura'),K('maos','Cura pelas Mãos',1,15,14,'heal',{amt:.4,col:'#bff09a'},'Cura 40% da vida'),K('protecao','Aura de Proteção',2,12,16,'buff',{b:'bark',dur:10,col:'#ffe27a'},'+6 de defesa por 10s'),K('trovejante','Golpe Trovejante',4,12,8,'melee',{mult:1.8,stun:1.5,col:'#a8c8ff'},'Golpe de 180% que atordoa por 1,5s'),K('espirito','Espírito Guardião',6,22,18,'aura',{r:2.5,mult:.8,dur:8,col:'#fff1a8'},'Aura radiante fere os inimigos próximos por 8s')],
- patrulheiro:[K('chuva','Chuva de Flechas',1,15,8,'aoeT',{r:2.5,mult:2,col:'#d8e6a0'},'Flechas caem sobre a área do alvo'),K('marca','Marca do Caçador',1,8,8,'proj',{mult:1.2,mark:10,col:'#e8c070'},'O alvo recebe +30% de dano por 10s'),K('constritora','Flecha Constritora',2,10,9,'proj',{mult:1,stun:2.5,col:'#6fcf5a'},'Vinhas prendem o alvo por 2,5s'),K('duplo','Tiro Duplo',4,10,5,'multi',{cnt:2,mult:1.6,col:'#e8e0b0'},'Duas flechas potentes'),K('saraivada','Saraivada',6,22,12,'multi',{cnt:6,mult:1.1,col:'#e8e0b0'},'Seis flechas espalhadas entre os inimigos')],
- artifice:[K('torreta','Torreta Arcana',1,25,16,'turret',{dur:14,col:'#ffd08a'},'Invoca uma torreta que atira por 14s'),K('raioarc','Raio Arcano',1,8,3.5,'proj',{mult:1.8,col:'#ffd08a'},'Disparo infundido: 180% de dano'),K('bomba','Bomba Alquímica',2,14,8,'aoeT',{r:2,mult:1.6,dot:1.5,col:'#7ad05a'},'Explode e deixa ácido corroendo os inimigos'),K('armadura','Armadura Infundida',4,14,16,'shield',{amt:.35,col:'#ffd08a'},'Escudo que absorve 35% da vida máxima'),K('elixir','Elixir Experimental',6,15,20,'heal',{amt:.4,haste:6,col:'#bff09a'},'Cura 40% e acelera os ataques por 6s')]};
-const TYPE={proj:'Projétil',aoeT:'Área no alvo',aoeS:'Área ao redor',melee:'Corpo a corpo',dash:'Investida',multi:'Vários alvos',heal:'Cura',hot:'Cura contínua',shield:'Escudo',buff:'Reforço',summon:'Invocação',turret:'Invocação',aura:'Aura',nextHit:'Preparação'};
-const ICO={proj:'M4 20 20 4M13 4h7v7',aoeT:'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5',aoeS:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3',melee:'M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2',dash:'M4 6l6 6-6 6M12 6l6 6-6 6',multi:'M3 21 11 5M9 21 17 5M15 21 21 9',heal:'M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9ZM12 9v6M9 12h6',hot:'M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z',buff:'M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 0 2.2 1 3.5 2.5 3.5 0-3.5-1-6 1-9.5Z',summon:'M8 7.5a2 2 0 1 0 0 .01M16 7.5a2 2 0 1 0 0 .01M4.5 13a2 2 0 1 0 0 .01M19.5 13a2 2 0 1 0 0 .01M12 12c3.5 0 5.5 3.5 5.5 5.5S15.5 20 12 20s-5.5 0-5.5-2.5S8.5 12 12 12Z',turret:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19',aura:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',nextHit:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'};
+ mago:[K('faisca','Faísca',1,8,3.5,'proj',{mult:1.8,dot:1,col:'#ff8a3a',price:30},'Projétil de fogo: 180% de dano e queimadura'),
+  K('gelo','Raio de Gelo',1,8,4,'proj',{mult:1.5,slow:3,col:'#bfe8ff',price:40},'Raio gélido: 150% de dano e lentidão'),
+  K('cura','Cura',2,20,10,'heal',{amt:.4,col:'#bff09a',price:60},'Recupera 40% da vida'),
+  K('escudoarc','Escudo Arcano',3,12,14,'shield',{amt:.3,col:'#9fc4ff',price:90},'Escudo que absorve 30% da vida máxima'),
+  K('misseis','Mísseis Mágicos',3,18,5,'multi',{cnt:3,mult:1.4,col:'#9fc4ff',price:100},'3 mísseis teleguiados que nunca erram'),
+  K('bolafogo','Bola de Fogo',4,25,7,'aoeT',{r:2.3,mult:2.6,col:'#ff7a2a',price:160},'Explosão de fogo no alvo: 260% em área'),
+  K('relampago','Corrente Relampejante',5,20,8,'multi',{cnt:4,mult:1.3,col:'#bfe0ff',price:200},'Raio salta entre até 4 inimigos'),
+  K('cone','Cone de Frio',6,25,12,'aoeS',{r:3,mult:2.5,slow:4,col:'#bfe8ff',price:260},'Onda de gelo ao redor: dano alto e lentidão')],
+ espada:[K('poderoso','Golpe Poderoso',1,6,4,'melee',{mult:2.2,col:'#ff8a6a',price:30},'Golpe brutal de 220% no alvo'),
+  K('giratorio','Golpe Giratório',2,12,7,'aoeS',{r:2,mult:1.5,col:'#d8dde3',price:60},'Gira a arma atingindo todos ao redor'),
+  K('investida','Investida',2,8,6,'dash',{mult:1.6,col:'#ffb04a',price:70},'Avança até o alvo e golpeia: 160%'),
+  K('derrubar','Golpe Atordoante',3,8,6,'melee',{mult:1.6,stun:1.5,col:'#e8e0c8',price:90},'Golpe de 160% que atordoa por 1,5s'),
+  K('postura','Postura Defensiva',3,10,16,'buff',{b:'bark',dur:10,col:'#c09060',price:90},'+6 de defesa por 10s'),
+  K('furia','Fúria de Batalha',4,10,14,'buff',{b:'rage',dur:8,col:'#ff6a4a',price:150},'+50% de dano e +4 de defesa por 8s'),
+  K('mortal','Golpe Mortal',6,20,14,'melee',{mult:5,col:'#ff4a4a',price:260},'Golpe devastador de 500%')],
+ arco:[K('certeiro','Tiro Certeiro',1,6,4,'proj',{mult:2.2,col:'#e8e0b0',price:30},'Flecha precisa de 220%'),
+  K('marca','Marca do Caçador',2,8,8,'proj',{mult:1.2,mark:10,col:'#e8c070',price:60},'O alvo recebe +30% de dano por 10s'),
+  K('duplo','Tiro Duplo',2,10,5,'multi',{cnt:2,mult:1.6,col:'#e8e0b0',price:70},'Duas flechas potentes'),
+  K('constritora','Flecha Constritora',3,10,9,'proj',{mult:1,stun:2.5,col:'#6fcf5a',price:90},'Vinhas prendem o alvo por 2,5s'),
+  K('chuva','Chuva de Flechas',4,15,8,'aoeT',{r:2.5,mult:2,col:'#d8e6a0',price:150},'Flechas caem sobre a área do alvo'),
+  K('saraivada','Saraivada',6,22,12,'multi',{cnt:6,mult:1.1,col:'#e8e0b0',price:260},'Seis flechas espalhadas entre os inimigos')],
+ furto:[K('furtar','Furtar',1,4,3,'steal',{col:'#e6b54f',price:30},'Rouba ouro do alvo e às vezes uma poção. Cada inimigo só pode ser furtado uma vez'),
+  K('furtivo','Ataque Furtivo',2,10,6,'nextHit',{mult:3.5,col:'#c0c0c0',price:60},'O próximo golpe causa 350% de dano'),
+  K('veneno','Lâmina Envenenada',2,10,7,'melee',{mult:1,dot:2.5,col:'#7ad05a',req:'melee',price:70},'Envenena o alvo: dano contínuo por 5s'),
+  K('fumaca','Bomba de Fumaça',3,12,16,'buff',{b:'hide',dur:6,smoke:1,col:'#9aa0a6',price:90},'Some da vista dos inimigos por 6s, com +50% de esquiva'),
+  K('sombrio','Passo Sombrio',4,8,6,'dash',{mult:1.3,col:'#b0c0c8',req:'melee',price:120},'Avança rápido até o alvo e golpeia'),
+  K('pilhagem','Pilhagem',5,14,10,'steal',{r:2.5,col:'#ffd23f',price:200},'Furta todos os inimigos ao redor')]};
+const SK={};for(const s in SKL)for(const k of SKL[s]){k.school=s;if(k.req===undefined)k.req=SCHOOL[s].req;SK[k.id]=k}
+const TYPE={proj:'Projétil',aoeT:'Área no alvo',aoeS:'Área ao redor',melee:'Corpo a corpo',dash:'Investida',multi:'Vários alvos',heal:'Cura',hot:'Cura contínua',shield:'Escudo',buff:'Reforço',summon:'Invocação',turret:'Invocação',aura:'Aura',nextHit:'Preparação',steal:'Furto'};
+const ICO={proj:'M4 20 20 4M13 4h7v7',aoeT:'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5',aoeS:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3',melee:'M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2',dash:'M4 6l6 6-6 6M12 6l6 6-6 6',multi:'M3 21 11 5M9 21 17 5M15 21 21 9',heal:'M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9ZM12 9v6M9 12h6',hot:'M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z',buff:'M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 0 2.2 1 3.5 2.5 3.5 0-3.5-1-6 1-9.5Z',summon:'M8 7.5a2 2 0 1 0 0 .01M16 7.5a2 2 0 1 0 0 .01M4.5 13a2 2 0 1 0 0 .01M19.5 13a2 2 0 1 0 0 .01M12 12c3.5 0 5.5 3.5 5.5 5.5S15.5 20 12 20s-5.5 0-5.5-2.5S8.5 12 12 12Z',turret:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19',aura:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',nextHit:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',steal:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 6.5v11M14.5 9.5c0-1.6-5-1.8-5 .4S14.5 12 14.5 14.2s-5 1.8-5 .3'};
 const icon=(t,col)=>`<svg viewBox="0 0 24 24" style="stroke:${col}"><path d="${ICO[t]}"/></svg>`;
 function effTags(k){const t=[TYPE[k.t]];if(k.stun)t.push('Atordoa');if(k.slow)t.push('Lentidão');if(k.dot)t.push('Dano contínuo');if(k.mark)t.push('Marca');if(k.drain)t.push('Drena vida');if(k.heal||k.insp||k.haste&&k.t==='heal')t.push('Bônus');return t}
-const PURE=S('Classe pura','Sem subclasse: +20% de XP e bônus equilibrados',{xp:.2,hp:8,mp:8,atk:1,def:1});
 const EN={
  wolf:{n:'Lobo',hp:28,atk:5,def:1,spd:3,xp:16,g:[1,4],r:.35,rng:1.1,cd:1.2,ag:5},
  goblin:{n:'Goblin',hp:46,atk:8,def:2,spd:2.7,xp:24,g:[3,8],r:.3,rng:1.1,cd:1.05,ag:6},
@@ -361,11 +404,16 @@ gen();
 /* ---------- NPCs ---------- */
 const NPC=[
  {id:'bertoldo',n:'Ancião Bertoldo',x:43.5,y:46.5,q:'grakk',o:{skin:'#e0b48c',robe:1,body:'#4f6b3e',trim:'#d4b050',hair:'#e8e8e8',beard:1,beardc:'#eeeeee',wep:'staff',pc:'#bfe0ff'}},
- {id:'doroteia',n:'Ferreira Doroteia',x:44.5,y:30.5,o:{skin:'#c98e65',body:'#6a5040',tabard:'#4a3020',sym:0,hair:'#3a2418',sleeve:'#c98e65',wep:'hammer',leg:'#3a2f28'}},
+ {id:'doroteia',n:'Ferreira Doroteia',x:44.5,y:30.5,o:{skin:'#c98e65',body:'#6a5040',tabard:'#4a3020',sym:0,hair:'#3a2418',long:1,sleeve:'#c98e65',wep:'hammer',leg:'#3a2f28'}},
  {id:'ulrico',n:'Taberneiro Ulrico',x:28.5,y:30.5,o:{skin:'#e8c09a',body:'#8a3b2a',tabard:'#ece4d2',sym:0,hair:'#6b4a2a',beard:1,leg:'#3a2f28'}},
- {id:'liane',n:'Sacerdotisa Liane',x:31.6,y:43.5,q:'gosmas',o:{skin:'#f0d2b0',robe:1,body:'#ece6d6',trim:'#d4a017',hair:'#d9b04a',halo:1,wep:'staff',pc:'#fff1a8'}},
+ {id:'liane',n:'Sacerdotisa Liane',x:31.6,y:43.5,q:'gosmas',o:{skin:'#f0d2b0',robe:1,body:'#ece6d6',trim:'#d4a017',hair:'#d9b04a',long:1,halo:1,wep:'staff',pc:'#fff1a8'}},
  {id:'tomas',n:'Guarda Tomás',x:34.5,y:26.5,q:'bandidos',o:{skin:'#d9a57f',armor:'plate',body:'#7d8794',tabard:'#2e5a9a',trim:'#d4b050',hat:'helm',hatc:'#8a94a2',shield:'#2e5a9a',wep:'sword',leg:'#555a60'}},
- {id:'marta',n:'Fazendeira Marta',x:21.5,y:15.5,q:'lobos',o:{skin:'#e2b08a',body:'#7a8a3a',tabard:'#d8c8a0',sym:0,hair:'#8a3a1a',hat:'straw',leg:'#5a4a30'}}];
+ {id:'marta',n:'Fazendeira Marta',x:21.5,y:15.5,q:'lobos',o:{skin:'#e2b08a',body:'#7a8a3a',tabard:'#d8c8a0',sym:0,hair:'#8a3a1a',long:1,hat:'straw',leg:'#5a4a30'}},
+ {id:'iara',n:'Mercadora Iara',x:33.5,y:34.5,shop:1,o:{skin:'#d9a57f',body:'#c08a3a',tabard:'#7a3a2a',sym:0,hair:'#2a1a10',long:1,leg:'#5a4030',pouch:1,scarf:'#2e6da4'}},
+ {id:'orvel',n:'Arquimago Orvel',x:29.5,y:38.5,school:'mago',o:{skin:'#e8c09a',robe:1,body:'#2f4f9a',trim:'#e6c55a',hat:'wizard',hatc:'#2f4f9a',beard:1,beardc:'#e8e8e8',hair:'#e8e8e8',wep:'staff',pc:'#9fc4ff'}},
+ {id:'kaela',n:'Mestra da Espada Kaela',x:38.5,y:28.5,school:'espada',o:{skin:'#e2b08a',armor:'plate',body:'#8a96a8',trim:'#a02a2a',hair:'#a0422a',long:1,cape:'#7a1f1f',leg:'#555a60',boot:'#3a3a40',wep:'sword'}},
+ {id:'bran',n:'Caçador Bran',x:46.5,y:34.5,school:'arco',o:{skin:'#c98e65',armor:'leather',body:'#4f6a34',hat:'feather',hatc:'#3f5a2a',hair:'#3a2418',beard:1,cape:'#3f5a2a',leg:'#4a3a28',pouch:1,wep:'bow'}},
+ {id:'vesper',n:'Gatuno Vesper',x:29.5,y:46.5,school:'furto',o:{skin:'#e0b48c',armor:'leather',body:'#2a2724',hat:'hood',hatc:'#1e1c1a',cape:'#22201e',leg:'#2a2622',pouch:1,wep:'dagger',scarf:'#5a1a2a'}}];
 for(const n of NPC)clearArea(n.x,n.y,1.6);
 
 /* ---------- INIMIGOS ---------- */
@@ -380,17 +428,16 @@ const G={hour:9,on:0,t:0,pause:0,dlg:0,sheet:0,area:'',saveT:0};
 let P=null,st={},ALLY=[],PROJ=[],FX=[],TXT=[],MARK=null;
 const cam={x:36,y:36};let zMul=1,baseZ=1,z=1;
 const keys={};const joy={x:0,y:0,on:0};
-const sel={race:'humano',cls:'guerreiro',sub:-1};
-const SKEY='brumaclara_save_v1';
-const raceOf=id=>RACES.find(r=>r.id===id),clsOf=id=>CLS.find(c=>c.id===id);
-const subOf=(c,i)=>i<0?PURE:clsOf(c).subs[i];
-function bonus(r,c,s){const b={};for(const o of [raceOf(r).b,subOf(c,s).b])for(const k in o)b[k]=(b[k]||0)+o[k];return b}
-function calc(r,c,s,lvl=1,upW=0,upA=0){const C=clsOf(c),b=bonus(r,c,s),L=lvl-1,g=k=>b[k]||0;return{
- maxhp:Math.round(C.hp*(1+L*.2)+g('hp')+upA*4),maxmp:Math.round(C.mp+L*5+g('mp')),atk:C.atk+L*1.5+g('atk')+upW*2,dmgM:1+g('dmg'),
- def:C.def+L*.6+g('def')+upA*1.5,spd:3.4*(1+g('spd')),crit:.05+g('crit'),dodge:g('dodge'),ls:g('ls'),regen:.4+g('regen')+L*.05,mreg:1.2+L*.1,
- range:C.range+g('range'),skill:1+g('skill'),cdr:g('cdr'),xp:1+g('xp'),gold:1+g('gold'),pot:1+g('potion'),pet:g('pet')}}
+const sel={gen:'m'};
+const SKEY='brumaclara_save_v2';
+const START_EQ={wep:'espcurta',off:null,head:null,body:'roupa',acc:null};
+function eqBonus(eq){const b={};for(const s of SLOTS_EQ){const it=eq[s]&&IT[eq[s]];if(it)for(const k in it.b)b[k]=(b[k]||0)+it.b[k]}return b}
+function calc(lvl=1,eq=START_EQ){const b=eqBonus(eq),L=lvl-1,g=k=>b[k]||0,W=IT[eq.wep]||FIST;return{
+ maxhp:Math.round(50*(1+L*.2)+g('hp')),maxmp:Math.round(30+L*6+g('mp')),atk:4+L*1.5+g('atk'),dmgM:1,
+ def:1+L*.6+g('def'),spd:3.4*(1+g('spd')),crit:.05+g('crit'),dodge:g('dodge'),ls:g('ls'),regen:.4+L*.05,mreg:1.2+L*.1,
+ range:W.range,cd:W.cd,type:W.type,wep:W.wep,pc:W.pc,skill:1+g('skill'),cdr:0,xp:1,gold:1+g('gold'),pot:1}}
 const need=l=>Math.round(60*Math.pow(l,1.45));
-function recalc(){st=calc(P.race,P.cls,P.sub,P.lvl,P.upW,P.upA);P.hp=Math.min(P.hp,st.maxhp);P.mp=Math.min(P.mp,st.maxmp)}
+function recalc(){st=calc(P.lvl,P.eq);P.hp=Math.min(P.hp,st.maxhp);P.mp=Math.min(P.mp,st.maxmp)}
 
 /* ---------- CANVAS / CÂMERA ---------- */
 const cv=$('#cv');let c=cv.getContext('2d');let cw=0,ch=0,dpr=1,ox=0,oy=0;
@@ -502,6 +549,7 @@ function hum(X,Y,s,o){
  if(o.pouch){c.fillStyle='#6b4423';rr(X-f*5*s-1.5*s,Y-16*s,3.6*s,4*s,1*s);c.fill()}
  if(o.scarf){c.fillStyle=o.scarf;c.beginPath();c.ellipse(X,Y-30*s,7*s,2.6*s,0,0,6.29);c.fill();c.fillRect(X-f*4*s,Y-30*s,2.2*s,7*s)}
  if(o.shield){const sx=X-f*7*s,sy=Y-23*s;c.fillStyle=o.shield;c.beginPath();c.moveTo(sx-5.5*s,sy-7*s);c.lineTo(sx+5.5*s,sy-7*s);c.quadraticCurveTo(sx+5.5*s,sy+5*s,sx,sy+10*s);c.quadraticCurveTo(sx-5.5*s,sy+5*s,sx-5.5*s,sy-7*s);c.fill();c.strokeStyle='#8a8e96';c.lineWidth=1.4*s;c.stroke();c.lineWidth=lw;c.fillStyle=o.trim||'#d4b050';c.beginPath();c.moveTo(sx,sy-4*s);c.lineTo(sx+2.6*s,sy+1*s);c.lineTo(sx,sy+5*s);c.lineTo(sx-2.6*s,sy+1*s);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.25)';c.fillRect(sx-4.5*s,sy-6*s,2*s,8*s)}
+ if(o.long&&o.hair&&o.hat!=='hood'){c.fillStyle=shade(o.hair,-.1);rr(X-8.6*s-f*1.4*s,Y-44*s,17.2*s,18.5*s,5*s);c.fill();c.strokeStyle=OL;c.stroke()}
  c.fillStyle=shade(o.skin,-.18);c.fillRect(X-2*s,Y-33.5*s,4*s,4.5*s);
  const hg=c.createRadialGradient(X-2.5*s,Y-39.5*s,1*s,X,Y-37*s,8*s);hg.addColorStop(0,shade(o.skin,.16));hg.addColorStop(1,shade(o.skin,-.14));
  if(o.ears||o.gears){const L=o.gears?9:5;c.fillStyle=shade(o.skin,-.05);c.beginPath();c.moveTo(X-6*s,Y-38.5*s);c.lineTo(X-(7+L)*s,Y-42.5*s);c.lineTo(X-6*s,Y-34.5*s);c.moveTo(X+6*s,Y-38.5*s);c.lineTo(X+(7+L)*s,Y-42.5*s);c.lineTo(X+6*s,Y-34.5*s);c.fill();c.strokeStyle=OL;c.stroke()}
@@ -587,29 +635,15 @@ function drawEnemy(e){
   if(e.d.boss||P&&P.tgt===e)label(e.d.n,p.X,p.Y-hh-12*z,e.d.boss?'#ffb0a0':'#f3ecd9')});
 }
 function label(t,x,y,col){c.font=`700 ${Math.round(clamp(13*z,13,17))}px 'Alegreya Sans',sans-serif`;c.textAlign='center';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.75)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)}
-const OUT={
- barbaro:{armor:'fur',body:'#6e4a2e',trim:'#d8cbb0',leg:'#4a3a2a',skinArms:1,wild:1},
- bardo:{body:'#a8407f',trim:'#e6c55a',leg:'#3a2f4a',hat:'feather',hatc:'#4a2a5a',feather:'#f2f2f2',cape:'#5a2a6a',pouch:1},
- bruxo:{robe:1,body:'#35234d',trim:'#b26bff',hat:'hood',hatc:'#241838',eyeGlow:'#c89aff',handGlow:'178,107,255'},
- clerigo:{armor:'plate',body:'#9aa0a8',tabard:'#efe7d2',trim:'#d4a017',shield:'#e8dcc0',leg:'#555a60',boot:'#3a3a40'},
- druida:{robe:1,body:'#4f6b3a',trim:'#a07545',hat:'antlers',pouch:1},
- feiticeiro:{robe:1,body:'#8a2a1a',trim:'#ffb04a',handGlow:'255,140,60'},
- guerreiro:{armor:'plate',body:'#8a96a8',trim:'#a02a2a',hat:'helm',hatc:'#9aa4b4',shield:'#a02a2a',cape:'#7a1f1f',leg:'#555a60',boot:'#3a3a40'},
- ladino:{armor:'leather',body:'#3a3530',hat:'hood',hatc:'#2a2724',cape:'#22201e',leg:'#2a2622',pouch:1},
- mago:{robe:1,body:'#2f4f9a',trim:'#e6c55a',hat:'wizard',hatc:'#2f4f9a'},
- monge:{body:'#d08a2c',trim:'#7a3a1a',hat:'band',hatc:'#7a3a1a',leg:'#c07a24',skinArms:1,belt:'#7a3a1a'},
- paladino:{armor:'plate',body:'#c8ccd2',tabard:'#efe7d2',trim:'#d4a017',hat:'helm',hatc:'#d0d4da',plume:'#c0392b',shield:'#efe7d2',cape:'#e8e2cc',leg:'#8a8e96',boot:'#4a4a50'},
- patrulheiro:{armor:'leather',body:'#4f6a34',hat:'hood',hatc:'#3f5a2a',cape:'#3f5a2a',leg:'#4a3a28',pouch:1},
- artifice:{armor:'leather',body:'#7a5230',trim:'#c9a040',tabard:'#5a3a20',sym:0,hat:'goggles',leg:'#4a3a28',pouch:1,glove:'#3a2a1a'}};
-function look(r,cl){const R=raceOf(r),C=clsOf(cl),O=OUT[cl]||{};const o=Object.assign({skin:R.skin,ears:R.ears,beard:R.beard,horns:R.horns,halo:R.halo,snout:R.snout,tusks:R.tusks,wep:C.wep,pc:C.pc,
- hair:R.id==='draconato'?null:['#3a2418','#8a5a2a','#d9b04a','#1b1b1b','#a0422a','#e0e0e0'][Math.floor(hsh(r.length,cl.length)*6)]},O);
- if(O.skinArms)o.sleeve=R.skin;if(R.id==='anao'&&o.hat==='helm')o.beard=1;return o}
-function drawPlayer(){const p=iso(P.x,P.y),R=raceOf(P.race);const o=Object.assign(look(P.race,P.cls),{face:P.face,walk:P.walk,atk:P.atkT});
+function look(gen,eq){const o={skin:'#e0b48c',hair:gen==='f'?'#7a3a1a':'#4a2e1a',long:gen==='f'?1:0,body:'#6a7a4a',leg:'#4a3a28'};
+ for(const s of ['body','head','off']){const it=eq[s]&&IT[eq[s]];if(it&&it.v)Object.assign(o,it.v)}
+ const W=IT[eq.wep]||FIST;o.wep=W.wep;o.pc=W.pc;if(eq.acc)o.pouch=1;return o}
+function drawPlayer(){const p=iso(P.x,P.y),R={sc:P.gen==='f'?.95:1};const o=Object.assign(look(P.gen,P.eq),{face:P.face,walk:P.walk,atk:P.atkT});
  if(P.flash>0)o.skin='#ff8a7a';
  if(P.buf.rage>0){c.fillStyle='rgba(220,60,40,.22)';ell(p.X,p.Y-20*z,20*z,26*z)}
  if(P.buf.haste>0){c.fillStyle='rgba(120,200,255,.18)';ell(p.X,p.Y-20*z,20*z,26*z)}
  if(P.buf.aura>0){c.strokeStyle='rgba(255,241,168,.5)';c.lineWidth=2*z;c.beginPath();c.ellipse(p.X,p.Y,P.auraK.r*HW*z,P.auraK.r*HH*z,0,0,Math.PI*2);c.stroke();addLight(p.X,p.Y,P.auraK.r*HW*z,.6,'255,241,168')}
- if(P.buf.evade>0)c.globalAlpha=.6;
+ if(P.buf.hide>0)c.globalAlpha=.4;else if(P.buf.evade>0)c.globalAlpha=.6;
  hum(p.X,p.Y,z*R.sc,o);c.globalAlpha=1;
  if(o.handGlow||o.pc&&(o.wep==='staff'||o.wep==='wand'))addLight(p.X+P.face*10*z,p.Y-24*z,50*z,.5,o.handGlow||hexS(o.pc));
  if(P.shield>0){c.strokeStyle='rgba(159,196,255,.8)';c.fillStyle='rgba(159,196,255,.12)';c.lineWidth=2*z;c.beginPath();c.ellipse(p.X,p.Y-24*z*R.sc,18*z,28*z*R.sc,0,0,Math.PI*2);c.fill();c.stroke()}
@@ -855,7 +889,7 @@ const mc=$('#mini').getContext('2d');
 function drawMini(){const S=300;mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,S,S);mc.save();mc.beginPath();mc.arc(S/2,S/2,S/2,0,Math.PI*2);mc.clip();mc.fillStyle='#0e1511';mc.fillRect(0,0,S,S);
  const k=6;mc.translate(S/2,S/2);mc.scale(1,.5);mc.rotate(Math.PI/4);mc.scale(k,k);mc.translate(-P.x,-P.y);mc.imageSmoothingEnabled=false;mc.drawImage(mm,0,0);
  for(const e of EM)if(!e.dead){mc.fillStyle=e.d.boss?'#ff3030':'#e05a4a';mc.fillRect(e.x-.5,e.y-.5,e.d.boss?2:1,e.d.boss?2:1)}
- for(const n of NPC){const s=n.q?P.q[n.q]||0:-1,q=n.q&&QS[n.q];mc.fillStyle=(s===0||(s===1&&P.qp[n.q]>=q.need))?'#ffd23f':'#9fd4ff';mc.fillRect(n.x-.7,n.y-.7,1.4,1.4)}
+ for(const n of NPC){const s=n.q?P.q[n.q]||0:-1,q=n.q&&QS[n.q];mc.fillStyle=(s===0||(s===1&&P.qp[n.q]>=q.need))?'#ffd23f':(n.school||n.shop||n.id==='doroteia')?'#d8a8ff':'#9fd4ff';mc.fillRect(n.x-.7,n.y-.7,1.4,1.4)}
  mc.fillStyle='#fff';mc.fillRect(P.x-.8,P.y-.8,1.6,1.6);mc.restore()}
 
 /* ---------- PATHFINDING ---------- */
@@ -881,37 +915,44 @@ function say(s,x,y,col='#fff',sz=17){TXT.push({s:String(s),x,y,col,sz,t:1.1,m:1.
 function burst(x,y,col,n=10,h=20){for(let k=0;k<n;k++)FX.push({x,y,h:h+rand(-6,6),vh:rand(10,50),vx:rand(-1.5,1.5),vy:rand(-1.5,1.5),life:rand(.4,.8),max:.8,col,r:rand(1.5,3)})}
 function nearest(x,y,md){let best=null,bd=md;for(const e of EM){if(e.dead)continue;const d=dist(x,y,e.x,e.y);if(d<bd){bd=d;best=e}}return best}
 function roll(mult){let d=st.atk*st.dmgM*mult*rand(.85,1.15);if(P.buf.rage>0)d*=1.5;if(P.buf.insp>0)d*=1.25;let cr=Math.random()<st.crit;if(cr)d*=1.8;if(P.buf.sneak){d*=P.buf.sneak;P.buf.sneak=0;cr=true}return{d,cr}}
-function hit(e,r,sk){if(e.dead)return;if(e.mark>0)r.d*=1.3;const dmg=Math.max(1,Math.round(r.d-e.d.def*.5));e.hp-=dmg;e.flash=.12;e.aggro=1;say(dmg+(r.cr?'!':''),e.x,e.y,r.cr?'#ffd23f':'#fff',r.cr?22:17);
+function hit(e,r,sk){if(e.dead)return;P.buf.hide=0;if(e.mark>0)r.d*=1.3;const dmg=Math.max(1,Math.round(r.d-e.d.def*.5));e.hp-=dmg;e.flash=.12;e.aggro=1;say(dmg+(r.cr?'!':''),e.x,e.y,r.cr?'#ffd23f':'#fff',r.cr?22:17);
  if(st.ls>0){const h=dmg*st.ls;P.hp=Math.min(st.maxhp,P.hp+h)}
  if(sk){if(sk.stun)e.stun=Math.max(e.stun||0,sk.stun*(e.d.boss?.4:1));if(sk.slow)e.slow=Math.max(e.slow||0,sk.slow);if(sk.dot)e.dot={dps:st.atk*sk.dot*st.skill/5,t:5,k:1};if(sk.mark)e.mark=sk.mark;
   if(sk.drain){const h=Math.round(dmg*sk.drain);P.hp=Math.min(st.maxhp,P.hp+h);say('+'+h,P.x,P.y,'#93c95a',16)}if(sk.heal){const h=Math.round(st.maxhp*sk.heal);P.hp=Math.min(st.maxhp,P.hp+h);say('+'+h,P.x,P.y,'#93c95a',16)}}
  if(e.hp<=0)kill(e)}
 function kill(e){e.dead=1;e.rt=e.d.boss?90:28;burst(e.x,e.y,e.t==='slime'?'#5fd0a0':'#c94a3a',14);
  const g=Math.round(rand(e.d.g[0],e.d.g[1])*st.gold);P.gold+=g;gainXP(e.d.xp);say('+'+g+' ouro',e.x+.3,e.y-.3,'#e6b54f',15);
- if(Math.random()<.12){if(Math.random()<.6)P.pot.hp++;else P.pot.mp++;logMsg('Você encontrou uma poção.')}
+ if(Math.random()<.12){const k=Math.random()<.6?'pv':'pm';P.inv[k]++;logMsg('Você encontrou: '+CONS[k].n)}
+ if(e.t==='chief'&&!owns('machadograkk')){P.bag.push('machadograkk');setTimeout(()=>toast('Machado de Grakk','Guardado na mochila: equipe em Personagem (C)'),2800)}
+ else if((e.t==='bandit'||e.t==='goblin')&&Math.random()<.05){const l=['adaga','gibao','capuz','escmadeira','arcocurto','cajado'],id=l[Math.floor(Math.random()*l.length)];P.bag.push(id);logMsg('Você encontrou: '+IT[id].n)}
  for(const id in QS){const q=QS[id];if(q.kind===e.t&&P.q[id]===1&&P.qp[id]<q.need){P.qp[id]++;if(P.qp[id]>=q.need){toast('Missão concluída',q.n+': volte para receber a recompensa')}}}
  if(e.d.boss)toast('Grakk foi derrotado!','O vilarejo de Pedravelha está a salvo');
  if(P.tgt===e)P.tgt=null;updQuests()}
-function gainXP(n){P.xp+=Math.round(n*st.xp);while(P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;recalc();P.hp=st.maxhp;P.mp=st.maxmp;say('Nível '+P.lvl+'!',P.x,P.y,'#93c95a',24);burst(P.x,P.y,'#ffe27a',24,30);toast('Nível '+P.lvl,'Você ficou mais forte');for(const k of SKL[P.cls].filter(k=>k.lv===P.lvl)){const fr=P.bar.indexOf(null);if(fr>=0&&!P.bar.includes(k.id))P.bar[fr]=k.id;renderBar();setTimeout(()=>toast('Nova habilidade: '+k.n,fr>=0?'Equipada no espaço '+(fr+1):'Abra Magias para equipá-la'),2700)}}}
-function pAttack(e){const C=clsOf(P.cls);P.acd=C.cd*(P.buf.haste>0?.45:1);P.atkT=.25;P.face=(e.x-P.x)-(e.y-P.y)>0?1:-1;
- if(C.type==='melee'){hit(e,roll(1));burst(e.x,e.y,'#fff',4,18)}else PROJ.push({x:P.x,y:P.y,e,sp:11,r:roll(1),col:C.pc||'#fff',ttl:2})}
+function gainXP(n){P.xp+=Math.round(n*st.xp);while(P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;recalc();P.hp=st.maxhp;P.mp=st.maxmp;say('Nível '+P.lvl+'!',P.x,P.y,'#93c95a',24);burst(P.x,P.y,'#ffe27a',24,30);toast('Nível '+P.lvl,'Você ficou mais forte. Novos ensinamentos podem estar disponíveis com os mestres')}}
+function pAttack(e){const C=st;P.acd=C.cd*(P.buf.haste>0?.45:1);P.atkT=.25;P.face=(e.x-P.x)-(e.y-P.y)>0?1:-1;
+ if(C.type==='melee'){hit(e,roll(1));burst(e.x,e.y,'#fff',4,18)}else PROJ.push({x:P.x,y:P.y,e,sp:C.type==='ranged'?14:11,r:roll(1),col:C.pc||'#fff',ttl:2})}
 function hurtP(raw,src){if(P.dead)return;if(Math.random()<st.dodge+(P.buf.evade>0?.5:0)){say('esquiva',P.x,P.y,'#9fd4ff',15);return}
  let dmg=Math.max(1,Math.round(raw*rand(.85,1.15)-st.def*.6-(P.buf.rage>0?4:0)-(P.buf.bark>0?6*.6:0)));if(P.shield>0){const ab=Math.min(P.shield,dmg);P.shield-=ab;dmg-=ab;say('bloqueado',P.x+.2,P.y-.2,'#9fc4ff',14);if(dmg<=0)return}P.hp-=dmg;P.lastHit=G.t;P.flash=.15;say('-'+dmg,P.x,P.y,'#ff6a5a',18);
  if(!P.tgt&&src&&!src.dead)P.tgt=src;
  if(P.hp<=0){P.hp=0;P.dead=1;P.tgt=null;P.path=null;$('#death').classList.remove('hide');setPause()}}
-function setPause(){G.pause=(G.dlg||G.sheet||G.grim||(P&&P.dead))?1:0}
-const skOf=id=>SKL[P.cls].find(k=>k.id===id);
+function setPause(){G.pause=(G.dlg||G.sheet||G.grim||G.inv||G.shop||(P&&P.dead))?1:0}
+const owns=id=>P.bag.includes(id)||SLOTS_EQ.some(s=>P.eq[s]===id);
+const reqOk=K=>!K.req||(K.req==='bow'?st.wep==='bow':st.type==='melee');
+const skOf=id=>SK[id];
 function aoe(x,y,K){FX.push({x,y,h:0,vh:0,vx:0,vy:0,life:.5,max:.5,col:K.col,r:K.r,ring:1});burst(x,y,K.col,16,10);for(const e of EM)if(!e.dead&&dist(x,y,e.x,e.y)<K.r)hit(e,roll(K.mult*st.skill),K)}
 function useSkill(slot){if(!G.on||G.pause||P.dead)return;const id=P.bar[slot];if(!id){openGrim(slot);return}const K=skOf(id);if(!K)return;
- if(P.lvl<K.lv){logMsg(K.n+': disponível no nível '+K.lv);return}
+ if(!P.learn.includes(id))return;if(!reqOk(K)){logMsg(K.n+' requer '+REQN[K.req]);return}
  if((P.cds[id]||0)>0){logMsg(K.n+' recarregando');return}if(P.gcd>0)return;if(P.mp<K.cost){logMsg('Mana insuficiente para '+K.n);return}
  const tg=(P.tgt&&!P.tgt.dead&&dist(P.x,P.y,P.tgt.x,P.tgt.y)<st.range+3)?P.tgt:nearest(P.x,P.y,K.t==='dash'?8:st.range+3);
- if(['proj','aoeT','multi','melee','dash'].includes(K.t)&&!tg){logMsg('Nenhum inimigo por perto');return}
+ if((['proj','aoeT','multi','melee','dash'].includes(K.t)||K.t==='steal'&&!K.r)&&!tg){logMsg('Nenhum inimigo por perto');return}
+ let rob=null;if(K.t==='steal'){if(!K.r&&dist(P.x,P.y,tg.x,tg.y)>2){P.tgt=tg;logMsg('Aproxime-se do alvo');return}
+  rob=(K.r?EM.filter(e=>!e.dead&&dist(P.x,P.y,e.x,e.y)<K.r):[tg]).filter(e=>!e.robbed);if(!rob.length){logMsg('Não há nada para furtar');return}}
  if(K.t==='melee'&&dist(P.x,P.y,tg.x,tg.y)>st.range+1.2){P.tgt=tg;logMsg('Aproxime-se do alvo');return}
  P.mp-=K.cost;P.cds[id]=K.cd*(1-st.cdr);P.gcd=.35;P.atkT=.25;if(tg)P.face=(tg.x-P.x)-(tg.y-P.y)>0?1:-1;
  const m=(K.mult||0)*st.skill;
  switch(K.t){
-  case'buff':P.buf[K.b]=K.dur;say(K.n+'!',P.x,P.y,K.col,19);burst(P.x,P.y,K.col,16);break;
+  case'buff':P.buf[K.b]=K.dur;if(K.smoke){P.buf.evade=K.dur;P.tgt=null;for(const e of EM)e.aggro=0;FX.push({x:P.x,y:P.y,h:0,vh:0,vx:0,vy:0,life:.7,max:.7,col:K.col,r:2.2,ring:1})}say(K.n+'!',P.x,P.y,K.col,19);burst(P.x,P.y,K.col,16);break;
+  case'steal':for(const e of rob){e.robbed=1;e.aggro=1;const g=Math.max(1,Math.round(rand(e.d.g[0],e.d.g[1])*1.5*st.gold*(e.d.boss?2:1)));P.gold+=g;say('+'+g+' ouro',e.x,e.y,'#e6b54f',16);burst(e.x,e.y,K.col,8,18);if(Math.random()<(e.d.boss?1:.2)){const k=Math.random()<.6?'pv':'pm';P.inv[k]++;logMsg('Você furtou: '+CONS[k].n)}}break;
   case'heal':{const h=Math.round(st.maxhp*K.amt*st.skill);P.hp=Math.min(st.maxhp,P.hp+h);say('+'+h,P.x,P.y,'#93c95a',20);burst(P.x,P.y,K.col,18,30);if(K.insp)P.buf.insp=K.insp;if(K.haste)P.buf.haste=K.haste;break}
   case'hot':P.buf.hot=K.dur;P.hotR=st.maxhp*K.amt*st.skill/K.dur;say(K.n,P.x,P.y,K.col,18);burst(P.x,P.y,K.col,14,30);break;
   case'shield':P.shield=Math.round(st.maxhp*K.amt*st.skill);P.buf.shieldT=12;say('Escudo '+P.shield,P.x,P.y,K.col,18);burst(P.x,P.y,K.col,16,26);break;
@@ -927,9 +968,16 @@ function useSkill(slot){if(!G.on||G.pause||P.dead)return;const id=P.bar[slot];if
   case'nextHit':P.buf.sneak=K.mult*st.skill;say('Furtivo',P.x,P.y,K.col,18);break;
  }}
 function attackBtn(){if(!G.on||G.pause||P.dead)return;const e=(P.tgt&&!P.tgt.dead)?P.tgt:nearest(P.x,P.y,8);if(!e){logMsg('Nenhum inimigo por perto');return}P.tgt=e;P.npc=null;P.path=null}
-function potion(k){if(!G.on||G.pause||P.dead)return;if(P.pot[k]<=0){logMsg('Sem poções de '+(k==='hp'?'vida':'mana'));return}
- if(k==='hp'){if(P.hp>=st.maxhp)return;P.pot.hp--;const h=Math.round(st.maxhp*.4*st.pot);P.hp=Math.min(st.maxhp,P.hp+h);say('+'+h,P.x,P.y,'#93c95a',20)}
- else{if(P.mp>=st.maxmp)return;P.pot.mp--;const h=Math.round(st.maxmp*.5*st.pot);P.mp=Math.min(st.maxmp,P.mp+h);say('+'+h+' mana',P.x,P.y,'#69a3f2',18)}}
+function useCons(k,quiet){if(!G.on||P.dead)return false;if(!(P.inv[k]>0)){if(!quiet)logMsg('Você não tem '+CONS[k].n);return false}
+ if((k==='pv'||k==='pvg')&&P.hp>=st.maxhp){logMsg('Sua vida já está cheia');return false}if((k==='pm'||k==='pmg')&&P.mp>=st.maxmp){logMsg('Sua mana já está cheia');return false}
+ P.inv[k]--;
+ if(k==='pv'||k==='pvg'){const h=Math.round(st.maxhp*(k==='pv'?.4:.8)*st.pot);P.hp=Math.min(st.maxhp,P.hp+h);say('+'+h,P.x,P.y,'#93c95a',20)}
+ else if(k==='pm'||k==='pmg'){const h=Math.round(st.maxmp*(k==='pm'?.5:1)*st.pot);P.mp=Math.min(st.maxmp,P.mp+h);say('+'+h+' mana',P.x,P.y,'#69a3f2',18)}
+ else if(k==='forca'){P.buf.insp=30;say('Força!',P.x,P.y,'#ffb04a',19);burst(P.x,P.y,'#ffb04a',14)}
+ else if(k==='pedra'){P.buf.bark=30;say('Pele de pedra',P.x,P.y,'#c09060',19);burst(P.x,P.y,'#c09060',14)}
+ else if(k==='retorno'){P.x=36.5;P.y=33.5;P.tgt=null;P.path=null;P.npc=null;for(const e of EM)e.aggro=0;cam.x=P.x;cam.y=P.y;burst(P.x,P.y,'#e6c55a',20,30);toast('Pergaminho de Retorno','Você está de volta à praça de Pedravelha')}
+ return true}
+function potion(k){if(!G.on||G.pause||P.dead)return;const a=k==='hp'?['pv','pvg']:['pm','pmg'];const it=a.find(x=>P.inv[x]>0);if(!it){logMsg('Sem poções de '+(k==='hp'?'vida':'mana'));return}useCons(it)}
 function talkBtn(){if(!G.on||G.pause)return;let best=null,bd=2.2;for(const n of NPC){const d=dist(P.x,P.y,n.x,n.y);if(d<bd){bd=d;best=n}}if(best)talk(best);else logMsg('Ninguém por perto para conversar')}
 
 /* ---------- UPDATE ---------- */
@@ -951,13 +999,13 @@ P.atkT=Math.max(0,P.atkT-dt);P.flash-=dt;
  else if(P.npc){if(dist(P.x,P.y,P.npc.x,P.npc.y)<1.6){const n=P.npc;P.npc=null;P.path=null;talk(n)}else if(!follow(dt))P.npc=null}
  else follow(dt);
  for(const e of EM){
-  if(e.dead){e.rt-=dt;if(e.rt<=0&&dist(P.x,P.y,e.sx,e.sy)>10){const [x,y]=spot(e.sx,e.sy,e.t==='chief'?1.5:3);Object.assign(e,{x,y,hp:e.d.hp,dead:0,aggro:0})}continue}
+  if(e.dead){e.rt-=dt;if(e.rt<=0&&dist(P.x,P.y,e.sx,e.sy)>10){const [x,y]=spot(e.sx,e.sy,e.t==='chief'?1.5:3);Object.assign(e,{x,y,hp:e.d.hp,dead:0,aggro:0,robbed:0})}continue}
   e.flash-=dt;e.atkT=Math.max(0,e.atkT-dt);if(e.mark>0)e.mark-=dt;if(e.slow>0)e.slow-=dt;e.cd-=dt*(e.slow>0?.6:1);
   if(e.dot&&e.dot.t>0){e.dot.t-=dt;e.dot.k-=dt;if(e.dot.k<=0){e.dot.k=1;const dd=Math.max(1,Math.round(e.dot.dps));e.hp-=dd;e.aggro=1;say(dd,e.x,e.y,'#c49cff',15);if(e.hp<=0){kill(e);continue}}}
   if(e.stun>0){e.stun-=dt;continue}
   const esp=e.d.spd*(e.slow>0?.5:1);
   const d=dist(e.x,e.y,P.x,P.y),home=dist(e.x,e.y,e.sx,e.sy);
-  if(!P.dead&&(d<e.d.ag*(nightK()>.6?1.3:1)||e.aggro)&&home<15){
+  if(!P.dead&&(d<e.d.ag*(nightK()>.6?1.3:1)&&!(P.buf.hide>0)||e.aggro)&&home<15){
    if(d>e.d.rng){const dx=P.x-e.x,dy=P.y-e.y;move(e,dx/d*esp*dt,dy/d*esp*dt,e.d.r*.8);e.walk+=dt*10}
    else{e.face=(P.x-e.x)-(P.y-e.y)>0?1:-1;if(e.cd<=0){e.cd=e.d.cd;e.atkT=.25;hurtP(e.d.atk,e)}}}
   else{e.aggro=0;if(home>2){const dx=e.sx-e.x,dy=e.sy-e.y;move(e,dx/home*esp*dt,dy/home*esp*dt,e.d.r*.8);e.walk+=dt*9;e.hp=Math.min(e.d.hp,e.hp+e.d.hp*.2*dt)}
@@ -987,7 +1035,7 @@ function areaAt(x,y){if(x>24&&x<49&&y>24&&y<49)return'Vilarejo de Pedravelha';if
 const E={hp:$('#bhp i'),hpT:$('#bhp span'),mp:$('#bmp i'),mpT:$('#bmp span'),xp:$('#bxp i'),lvl:$('#hLvl'),gold:$('#hGold'),nHp:$('#nHp'),nMp:$('#nMp')};
 function hud(){E.hp.style.width=(P.hp/st.maxhp*100)+'%';E.hpT.textContent=Math.ceil(P.hp)+' / '+st.maxhp;E.mp.style.width=(P.mp/st.maxmp*100)+'%';E.mpT.textContent=Math.floor(P.mp)+' / '+st.maxmp;
  E.xp.style.width=(P.xp/need(P.lvl)*100)+'%';E.lvl.textContent='Nv '+P.lvl;E.gold.textContent=P.gold+' ouro';
- updBar();const ck=fmtHour(G.hour);if(ck!==E.ckS){E.ckS=ck;const el=$('#clock');el.textContent=ck;el.classList.toggle('n',nightK()>.5)}E.nHp.textContent=P.pot.hp;E.nMp.textContent=P.pot.mp}
+ updBar();const ck=fmtHour(G.hour);if(ck!==E.ckS){E.ckS=ck;const el=$('#clock');el.textContent=ck;el.classList.toggle('n',nightK()>.5)}E.nHp.textContent=P.inv.pv+P.inv.pvg;E.nMp.textContent=P.inv.pm+P.inv.pmg}
 function updQuests(){const el=$('#quests');const act=Object.keys(QS).filter(id=>P.q[id]===1);
  el.innerHTML=act.map(id=>{const q=QS[id],done=P.qp[id]>=q.need;return`<div class="${done?'qd':''}">${q.n}<span>${done?'entregar':P.qp[id]+'/'+q.need}</span></div>`}).join('')}
 let toastT=0;function toast(a,b){const t=$('#toast');t.querySelector('b').textContent=a;t.querySelector('span').textContent=b;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -1006,105 +1054,178 @@ const QTXT={
 function questOpts(id,who,intro){const s=P.q[id]||0,q=QS[id],tx=QTXT[id];
  if(s===0)return[tx[0],[['Aceitar missão: '+q.n,()=>{P.q[id]=1;P.qp[id]=0;updQuests();toast('Nova missão',q.n);closeDlg()}]]];
  if(s===1&&P.qp[id]<q.need)return[tx[1].replace('{n}',q.need-P.qp[id]),[]];
- if(s===1)return[tx[2],[['Receber recompensa ('+q.gold+' ouro, '+q.xp+' XP)',()=>{P.q[id]=3;P.gold+=q.gold;P.pot.hp+=q.pot;gainXP(q.xp);updQuests();save();toast('Recompensa recebida','+'+q.gold+' ouro, +'+q.xp+' XP');closeDlg()}]]];
+ if(s===1)return[tx[2],[['Receber recompensa ('+q.gold+' ouro, '+q.xp+' XP)',()=>{P.q[id]=3;P.gold+=q.gold;P.inv.pv+=q.pot;gainXP(q.xp);updQuests();save();toast('Recompensa recebida','+'+q.gold+' ouro, +'+q.xp+' XP');closeDlg()}]]];
  return[intro||tx[3],[]]}
-const RUM=['Dizem que Grakk tem medo de fogo... ou será que é só do meu ensopado?','Os lobos ficam mais ousados perto do trigo ao norte.','A ponte a leste é o único caminho seguro para atravessar o rio.','Um mercador jura que viu uma gosma do tamanho de uma carroça no lago.','Bandidos adoram a estrada do sul. Ande sempre com poções.'];
+const RUM=['Dizem que Grakk tem medo de fogo... ou será que é só do meu ensopado?','Os lobos ficam mais ousados perto do trigo ao norte.','A ponte a leste é o único caminho seguro para atravessar o rio.','Um mercador jura que viu uma gosma do tamanho de uma carroça no lago.','Bandidos adoram a estrada do sul. Ande sempre com poções.','Aqui ninguém nasce sabendo lutar. Os mestres do vilarejo ensinam quem paga e tem coragem.','O tal Vesper vive no beco atrás do templo. Cuidado com a sua bolsa.'];
+const TRAIN={
+ mago:'A magia não escolhe sangue nem berço, só paciência. Traga ouro e experiência e eu lhe ensino a dobrar o fogo, o gelo e o raio. Um cajado ou um manto ajudam a dar força aos feitiços.',
+ espada:'Qualquer lâmina, maça ou machado serve, desde que você saiba usá-la. Minhas técnicas exigem uma arma corpo a corpo nas mãos.',
+ arco:'Paciência, vento e olhos atentos. Meus tiros só funcionam com um arco nas mãos. A Ferreira Doroteia vende bons arcos.',
+ furto:'Shh. Não fale alto. Ensino a aliviar bolsas alheias e a sumir na fumaça. Furtar funciona com qualquer arma; para as lâminas, traga algo afiado.'};
 function talk(n){P.tgt=null;P.path=null;const st_=()=>talk(n);
- if(n.id==='ulrico'){const hp=()=>{if(P.gold<12)return;P.gold-=12;P.pot.hp++;st_()},mp=()=>{if(P.gold<12)return;P.gold-=12;P.pot.mp++;st_()};
-  dlg(n.n,'Bem-vindo ao Javali Dourado! Sente, descanse e compre algo para a estrada. Você tem '+P.gold+' de ouro.',[['Poção de vida (12 ouro) · você tem '+P.pot.hp,hp,P.gold<12],['Poção de mana (12 ouro) · você tem '+P.pot.mp,mp,P.gold<12],['Alugar quarto e dormir até o amanhecer (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=7;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();toast('Bom dia!','Você dormiu na taverna e recuperou as forças');save()},P.gold<5],['Ficar na taverna até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]])}
- else if(n.id==='doroteia'){const cw_=40+30*P.upW,ca=40+30*P.upA;
-  dlg(n.n,'O fogo da forja está quente. Posso melhorar seu equipamento. Arma +'+P.upW+', armadura +'+P.upA+'. Você tem '+P.gold+' de ouro.',[
-   ['Afiar arma: +2 de ataque ('+cw_+' ouro)',()=>{if(P.gold<cw_)return;P.gold-=cw_;P.upW++;recalc();burst(P.x,P.y,'#ffb04a',12);st_()},P.gold<cw_],
-   ['Reforçar armadura: +1,5 defesa, +4 vida ('+ca+' ouro)',()=>{if(P.gold<ca)return;P.gold-=ca;P.upA++;recalc();burst(P.x,P.y,'#cfcfcf',12);st_()},P.gold<ca]])}
+ if(n.id==='ulrico'){
+  dlg(n.n,'Bem-vindo ao Javali Dourado! Sente e descanse. Poções e mantimentos você encontra com a Mercadora Iara, na praça.',[['Alugar quarto e dormir até o amanhecer (5 ouro)',()=>{if(P.gold<5)return;P.gold-=5;G.hour=7;P.hp=st.maxhp;P.mp=st.maxmp;closeDlg();toast('Bom dia!','Você dormiu na taverna e recuperou as forças');save()},P.gold<5],['Ficar na taverna até o anoitecer',()=>{G.hour=19.3;closeDlg();toast('O sol se põe','Cuidado: à noite os monstros ficam mais atentos')}],['Ouvir um boato',()=>dlg(n.n,RUM[Math.floor(Math.random()*RUM.length)],[['Voltar',st_]])]])}
+ else if(n.id==='doroteia')dlg(n.n,'O fogo da forja está quente. Armas, armaduras, elmos, escudos e acessórios: tudo feito aqui. Também compro o que você não usa mais.',[['Comprar equipamentos',()=>openShop('equip','buy')],['Vender equipamentos',()=>openShop('equip','sell')]]);
+ else if(n.id==='iara')dlg(n.n,'Poções, elixires e pergaminhos! Tudo o que um aventureiro precisa para voltar inteiro.',[['Comprar consumíveis',()=>openShop('cons','buy')],['Vender consumíveis',()=>openShop('cons','sell')]]);
+ else if(n.school){const S=SCHOOL[n.school],nl=SKL[n.school].filter(k=>!P.learn.includes(k.id)).length;
+  dlg(n.n,TRAIN[n.school]+(nl?'':' Você já aprendeu tudo o que eu sei.'),[['Aprender '+S.n.toLowerCase()+(nl?' ('+nl+' a aprender)':''),()=>openShop('train','buy',n.school)]])}
  else if(n.id==='liane'){const [t,o]=questOpts('gosmas');dlg(n.n,t,[['Receber a bênção da Aurora (cura completa)',()=>{P.hp=st.maxhp;P.mp=st.maxmp;burst(P.x,P.y,'#ffe27a',20,30);dlg(n.n,'Que a luz da Aurora guie seus passos.',[])}]].concat(o))}
- else if(n.id==='bertoldo'){const [t,o]=questOpts('grakk');dlg(n.n,t,o.concat([['Fale sobre Pedravelha',()=>dlg(n.n,'Pedravelha nasceu ao redor deste poço há trezentos anos. A paliçada nos protege, mas os campos lá fora estão cada vez mais perigosos.',[['Voltar',st_]])]]))}
+ else if(n.id==='bertoldo'){const [t,o]=questOpts('grakk');dlg(n.n,t,o.concat([['Fale sobre Pedravelha',()=>dlg(n.n,'Pedravelha nasceu ao redor deste poço há trezentos anos. A paliçada nos protege, mas os campos lá fora estão cada vez mais perigosos. Se quiser aprender a lutar, procure nossos mestres: o Arquimago Orvel, a Mestra Kaela, o Caçador Bran e... bem, o Vesper.',[['Voltar',st_]])]]))}
  else{const [t,o]=questOpts(n.q);dlg(n.n,t,o)}}
 
-/* ---------- FICHA ---------- */
-function sheet(){G.sheet=1;G.pause=1;const C=clsOf(P.cls),R=raceOf(P.race),Sb=subOf(P.cls,P.sub);let conf=0;
- const f=v=>Math.round(v*10)/10,pc=v=>Math.round(v*100)+'%';
- $('#sheetIn').innerHTML=`<h3></h3><div style="color:var(--mut)" id="shSub"></div>
- <div class="st">${[['Vida',st.maxhp],['Mana',st.maxmp],['Ataque',f(st.atk*st.dmgM)],['Defesa',f(st.def)],['Crítico',pc(st.crit)],['Esquiva',pc(st.dodge)],['Velocidade',f(st.spd)],['Alcance',f(st.range)],['Poder de habilidade',pc(st.skill)],['Roubo de vida',pc(st.ls)],['Arma',' +'+P.upW],['Armadura',' +'+P.upA]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
- <p><b>${Sb.n}:</b> ${Sb.d}.<br><b>${R.n}:</b> ${R.d}.</p>
- <div class="btns"><button class="pbtn" id="shClose">Voltar ao jogo</button><button class="gbtn" id="shGrim">Magias e habilidades</button><button class="gbtn" id="shSave">Salvar</button><button class="gbtn" id="shNew">Novo personagem</button></div>`;
- $('#sheetIn h3').textContent=P.name;$('#shSub').textContent=`Nível ${P.lvl} · ${R.n} · ${C.n} (${Sb.n})`;
- $('#sheet').classList.remove('hide');
- $('#shClose').onclick=closeSheet;$('#shGrim').onclick=()=>{closeSheet();openGrim()};$('#shSave').onclick=()=>{save();$('#shSave').textContent='Salvo'};
- $('#shNew').onclick=()=>{if(!conf){conf=1;$('#shNew').textContent='Confirmar: apagar progresso';return}try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}}
+/* ---------- ÍCONES DE ITENS ---------- */
+const WICO={sword:'M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2',dagger:'M13 13 4 4V2h2l9 9M11 15l4-4M14 14l3 3',axe:'M5 21 16 10M14 4c4 0 6 2 6 6-2 0-4-1-5-2-1 1-2 1-3 0 1-1 1-2 0-3 1-.5 1.5-1 2-1Z',mace:'M5 21l9-9M17 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',bow:'M6 3c8 3 8 15 0 18M6 3v18M3 12h16M16 9l3 3-3 3',staff:'M12 22V9M12 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',wand:'M5 19 15 9M17 3l1 2.5L20.5 6 18 7l-1 2.5L16 7l-2.5-1L16 5Z',fist:'M7 11V7a2 2 0 0 1 4 0v4M11 10V6a2 2 0 0 1 4 0v5M15 10a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 3-1.5'};
+const SICO={off:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z',head:'M4 15a8 8 0 0 1 16 0v3H4ZM12 7v4',body:'M8 3h8l4 4-3 3v11H7V10L4 7l4-4ZM10 3a2 2 0 0 0 4 0',acc:'M12 10a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM9 3h6l-3 5Z'};
+const FLASK='M9 3h6M10 3v5l-4 7a4 4 0 0 0 3.5 6h5A4 4 0 0 0 18 15l-4-7V3',SCROLL='M6 4h11a2 2 0 0 1 0 4H8v10a2 2 0 0 1-4 0V6a2 2 0 0 1 2-2ZM8 8h9v10a2 2 0 0 1-2 2H6M11 12h4M11 15h4';
+const svgI=(d,col)=>`<svg viewBox="0 0 24 24" style="stroke:${col||'var(--ink)'}"><path d="${d}"/></svg>`;
+const itemIco=it=>svgI(it.slot==='wep'?WICO[it.wep]:SICO[it.slot],it.slot==='wep'?(it.pc||'#d8dde3'):'#e6c55a');
+const consIco=k=>svgI(CONS[k].scroll?SCROLL:FLASK,CONS[k].col);
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function itemMeta(it){const m=[SLOT[it.slot]];if(it.slot==='wep')m.push(it.type==='melee'?'Corpo a corpo':it.type==='ranged'?'À distância':'Mágica',it.two?'Duas mãos':'Uma mão');if(it.lv)m.push('Nível '+it.lv);return m}
+function diffTxt(it){const cur=P.eq[it.slot]&&IT[P.eq[it.slot]],a=it.b,b=cur?cur.b:{},ks=[...new Set(Object.keys(a).concat(Object.keys(b)))];const out=ks.map(k=>{const d=(a[k]||0)-(b[k]||0);if(Math.abs(d)<1e-6)return'';return`<span class="${d>0?'up':'dn'}">${fmtV(k,d)} ${STN[k]}</span>`}).filter(Boolean);return out.length?out.join(' '):'<span>igual ao atual</span>'}
+function itemCard(it,btns,extra){return`<div class="skc"><div class="skh">${itemIco(it)}<div><b>${esc(it.n)}</b><div class="tags">${itemMeta(it).map(t=>`<span>${t}</span>`).join('')}</div></div></div><p>${esc(it.d)}. <b>${fmtB(it.b)}</b>.</p>${extra||''}<div class="cbtns">${btns}</div></div>`}
+
+/* ---------- EQUIPAR ---------- */
+function equipItem(i){const id=P.bag[i],it=IT[id];if(!it)return;
+ if(it.lv&&P.lvl<it.lv)return note('Requer nível '+it.lv);
+ if(it.slot==='off'&&P.eq.wep&&IT[P.eq.wep].two)return note('Escudos exigem uma arma de uma mão');
+ P.bag.splice(i,1);const old=P.eq[it.slot];P.eq[it.slot]=id;if(old)P.bag.push(old);
+ if(it.two&&P.eq.off){P.bag.push(P.eq.off);P.eq.off=null;note('Arma de duas mãos: o escudo voltou para a mochila')}else note(it.n+' equipado');
+ recalc();P.tgt=null;renderBar();save();rerender()}
+function unequip(sl){const id=P.eq[sl];if(!id)return;P.eq[sl]=null;P.bag.push(id);recalc();renderBar();note(IT[id].n+' foi para a mochila');save();rerender()}
+let NOTE='';function note(t){NOTE=t}
+const noteH=()=>{const t=NOTE;NOTE='';return`<div class="note">${esc(t)}</div>`};
+function rerender(){if(G.sheet)renderSheet();if(G.inv)renderInv();if(G.shop)renderShop();if(G.grim)renderGrim()}
+function bagIdx(id){return P.bag.indexOf(id)}
+
+/* ---------- PERSONAGEM / EQUIPAMENTO ---------- */
+function sheet(){G.sheet=1;setPause();G.conf=0;renderSheet();$('#sheet').classList.remove('hide')}
+function renderSheet(){const f=v=>Math.round(v*10)/10,pc=v=>Math.round(v*100)+'%',el=$('#sheetIn');
+ const bag=P.bag.map((id,i)=>[id,i]).filter(([id])=>IT[id]).sort((a,b)=>SLOTS_EQ.indexOf(IT[a[0]].slot)-SLOTS_EQ.indexOf(IT[b[0]].slot));
+ el.innerHTML=`<h3>${esc(P.name)}</h3><div class="gm">Nível ${P.lvl} · ${P.gen==='f'?'Humana':'Humano'} · ${P.gold} ouro</div>${noteH()}
+ <h4 class="h4">Equipamento</h4>
+ <div class="eqs">${SLOTS_EQ.map(sl=>{const it=P.eq[sl]&&IT[P.eq[sl]];const ic=it?itemIco(it):svgI(sl==='wep'?WICO.fist:SICO[sl],'rgba(243,236,217,.35)');
+  return`<div class="eqr">${ic}<div class="eqt"><small>${SLOT[sl]}</small><b>${it?esc(it.n):sl==='wep'?'Punhos':'Vazio'}</b>${it?`<span>${fmtB(it.b)}</span>`:''}</div>${it?`<button class="gbtn sm2" data-un="${sl}">Remover</button>`:''}</div>`}).join('')}</div>
+ <div class="st">${[['Vida',st.maxhp],['Mana',st.maxmp],['Ataque',f(st.atk)],['Defesa',f(st.def)],['Crítico',pc(st.crit)],['Esquiva',pc(st.dodge)],['Velocidade',f(st.spd)],['Alcance',f(st.range)],['Poder de magia',pc(st.skill)],['Roubo de vida',pc(st.ls)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+ <h4 class="h4">Mochila</h4>
+ ${bag.length?`<div class="sklist">${bag.map(([id,i])=>{const it=IT[id],lock=it.lv&&P.lvl<it.lv;return itemCard(it,`<button class="gbtn eq" data-eqi="${i}"${lock?' disabled':''}>${lock?'Requer nível '+it.lv:'Equipar'}</button>`,`<p class="cmp">${diffTxt(it)}</p>`)}).join('')}</div>`:'<p class="gm">Nenhum equipamento guardado. A Ferreira Doroteia vende armas e armaduras.</p>'}
+ <div class="btns"><button class="pbtn" id="shClose">Voltar ao jogo</button><button class="gbtn" id="shInv">Itens</button><button class="gbtn" id="shGrim">Habilidades</button><button class="gbtn" id="shSave">Salvar</button><button class="gbtn" id="shNew">${G.conf?'Confirmar: apagar progresso':'Novo personagem'}</button></div>`;
+ el.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>unequip(b.dataset.un));
+ el.querySelectorAll('[data-eqi]').forEach(b=>b.onclick=()=>equipItem(+b.dataset.eqi));
+ $('#shClose').onclick=closeSheet;$('#shInv').onclick=()=>{closeSheet();openInv()};$('#shGrim').onclick=()=>{closeSheet();openGrim()};$('#shSave').onclick=()=>{save();$('#shSave').textContent='Salvo'};
+ $('#shNew').onclick=()=>{if(!G.conf){G.conf=1;renderSheet();return}try{localStorage.removeItem(SKEY)}catch(e){}location.reload()}}
 function closeSheet(){G.sheet=0;setPause();$('#sheet').classList.add('hide')}
+
+/* ---------- ITENS ---------- */
+function openInv(){G.inv=1;setPause();renderInv();$('#inv').classList.remove('hide')}
+function closeInv(){G.inv=0;setPause();$('#inv').classList.add('hide')}
+function renderInv(){const el=$('#invIn'),ks=Object.keys(CONS).filter(k=>P.inv[k]>0),bag=P.bag.map((id,i)=>[id,i]).filter(([id])=>IT[id]);
+ el.innerHTML=`<h3>Itens</h3><div class="gm">${P.gold} ouro · teclas 5 e 6 usam poções de vida e de mana</div>${noteH()}
+ <h4 class="h4">Consumíveis</h4>
+ ${ks.length?`<div class="sklist">${ks.map(k=>`<div class="skc"><div class="skh">${consIco(k)}<div><b>${CONS[k].n}</b><div class="tags"><span>× ${P.inv[k]}</span></div></div></div><p>${CONS[k].d}.</p><div class="cbtns"><button class="gbtn eq" data-use="${k}">Usar</button></div></div>`).join('')}</div>`:'<p class="gm">Nenhum consumível. A Mercadora Iara vende poções na praça.</p>'}
+ <h4 class="h4">Equipamentos na mochila</h4>
+ ${bag.length?`<div class="sklist">${bag.map(([id,i])=>{const it=IT[id],lock=it.lv&&P.lvl<it.lv;return itemCard(it,`<button class="gbtn eq" data-eqi="${i}"${lock?' disabled':''}>${lock?'Requer nível '+it.lv:'Equipar'}</button>`,`<p class="cmp">${diffTxt(it)}</p>`)}).join('')}</div>`:'<p class="gm">Nada guardado.</p>'}
+ <div class="btns"><button class="pbtn" id="ivClose">Voltar ao jogo</button><button class="gbtn" id="ivEq">Personagem e equipamento</button></div>`;
+ el.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const k=b.dataset.use;if(useCons(k))note(CONS[k].n+' usado');if(k==='retorno'&&G.inv){closeInv();return}renderInv()});
+ el.querySelectorAll('[data-eqi]').forEach(b=>b.onclick=()=>equipItem(+b.dataset.eqi));
+ $('#ivClose').onclick=closeInv;$('#ivEq').onclick=()=>{closeInv();sheet()}}
+
+/* ---------- LOJAS E MESTRES ---------- */
+function openShop(kind,tab,school){closeDlg();G.shop=1;G.shopK=kind;G.shopT=tab||'buy';G.shopS=school;setPause();renderShop();$('#shop').classList.remove('hide')}
+function closeShop(){G.shop=0;setPause();$('#shop').classList.add('hide')}
+function renderShop(){const el=$('#shopIn'),k=G.shopK,t=G.shopT;let title,body='',tabs='';
+ if(k==='train'){const S=SCHOOL[G.shopS];title=S.npc;
+  body=`<p class="gm">Ensina ${S.n.toLowerCase()}.${S.req?' Estas técnicas exigem '+REQN[S.req]+'.':''} Habilidades aprendidas vão para a barra (1 a 4) ou para o livro de habilidades (G).</p><div class="sklist">${SKL[G.shopS].map(K=>{const has=P.learn.includes(K.id),lvOk=P.lvl>=K.lv,gOk=P.gold>=K.price;
+   return`<div class="skc${has?' got':(!lvOk?' lock':'')}"><div class="skh">${icon(K.t,K.col)}<div><b>${K.n}</b><div class="tags">${effTags(K).map(x=>`<span>${x}</span>`).join('')}</div></div></div><p>${K.d}.</p>
+   <div class="meta"><span>${K.cost} mana</span><span>recarga ${K.cd}s</span><span>nível ${K.lv}</span>${K.req?`<span>requer ${REQN[K.req]}</span>`:''}</div>
+   <div class="cbtns"><button class="gbtn eq" data-learn="${K.id}"${has||!lvOk||!gOk?' disabled':''}>${has?'Aprendida':!lvOk?'Requer nível '+K.lv:'Aprender · '+K.price+' ouro'}</button></div></div>`}).join('')}</div>`}
+ else{title=k==='cons'?'Mercadora Iara':'Ferreira Doroteia';
+  tabs=`<div class="tabs"><button class="gbtn${t==='buy'?' on':''}" data-tab="buy">Comprar</button><button class="gbtn${t==='sell'?' on':''}" data-tab="sell">Vender</button></div>`;
+  if(k==='cons'&&t==='buy')body=`<div class="sklist">${Object.keys(CONS).map(c=>`<div class="skc"><div class="skh">${consIco(c)}<div><b>${CONS[c].n}</b><div class="tags"><span>você tem ${P.inv[c]||0}</span></div></div></div><p>${CONS[c].d}.</p><div class="cbtns"><button class="gbtn eq" data-buy="${c}"${P.gold<CONS[c].price?' disabled':''}>Comprar · ${CONS[c].price} ouro</button><button class="gbtn eq" data-buy5="${c}"${P.gold<CONS[c].price*5?' disabled':''}>5 por ${CONS[c].price*5}</button></div></div>`).join('')}</div>`;
+  else if(k==='cons'){const ks=Object.keys(CONS).filter(c=>P.inv[c]>0);body=ks.length?`<div class="sklist">${ks.map(c=>`<div class="skc"><div class="skh">${consIco(c)}<div><b>${CONS[c].n}</b><div class="tags"><span>× ${P.inv[c]}</span></div></div></div><p>${CONS[c].d}.</p><div class="cbtns"><button class="gbtn eq" data-sellc="${c}">Vender · ${sellP(CONS[c].price)} ouro</button></div></div>`).join('')}</div>`:'<p class="gm">Você não tem consumíveis para vender.</p>'}
+  else if(t==='buy'){const list=Object.values(IT).filter(it=>!it.rare);body=SLOTS_EQ.map(sl=>`<h4 class="h4">${SLOT[sl]}</h4><div class="sklist">${list.filter(it=>it.slot===sl).map(it=>{const lock=it.lv&&P.lvl<it.lv,bi=bagIdx(it.id);
+   return itemCard(it,`<button class="gbtn eq" data-buyi="${it.id}"${P.gold<it.price||lock?' disabled':''}>${lock?'Requer nível '+it.lv:'Comprar · '+it.price+' ouro'}</button>${bi>=0?`<button class="gbtn eq" data-eqi="${bi}">Equipar</button>`:''}`,`<p class="cmp">${P.eq[it.slot]===it.id?'<span>equipado</span>':diffTxt(it)}</p>`)}).join('')}</div>`).join('')}
+  else{const bag=P.bag.map((id,i)=>[id,i]).filter(([id])=>IT[id]);body=bag.length?`<div class="sklist">${bag.map(([id,i])=>itemCard(IT[id],`<button class="gbtn eq" data-selli="${i}">Vender · ${sellP(IT[id].price)} ouro</button>`)).join('')}</div>`:'<p class="gm">Nada para vender. Itens equipados precisam ser removidos antes (Personagem, tecla C).</p>'}}
+ el.innerHTML=`<h3>${title}</h3><div class="gm"><span class="gold">${P.gold} ouro</span></div>${noteH()}${tabs}${body}<div class="btns"><button class="pbtn" id="spClose">Voltar ao jogo</button></div>`;
+ el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{G.shopT=b.dataset.tab;renderShop()});
+ el.querySelectorAll('[data-buy],[data-buy5]').forEach(b=>b.onclick=()=>{const c=b.dataset.buy||b.dataset.buy5,n=b.dataset.buy5?5:1,p=CONS[c].price*n;if(P.gold<p)return;P.gold-=p;P.inv[c]=(P.inv[c]||0)+n;note('Comprou '+n+'× '+CONS[c].n);save();renderShop()});
+ el.querySelectorAll('[data-sellc]').forEach(b=>b.onclick=()=>{const c=b.dataset.sellc;if(!(P.inv[c]>0))return;P.inv[c]--;P.gold+=sellP(CONS[c].price);note('Vendeu '+CONS[c].n);save();renderShop()});
+ el.querySelectorAll('[data-buyi]').forEach(b=>b.onclick=()=>{const it=IT[b.dataset.buyi];if(P.gold<it.price)return;P.gold-=it.price;P.bag.push(it.id);note(it.n+' guardado na mochila');save();renderShop()});
+ el.querySelectorAll('[data-selli]').forEach(b=>b.onclick=()=>{const i=+b.dataset.selli,it=IT[P.bag[i]];P.bag.splice(i,1);P.gold+=sellP(it.price);note('Vendeu '+it.n);save();renderShop()});
+ el.querySelectorAll('[data-eqi]').forEach(b=>b.onclick=()=>equipItem(+b.dataset.eqi));
+ el.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const K=SK[b.dataset.learn];if(P.learn.includes(K.id)||P.gold<K.price||P.lvl<K.lv)return;P.gold-=K.price;P.learn.push(K.id);const fr=P.bar.indexOf(null);if(fr>=0)P.bar[fr]=K.id;renderBar();burst(P.x,P.y,K.col,18,30);note('Você aprendeu '+K.n+(fr>=0?': está no espaço '+(fr+1):': coloque na barra pelo livro de habilidades (G)'));save();renderShop()});
+ $('#spClose').onclick=closeShop}
 
 /* ---------- BARRA / GRIMÓRIO ---------- */
 const SLOTS=[...document.querySelectorAll('.sk')];
 function renderBar(){SLOTS.forEach((b,i)=>{const id=P.bar[i],K=id&&skOf(id);b.innerHTML=K?icon(K.t,K.col)+`<span class="k">${i+1}</span>`:`<span class="plus">+</span><span class="k">${i+1}</span>`;b.title=K?`${K.n} (${K.cost} mana): ${K.d}`:'Espaço vazio: toque para escolher';b.setAttribute('aria-label',K?K.n:'Espaço vazio '+(i+1))})}
-function updBar(){SLOTS.forEach((b,i)=>{const id=P.bar[i],K=id&&skOf(id);if(!K){b.style.setProperty('--cd',0);b.classList.remove('dim');return}const cd=P.cds[id]||0;b.style.setProperty('--cd',cd>0?(cd/(K.cd*(1-st.cdr))).toFixed(3):0);b.classList.toggle('dim',P.mp<K.cost)})}
+function updBar(){SLOTS.forEach((b,i)=>{const id=P.bar[i],K=id&&skOf(id);if(!K){b.style.setProperty('--cd',0);b.classList.remove('dim');return}const cd=P.cds[id]||0;b.style.setProperty('--cd',cd>0?(cd/(K.cd*(1-st.cdr))).toFixed(3):0);b.classList.toggle('dim',P.mp<K.cost||!reqOk(K))})}
 function openGrim(slot){G.grim=1;setPause();if(slot!==undefined)G.gslot=slot;if(G.gslot===undefined)G.gslot=0;renderGrim();$('#grim').classList.remove('hide')}
 function closeGrim(){G.grim=0;setPause();$('#grim').classList.add('hide')}
-function equip(id){const i=G.gslot,o=P.bar.indexOf(id);if(o>=0)P.bar[o]=P.bar[i];P.bar[i]=id;G.gslot=Math.min(3,i+1);renderBar();renderGrim();save()}
-function renderGrim(){const C=clsOf(P.cls),el=$('#grimIn');
- el.innerHTML=`<h3>Magias e habilidades</h3><p class="gm">${C.n} · nível ${P.lvl}. Escolha um espaço e depois a magia que vai nele. Teclas 1 a 4 no computador.</p>
+function equipSk(id){const i=G.gslot,o=P.bar.indexOf(id);if(o>=0)P.bar[o]=P.bar[i];P.bar[i]=id;G.gslot=Math.min(3,i+1);renderBar();renderGrim();save()}
+function renderGrim(){const el=$('#grimIn'),L=P.learn.map(id=>SK[id]).filter(Boolean);
+ el.innerHTML=`<h3>Habilidades</h3><p class="gm">Escolha um espaço e depois a habilidade que vai nele. Teclas 1 a 4 no computador.</p>
  <div class="slots">${P.bar.map((id,i)=>{const K=id&&skOf(id);return`<button class="slot${i===G.gslot?' on':''}" data-gs="${i}"><span class="sn">${i+1}</span>${K?icon(K.t,K.col):''}<span class="st_">${K?K.n:'Vazio'}</span></button>`}).join('')}</div>
  <div class="btns" style="margin:6px 0 10px"><button class="gbtn" id="gClr">Esvaziar espaço ${G.gslot+1}</button></div>
- <div class="sklist">${SKL[P.cls].map(K=>{const lock=P.lvl<K.lv,at=P.bar.indexOf(K.id);return`<div class="skc${lock?' lock':''}"><div class="skh">${icon(K.t,K.col)}<div><b>${K.n}</b><div class="tags">${effTags(K).map(t=>`<span>${t}</span>`).join('')}</div></div></div>
-  <p>${K.d}.</p><div class="meta"><span>${K.cost} mana</span><span>recarga ${K.cd}s</span><span>${lock?'nível '+K.lv:at>=0?'no espaço '+(at+1):'disponível'}</span></div>
-  <button class="gbtn eq" data-eq="${K.id}"${lock?' disabled':''}>${lock?'Bloqueada até o nível '+K.lv:at===G.gslot?'Já está no espaço '+(G.gslot+1):'Equipar no espaço '+(G.gslot+1)}</button></div>`}).join('')}</div>
+ ${L.length?`<div class="sklist">${L.map(K=>{const at=P.bar.indexOf(K.id),ok=reqOk(K);return`<div class="skc"><div class="skh">${icon(K.t,K.col)}<div><b>${K.n}</b><div class="tags"><span>${SCHOOL[K.school].n}</span>${effTags(K).map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+  <p>${K.d}.</p><div class="meta"><span>${K.cost} mana</span><span>recarga ${K.cd}s</span>${K.req?`<span class="${ok?'':'warn'}">requer ${REQN[K.req]}</span>`:''}<span>${at>=0?'no espaço '+(at+1):''}</span></div>
+  <div class="cbtns"><button class="gbtn eq" data-eq="${K.id}">${at===G.gslot?'Já está no espaço '+(G.gslot+1):'Equipar no espaço '+(G.gslot+1)}</button></div></div>`}).join('')}</div>`
+ :`<p class="gm">Você ainda não conhece nenhuma habilidade. Ninguém aprende sozinho: procure os mestres de Pedravelha.</p>`}
+ <details${L.length?'':' open'}><summary>Onde aprender</summary><ul class="gl">${Object.values(SCHOOL).map(S=>`<li><b>${S.npc}</b> ensina ${S.n.toLowerCase()}, ${S.where}.${S.req?' Requer '+REQN[S.req]+'.':''}</li>`).join('')}</ul></details>
  <details><summary>Como funcionam</summary><ul class="gl">
- <li><b>Mana</b>: cada magia gasta mana, que se regenera sozinha (mais rápido fora de combate) ou com poções.</li>
- <li><b>Recarga</b>: tempo até poder usar a mesma magia de novo. Subclasses e raças com "recarga menor" encurtam esse tempo.</li>
- <li><b>Poder de habilidade</b>: multiplica dano, cura, escudos e invocações das magias.</li>
- <li><b>Atordoa</b>: o inimigo fica parado sem atacar (chefes resistem). <b>Lentidão</b>: anda e ataca mais devagar.</li>
- <li><b>Dano contínuo</b>: veneno, fogo ou maldição causam dano a cada segundo por 5s. <b>Marca</b>: o alvo recebe +30% de dano.</li>
- <li><b>Escudo</b>: absorve dano antes da vida por até 12s. <b>Reforço</b>: bônus temporário em você. <b>Aura</b>: fere quem chega perto.</li>
- <li>Novas habilidades surgem nos níveis 2, 4 e 6 e entram sozinhas num espaço vazio.</li></ul></details>
+ <li><b>Mana</b>: cada habilidade gasta mana, que se regenera sozinha (mais rápido fora de combate) ou com poções.</li>
+ <li><b>Recarga</b>: tempo até poder usar a mesma habilidade de novo.</li>
+ <li><b>Poder de magia</b>: multiplica dano, cura e escudos das habilidades. Cajados, mantos e o chapéu de mago aumentam.</li>
+ <li><b>Requisitos</b>: técnicas de esgrima pedem arma corpo a corpo; as de arquearia, um arco. Sem a arma certa, ficam apagadas na barra.</li>
+ <li><b>Atordoa</b>: o inimigo fica parado (chefes resistem). <b>Lentidão</b>: anda e ataca mais devagar. <b>Marca</b>: o alvo recebe +30% de dano.</li>
+ <li><b>Furto</b>: cada inimigo só pode ser furtado uma vez até renascer.</li>
+ <li>Subir de nível deixa você mais forte, mas não ensina nada: novas habilidades só com os mestres.</li></ul></details>
  <div class="btns"><button class="pbtn" id="gClose">Voltar ao jogo</button></div>`;
  el.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{G.gslot=+b.dataset.gs;renderGrim()});
- el.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>equip(b.dataset.eq));
+ el.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>equipSk(b.dataset.eq));
  $('#gClr').onclick=()=>{P.bar[G.gslot]=null;renderBar();renderGrim();save()};$('#gClose').onclick=closeGrim}
 
 /* ---------- SALVAR ---------- */
-function save(){if(!P)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,race:P.race,cls:P.cls,sub:P.sub,lvl:P.lvl,xp:P.xp,gold:P.gold,x:P.x,y:P.y,pot:P.pot,q:P.q,qp:P.qp,upW:P.upW,upA:P.upA,bar:P.bar,hour:G.hour}))}catch(e){}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&raceOf(s.race)&&clsOf(s.cls))return s}catch(e){}return null}
+function save(){if(!P)return;try{localStorage.setItem(SKEY,JSON.stringify({name:P.name,gen:P.gen,lvl:P.lvl,xp:P.xp,gold:P.gold,x:P.x,y:P.y,inv:P.inv,bag:P.bag,eq:P.eq,learn:P.learn,q:P.q,qp:P.qp,bar:P.bar,hour:G.hour}))}catch(e){}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.eq&&Array.isArray(s.learn))return s}catch(e){}return null}
 
 /* ---------- INÍCIO ---------- */
 function start(data){
- P=Object.assign({name:'Herói',race:'humano',cls:'guerreiro',sub:-1,lvl:1,xp:0,gold:15,x:36.5,y:33.5,pot:{hp:3,mp:2},q:{},qp:{},upW:0,upA:0},data,{face:1,walk:0,acd:0,gcd:0,cds:{},shield:0,hotR:0,auraT:0,auraK:null,atkT:0,flash:0,buf:{},tgt:null,path:null,npc:null,lastHit:-99,dead:0,pathT:0});
+ P=Object.assign({name:'Herói',gen:'m',lvl:1,xp:0,gold:60,x:36.5,y:33.5,bag:[],learn:[],q:{},qp:{}},data,{face:1,walk:0,acd:0,gcd:0,cds:{},shield:0,hotR:0,auraT:0,auraK:null,atkT:0,flash:0,buf:{},tgt:null,path:null,npc:null,lastHit:-99,dead:0,pathT:0});
  if(!wk(Math.floor(P.x),Math.floor(P.y))){P.x=36.5;P.y=33.5}
  G.hour=typeof data.hour==='number'?data.hour:9;
+ if(P.gen!=='f')P.gen='m';P.inv=Object.assign({pv:3,pm:2,pvg:0,pmg:0,forca:0,pedra:0,retorno:1},data.inv||{});P.eq=Object.assign({},data.eq?{wep:null,off:null,head:null,body:null,acc:null}:START_EQ,data.eq||{});for(const k of SLOTS_EQ)if(P.eq[k]&&!IT[P.eq[k]])P.eq[k]=null;
+ P.bag=(P.bag||[]).filter(id=>IT[id]);P.learn=(P.learn||[]).filter(id=>SK[id]);
  recalc();P.hp=st.maxhp;P.mp=st.maxmp;
- if(!Array.isArray(P.bar)||P.bar.length!==4)P.bar=[null,null,null,null];P.bar=P.bar.map(id=>id&&skOf(id)?id:null);if(!P.bar.some(Boolean)){SKL[P.cls].filter(k=>k.lv<=P.lvl).slice(0,4).forEach((k,i)=>P.bar[i]=k.id)}
- ALLY=[];if(st.pet)ALLY.push({k:P.cls==='artifice'?'defender':'wolf',x:P.x+.6,y:P.y+.6,cd:0,face:1,walk:0});
- const C=clsOf(P.cls),R=raceOf(P.race);$('#hName').textContent=P.name;$('#hSub').textContent=`${R.n} · ${C.n} · ${subOf(P.cls,P.sub).n}`;
+ if(!Array.isArray(P.bar)||P.bar.length!==4)P.bar=[null,null,null,null];P.bar=P.bar.map(id=>id&&P.learn.includes(id)?id:null);
+ ALLY=[];$('#hName').textContent=P.name;
  renderBar();
  $('#create').classList.add('hide');$('#ui').classList.remove('hide');G.on=1;G.area='';cam.x=P.x;cam.y=P.y;updQuests();save();
- setTimeout(()=>toast('Bem-vindo, '+P.name,'Fale com os moradores marcados com !'),300);$('#hint').classList.remove('gone');clearTimeout(G.hintT);G.hintT=setTimeout(()=>$('#hint').classList.add('gone'),9000)}
+ setTimeout(()=>toast('Bem-vindo, '+P.name,data.lvl?'Bom te ver de novo':'Aprenda habilidades com os mestres do vilarejo'),300);$('#hint').classList.remove('gone');clearTimeout(G.hintT);G.hintT=setTimeout(()=>$('#hint').classList.add('gone'),9000)}
 $('#bRes').onclick=()=>{P.dead=0;P.x=31.5+1;P.y=44.5;if(!wk(Math.floor(P.x),Math.floor(P.y))){P.x=32.5;P.y=43.5}P.hp=st.maxhp;P.mp=st.maxmp;P.gold=Math.floor(P.gold*.9);$('#death').classList.add('hide');setPause();for(const e of EM)e.aggro=0;save()};
 
 /* ---------- CRIAÇÃO ---------- */
-function stLine(r,c_,s){const x=calc(r,c_,s);const C=clsOf(c_);return`<div class="st">${[['Vida',x.maxhp],['Mana',x.maxmp],['Ataque',Math.round(x.atk*x.dmgM*10)/10],['Defesa',Math.round(x.def*10)/10],['Crítico',Math.round(x.crit*100)+'%'],['Alcance',Math.round(x.range*10)/10]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><div><b>Habilidades iniciais:</b> ${SKL[c_].filter(k=>k.lv===1).map(k=>k.n).join(' e ')}. Mais 3 se desbloqueiam nos níveis 2, 4 e 6.</div>`}
+function stLine(){const x=calc(1,START_EQ);return`<div class="st">${[['Vida',x.maxhp],['Mana',x.maxmp],['Ataque',Math.round(x.atk*10)/10],['Defesa',Math.round(x.def*10)/10],['Crítico',Math.round(x.crit*100)+'%'],['Ouro',60]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><div>Começa com Espada Curta, Roupa de Viajante, 3 poções de vida, 2 de mana e um Pergaminho de Retorno.</div>`}
 function renderCreate(){
- const R=raceOf(sel.race),C=clsOf(sel.cls);
- $('#gRace').innerHTML=RACES.map(r=>`<button class="card${r.id===sel.race?' on':''}" data-r="${r.id}"><b><i style="background:${r.skin}"></i>${r.n}</b><small>${r.d}</small></button>`).join('');
- $('#gCls').innerHTML=CLS.map(k=>`<button class="card${k.id===sel.cls?' on':''}" data-c="${k.id}"><b><i style="background:${k.col}"></i>${k.n}</b><small>${k.d}</small></button>`).join('');
- $('#gSub').innerHTML=[PURE].concat(C.subs).map((s,i)=>`<button class="card${i===0?' pure':''}${i-1===sel.sub?' on':''}" data-s="${i-1}"><b>${s.n}</b><small>${s.d}</small></button>`).join('');
- $('#sum').innerHTML=`<div class="req" id="sumT"></div>${stLine(sel.race,sel.cls,sel.sub)}`;
- $('#sumT').textContent=`${R.n} · ${C.n} · ${subOf(sel.cls,sel.sub).n}`}
-$('#gRace').onclick=e=>{const b=e.target.closest('[data-r]');if(b){sel.race=b.dataset.r;renderCreate()}};
-$('#gCls').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sel.cls=b.dataset.c;sel.sub=-1;renderCreate()}};
-$('#gSub').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sel.sub=+b.dataset.s;renderCreate()}};
-$('#bStart').onclick=()=>{const nm=($('#nm').value||'').trim().slice(0,18)||'Herói';try{localStorage.removeItem(SKEY)}catch(e){}start({name:nm,race:sel.race,cls:sel.cls,sub:sel.sub})};
+ $('#gGen').innerHTML=Object.keys(GEN).map(g=>`<button class="card${g===sel.gen?' on':''}" data-g="${g}"><b>${GEN[g].n}</b><small>${GEN[g].d}</small></button>`).join('');
+ $('#sum').innerHTML=`<div class="req" id="sumT"></div>${stLine()}`;
+ $('#sumT').textContent=(sel.gen==='f'?'Humana':'Humano')+' · sem classe'}
+$('#gGen').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sel.gen=b.dataset.g;renderCreate()}};
+$('#bStart').onclick=()=>{const nm=($('#nm').value||'').trim().slice(0,18)||'Herói';try{localStorage.removeItem(SKEY)}catch(e){}start({name:nm,gen:sel.gen})};
 const SV=loadSave();if(SV){const b=$('#bCont');b.classList.remove('hide');b.textContent='Continuar: '+SV.name+' (nível '+SV.lvl+')';b.onclick=()=>start(SV)}
 renderCreate();
 const pv=$('#prev'),pc_=pv.getContext('2d');
-function preview(){if(G.on)return;const sc=raceOf(sel.race).sc;
+function preview(){if(G.on)return;const sc=sel.gen==='f'?.95:1;
  pc_.setTransform(1,0,0,1,0,0);pc_.clearRect(0,0,600,380);
- const tmp=c;c=pc_;const o=Object.assign(look(sel.race,sel.cls),{face:Math.sin(G.t*.5)>0?1:-1,walk:G.t*6,atk:(G.t%2.2)<.25?.25-(G.t%2.2):0});hum(300,330,4.2*sc,o);c=tmp;
+ const tmp=c;c=pc_;const o=Object.assign(look(sel.gen,START_EQ),{face:Math.sin(G.t*.5)>0?1:-1,walk:G.t*6,atk:(G.t%2.2)<.25?.25-(G.t%2.2):0});hum(300,330,4.2*sc,o);c=tmp;
  requestAnimationFrame(preview)}
 
 /* ---------- ENTRADA ---------- */
 const touch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;if(touch)document.body.classList.add('touch');
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();if(!G.on)return;
- if(k==='escape'){if(G.dlg)closeDlg();else if(G.grim)closeGrim();else if(G.sheet)closeSheet();else sheet();return}
- if(G.dlg||G.sheet||G.grim)return;keys[k]=1;
- if(k===' '){e.preventDefault();attackBtn()}else if('1234'.includes(k)&&k.length===1)useSkill(+k-1);else if(k==='q')useSkill(0);else if(k==='e')talkBtn();else if(k==='5')potion('hp');else if(k==='6')potion('mp');else if(k==='c'||k==='i')sheet();else if(k==='g'||k==='k')openGrim();
+ if(k==='escape'){if(G.dlg)closeDlg();else if(G.shop)closeShop();else if(G.grim)closeGrim();else if(G.inv)closeInv();else if(G.sheet)closeSheet();else if(!P.dead)sheet();return}
+ if(G.dlg||G.sheet||G.grim||G.inv||G.shop)return;keys[k]=1;
+ if(k===' '){e.preventDefault();attackBtn()}else if('1234'.includes(k)&&k.length===1)useSkill(+k-1);else if(k==='q')useSkill(0);else if(k==='e')talkBtn();else if(k==='5')potion('hp');else if(k==='6')potion('mp');else if(k==='c')sheet();else if(k==='i'||k==='b')openInv();else if(k==='g'||k==='k')openGrim();
  if(k.startsWith('arrow'))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
@@ -1121,8 +1242,8 @@ jb.addEventListener('pointerdown',e=>{e.preventDefault();jb.setPointerCapture(e.
 jb.addEventListener('pointermove',e=>{if(joy.on)joyMove(e)});
 const jEnd=()=>{joy.on=0;joy.x=joy.y=0;kn.style.transform=''};jb.addEventListener('pointerup',jEnd);jb.addEventListener('pointercancel',jEnd);
 const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
-tap('#bAtk',attackBtn);document.querySelectorAll('.sk').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();useSkill(+b.dataset.slot)}));$('#bGrim').onclick=()=>{if(G.on&&!G.dlg&&!P.dead)openGrim()};tap('#bTalk',talkBtn);tap('#bHp',()=>potion('hp'));tap('#bMp',()=>potion('mp'));
-$('#bSheet').onclick=()=>{if(G.on&&!G.dlg&&!P.dead)sheet()};
+tap('#bAtk',attackBtn);document.querySelectorAll('.sk').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();useSkill(+b.dataset.slot)}));$('#bGrim').onclick=()=>{if(G.on&&!G.dlg&&!G.pause&&!P.dead)openGrim()};tap('#bTalk',talkBtn);tap('#bHp',()=>potion('hp'));tap('#bMp',()=>potion('mp'));
+$('#bSheet').onclick=()=>{if(G.on&&!G.dlg&&!G.pause&&!P.dead)sheet()};$('#bInv').onclick=()=>{if(G.on&&!G.dlg&&!G.pause&&!P.dead)openInv()};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 
 let last=0;function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!G.on){G.t+=dt;G.hour=18.9}else if(!G.pause)update(dt);else{if(P)hud()}render();requestAnimationFrame(frame)}
