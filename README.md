@@ -19,7 +19,7 @@ O progresso fica salvo no `localStorage`.
 - **Lojas**: a Ferreira Doroteia vende e compra equipamentos; a Mercadora Iara vende e compra poções, elixires e pergaminhos.
 - **Equipamento**: arma, escudo, cabeça, corpo e acessório. A arma define o estilo de luta (corpo a corpo, arco ou mágica).
 - **Quadro de Trabalhos** na praça: trabalhos repetíveis de coleta e de abate.
-- **Dois mapas**: o Vale de Brumaclara, com o chefe goblin Grakk, e a Planície de Ventoalto ao norte, liberada depois de derrotar Grakk e falar com o Ancião Bertoldo. Lá os monstros têm nível e ficam mais fortes quanto mais ao norte.
+- **Dois mapas**: o Vale de Brumaclara, com o chefe goblin Grakk, e a Rota de Ventoalto ao norte, liberada depois de derrotar Grakk e falar com o Ancião Bertoldo. Lá os monstros têm nível e ficam mais fortes quanto mais ao norte. A leste dela, uma toca estreita leva à Caverna da Garganta, cheia de goblins.
 
 ## Controles
 

@@ -31,7 +31,7 @@ a pedido do dono; continua no histórico do git.
 - Todo o script fica dentro de um bloco `{ ... }`: nada vaza para `window`.
 - Progresso no `localStorage`, chave `brumaclara_save_v2` (salva a cada 15s, ao fechar a aba e em ações importantes).
 - **Mapas** (`MAPS`, cada um 72×72 = `MW`, gerado de forma determinística): `vale` (Vale de Brumaclara, `genVale`) e `norte`
-  (Planície de Ventoalto, `genNorte`). `loadMap(id)` zera `T/BL/CR/CO`, refaz `OBJ`, `BLD`, `NPC` (de `NPC_VALE`/`NPC_NORTE`),
+  (Rota de Ventoalto, `genNorte`). `loadMap(id)` zera `T/BL/CR/CO`, refaz `OBJ`, `BLD`, `NPC` (de `NPC_VALE`/`NPC_NORTE`),
   `EM` (de `SP_VALE`/`SP_NORTE`), `WT`, cache de chunks e minimapa (`buildMini`). `travel(id,x,y)` troca de mapa com escurecimento (`#fade`).
   O mapa atual (`MAP`) vai no save (`map`). Estado dos inimigos não persiste ao trocar de mapa.
 - Travessia: estrada norte do vale (y<1, x 35–37) ↔ borda sul do norte (y>71,2). Só com `northOpen()` = `P.q.grakk===3`
@@ -55,11 +55,19 @@ a pedido do dono; continua no histórico do git.
   `CO` (raio do círculo). `blockedAt()` testa a caixa do personagem contra cada tile: inteiro ou círculo.
   O corrimão da ponte é o objeto `rail` (meio, sem colisão).
 - As estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas; `EXITS` (de `MAPS[id].closed`) dispara o aviso ao chegar perto.
-- Planície de Ventoalto: campo com bosques leves (grama escura, tile 7, árvores mais densas), riacho que continua o rio do vale
+- Rota de Ventoalto: campo com bosques leves (grama escura, tile 7, árvores mais densas), riacho que continua o rio do vale
   (mesma fórmula do rio com j-72, afinando para o norte), estrada 35–37 do sul até a barricada norte, Torre de Vigia 2×2 em 38,35
   (`watch:1`, desenhada por `drawTower`, que agora aceita w/h) com o Guarda Elias.
   Saídas: **só sul** (estrada para o vale) **e norte** (estrada para o próximo mapa, hoje com barricada "ESTRADA FECHADA").
-  A faixa de 3 tiles da borda é toda fechada (árvores na grama, pedras na areia do riacho). Morrer no norte = despertar na torre (`MAPS.norte.res`).
+  A faixa de 3 tiles da borda é toda fechada (árvores na grama, pedras na areia do riacho).
+  Trilha a leste da torre (linha 40) cruza o riacho numa pinguela e leva à **toca** (64,40): buraco pouco maior que uma toca
+  de coelho; ao pisar nela, um diálogo oferece entrar rastejando (`ACTS`: objetos com `act`, perguntam ao chegar a menos de 0,75).
+- **Caverna da Garganta** (`caverna`, `genCaverna`, só a primeira parte por enquanto): câmaras (`CAVE_CH`) ligadas por túneis.
+  Tileset próprio: tile 8 = chão de pedra, 9 = rocha (escuridão). Rocha vizinha do chão vira objeto `cwall` (camada do meio,
+  colisão do tile, alturas dos cantos compartilhadas para formar paredes contínuas). Objetos: `stal`, `tocha` (luz), `fungo` (luz azul),
+  `ossos`, `rubble` (desmoronamento no fim, aviso "Passagem bloqueada"), `fenda` (saída: luz no chão + facho na camada alta).
+  `MAPS.caverna.dark` = escuro fixo (`nightK` 0,62, sem dourado/amanhecer). Goblins nível 5 (entrada) a 9 (fundo) e o
+  Goblin Brutamontes (base 7). Morrer = despertar na entrada. Áreas: Entrada da Caverna, Primeira Galeria, Acampamento Goblin, Desmoronamento. Morrer no norte = despertar na torre (`MAPS.norte.res`).
 - **Inimigos com nível**: cada tipo em `EN` tem `lv` base; `enD(t,lv)` escala (+18% vida, +12% ataque, +0,6 defesa, +15% XP, +10% ouro por nível).
   Spawns: `[tipo,x,y,quantidade,nível]`. Norte: Lobo da Planície, Javali (`boar()`), Salteador; nível 5–6 no sul, 6–8 no meio, 8–10 no bosque do norte.
   O rótulo do alvo mostra "Nome · Nv X" (vermelho se 3+ níveis acima do jogador, cinza se 3+ abaixo).
@@ -171,11 +179,14 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
 
 - **Sessão 2 (2026-12-10)**: mapa do norte e quadro de trabalhos.
   - Estrutura de vários mapas (`MAPS`, `loadMap`, `travel`); save guarda o mapa.
-  - Planície de Ventoalto liberada depois de entregar Grakk ao Ancião Bertoldo; torre de vigia com o Guarda Elias.
+  - Rota de Ventoalto liberada depois de entregar Grakk ao Ancião Bertoldo; torre de vigia com o Guarda Elias.
   - Inimigos com nível e progressão para o norte; três inimigos novos.
   - Quadro de Trabalhos na praça (substituiu o mural): 3 trabalhos do vale e 4 do norte (bloqueados até o vale ser concluído).
 
-- **Sessão 2, parte 2 (2026-12-10)**: Planície de Ventoalto com bordas fechadas; só saídas sul e norte.
+- **Sessão 2, parte 2 (2026-12-10)**: Rota de Ventoalto com bordas fechadas; só saídas sul e norte.
+
+- **Sessão 2, parte 3 (2026-12-10)**: segundo mapa renomeado para Rota de Ventoalto; toca a leste leva à Caverna da Garganta
+  (primeira parte) com goblins nível 5–9 e o Goblin Brutamontes.
 
 ## Ideias e pendências (não pedidas ainda)
 
