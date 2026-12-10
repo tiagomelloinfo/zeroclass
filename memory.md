@@ -57,7 +57,9 @@ a pedido do dono; continua no histórico do git.
 - As estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas; `EXITS` (de `MAPS[id].closed`) dispara o aviso ao chegar perto.
 - Planície de Ventoalto: campo com bosques leves (grama escura, tile 7, árvores mais densas), riacho que continua o rio do vale
   (mesma fórmula do rio com j-72, afinando para o norte), estrada 35–37 do sul até a barricada norte, Torre de Vigia 2×2 em 38,35
-  (`watch:1`, desenhada por `drawTower`, que agora aceita w/h) com o Guarda Elias. Morrer no norte = despertar na torre (`MAPS.norte.res`).
+  (`watch:1`, desenhada por `drawTower`, que agora aceita w/h) com o Guarda Elias.
+  Saídas: **só sul** (estrada para o vale) **e norte** (estrada para o próximo mapa, hoje com barricada "ESTRADA FECHADA").
+  A faixa de 3 tiles da borda é toda fechada (árvores na grama, pedras na areia do riacho). Morrer no norte = despertar na torre (`MAPS.norte.res`).
 - **Inimigos com nível**: cada tipo em `EN` tem `lv` base; `enD(t,lv)` escala (+18% vida, +12% ataque, +0,6 defesa, +15% XP, +10% ouro por nível).
   Spawns: `[tipo,x,y,quantidade,nível]`. Norte: Lobo da Planície, Javali (`boar()`), Salteador; nível 5–6 no sul, 6–8 no meio, 8–10 no bosque do norte.
   O rótulo do alvo mostra "Nome · Nv X" (vermelho se 3+ níveis acima do jogador, cinza se 3+ abaixo).
@@ -172,6 +174,8 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
   - Planície de Ventoalto liberada depois de entregar Grakk ao Ancião Bertoldo; torre de vigia com o Guarda Elias.
   - Inimigos com nível e progressão para o norte; três inimigos novos.
   - Quadro de Trabalhos na praça (substituiu o mural): 3 trabalhos do vale e 4 do norte (bloqueados até o vale ser concluído).
+
+- **Sessão 2, parte 2 (2026-12-10)**: Planície de Ventoalto com bordas fechadas; só saídas sul e norte.
 
 ## Ideias e pendências (não pedidas ainda)
 

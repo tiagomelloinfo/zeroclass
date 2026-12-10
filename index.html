@@ -464,11 +464,13 @@ function genNorte(){
   const t=T[idx(i,j)];if((t!==0&&t!==7)||BL[idx(i,j)])continue;
   const edge=i<3||j<3||i>MW-4||j>MW-4;
   if(!edge&&nearRoad(i,j,2))continue;if(dist(i,j,39,36)<6)continue;
-  const p=edge?.8:t===7?.17:.018,r=R();
+  const p=edge?1.1:t===7?.17:.018,r=R();
   if(r<p)put(hsh(i+3,j+7)<.3?'birch':noise(i*.3+9,j*.3)>.68?'pine':'tree',i,j,1,{v:R()});
   else if(r<p+.012)put('rock',i,j,1,{v:R()});
   else if(r<p+.04)put('bush',i,j,0,{v:R()});
  }
+ /* borda fechada: só há saída pela estrada do sul (vale) e pela do norte (próximo mapa); a areia do riacho na borda vira pedra */
+ for(let j=0;j<MW;j++)for(let i=0;i<MW;i++)if((i<3||j<3||i>MW-4||j>MW-4)&&T[idx(i,j)]===3&&!BL[idx(i,j)])put('rock',i,j,1,{v:R()});
  for(let i=0;i<MW*MW;i++)if(T[i]===2)BL[i]=1;
  for(let n=0,k=0;n<22&&k<5000;k++){const i=4+Math.floor(R()*(MW-8)),j=4+Math.floor(R()*(MW-8));
   if(T[idx(i,j)]!==7||BL[idx(i,j)]||OBJ.some(o=>o.t==='cogu'&&dist(o.x,o.y,i,j)<3.5))continue;put('cogu',i,j);n++}
