@@ -30,7 +30,13 @@ a pedido do dono; continua no histórico do git.
 - Canvas 2D desenhado por código (nenhuma imagem): tiles isométricos, personagens (`hum()`), lobos, gosmas, prédios.
 - Todo o script fica dentro de um bloco `{ ... }`: nada vaza para `window`.
 - Progresso no `localStorage`, chave `brumaclara_save_v2` (salva a cada 15s, ao fechar a aba e em ações importantes).
-- Mapa 72×72 (`MW`), gerado de forma determinística (`gen()` com semente fixa). Vilarejo murado entre 22 e 50 nos dois eixos (`VA`/`VB`), portões em 35–37, praça 31–41, poço em 36,36.
+- **Mapas** (`MAPS`, cada um 72×72 = `MW`, gerado de forma determinística): `vale` (Vale de Brumaclara, `genVale`) e `norte`
+  (Planície de Ventoalto, `genNorte`). `loadMap(id)` zera `T/BL/CR/CO`, refaz `OBJ`, `BLD`, `NPC` (de `NPC_VALE`/`NPC_NORTE`),
+  `EM` (de `SP_VALE`/`SP_NORTE`), `WT`, cache de chunks e minimapa (`buildMini`). `travel(id,x,y)` troca de mapa com escurecimento (`#fade`).
+  O mapa atual (`MAP`) vai no save (`map`). Estado dos inimigos não persiste ao trocar de mapa.
+- Travessia: estrada norte do vale (y<1, x 35–37) ↔ borda sul do norte (y>71,2). Só com `northOpen()` = `P.q.grakk===3`
+  (Grakk entregue ao Ancião). `applyGates()` tira a barricada norte do vale (objetos com `gate:'n'`) e põe a placa "PLANÍCIE DO NORTE".
+- Vale: Vilarejo murado entre 22 e 50 nos dois eixos (`VA`/`VB`), portões em 35–37, praça 31–41, poço em 36,36.
 - Ruas e praça do vilarejo de **terra batida** (tile 1; o vilarejo é pobre, chão só de terra e grama, o tile 5 de pedra não é usado): anel em volta da praça (linhas/colunas 29–30 e 42–43), cruz principal (35–37) e viela na muralha sul (48–49).
   As portas dos prédios ficam na face `y+h` (viradas para +y), por isso cada prédio tem uma rua ou fileira livre logo abaixo.
 - **Três camadas de desenho** (variável global `LY`, `render()` percorre a lista ordenada três vezes):
@@ -48,7 +54,17 @@ a pedido do dono; continua no histórico do git.
   de raio em tiles no centro, 0 = atravessável) e `top` (tem parte no alto). `put()` grava `BL` (bloqueio, usado pelo A*) e
   `CO` (raio do círculo). `blockedAt()` testa a caixa do personagem contra cada tile: inteiro ou círculo.
   O corrimão da ponte é o objeto `rail` (meio, sem colisão).
-- As quatro estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas do mapa; `EXITS` dispara o aviso ao chegar perto.
+- As estradas terminam em barricadas (`barrier`) com placa "ESTRADA FECHADA" perto das bordas; `EXITS` (de `MAPS[id].closed`) dispara o aviso ao chegar perto.
+- Planície de Ventoalto: campo com bosques leves (grama escura, tile 7, árvores mais densas), riacho que continua o rio do vale
+  (mesma fórmula do rio com j-72, afinando para o norte), estrada 35–37 do sul até a barricada norte, Torre de Vigia 2×2 em 38,35
+  (`watch:1`, desenhada por `drawTower`, que agora aceita w/h) com o Guarda Elias. Morrer no norte = despertar na torre (`MAPS.norte.res`).
+- **Inimigos com nível**: cada tipo em `EN` tem `lv` base; `enD(t,lv)` escala (+18% vida, +12% ataque, +0,6 defesa, +15% XP, +10% ouro por nível).
+  Spawns: `[tipo,x,y,quantidade,nível]`. Norte: Lobo da Planície, Javali (`boar()`), Salteador; nível 5–6 no sul, 6–8 no meio, 8–10 no bosque do norte.
+  O rótulo do alvo mostra "Nome · Nv X" (vermelho se 3+ níveis acima do jogador, cinza se 3+ abaixo).
+- **Quadro de Trabalhos** (objeto `board` grande em 38,38 + NPC sem boneco `quadro`): `openJobs()`/`renderJobs()`. Trabalhos são entradas de `QS`
+  com `job:1`, repetíveis (ao entregar voltam ao estado 0). Tipos: `kind` (abate), `col` (coleta em pontos `erva`/`cogu`, `NODES`, pegos ao passar
+  por cima com o trabalho ativo, reaparecem em 90s) e `drop` (item deixado por inimigo, 55%). `map:'norte'` = bloqueado até `northOpen()`.
+  Pontos de coleta inalcançáveis a partir da estrada são removidos (flood fill em `loadMap`).
 
 ## Mapa do código (`index.html`)
 
@@ -150,6 +166,12 @@ Não há testes automatizados. Playwright e Chromium já vêm no ambiente de nuv
 
 - **Sessão 1, parte 6 (2026-12-03)**: regeneração de vida e mana reduzida a 10%; dormir passa 8 horas;
   ruas e praça de terra (sem calçamento); poço maior.
+
+- **Sessão 2 (2026-12-10)**: mapa do norte e quadro de trabalhos.
+  - Estrutura de vários mapas (`MAPS`, `loadMap`, `travel`); save guarda o mapa.
+  - Planície de Ventoalto liberada depois de entregar Grakk ao Ancião Bertoldo; torre de vigia com o Guarda Elias.
+  - Inimigos com nível e progressão para o norte; três inimigos novos.
+  - Quadro de Trabalhos na praça (substituiu o mural): 3 trabalhos do vale e 4 do norte (bloqueados até o vale ser concluído).
 
 ## Ideias e pendências (não pedidas ainda)
 
